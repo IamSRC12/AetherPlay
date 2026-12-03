@@ -98,6 +98,12 @@ pub struct PlaybackSnapshot {
     pub active_path: Option<String>,
     pub title: String,
     pub folder: String,
+    pub media_type: String, // "video" | "audio"
+    pub artist: String,
+    pub album: String,
+    pub cover_data_url: String,
+    pub sample_rate_hz: i64,
+    pub channels: i64,
     pub paused: bool,
     pub position_sec: f64,
     pub duration_sec: f64,
@@ -466,6 +472,27 @@ impl MpvEngine {
             });
         }
         tracks
+    }
+
+    pub fn read_audio_tags(&self) -> (String, String, String, i64, i64) {
+        let title = self
+            .get_prop_str("metadata/by-key/title")
+            .or_else(|| self.get_prop_str("media-title"))
+            .unwrap_or_default();
+        let artist = self
+            .get_prop_str("metadata/by-key/artist")
+            .or_else(|| self.get_prop_str("metadata/by-key/album_artist"))
+            .unwrap_or_default();
+        let album = self
+            .get_prop_str("metadata/by-key/album")
+            .unwrap_or_default();
+        let sample_rate = self
+            .get_prop_i64("audio-params/samplerate")
+            .unwrap_or(0);
+        let channels = self
+            .get_prop_i64("audio-params/channel-count")
+            .unwrap_or(0);
+        (title, artist, album, sample_rate, channels)
     }
 
     pub fn read_telemetry(&self) -> GeekTelemetry {

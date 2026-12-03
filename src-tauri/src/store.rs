@@ -46,6 +46,30 @@ const VIDEO_EXTENSIONS: &[&str] = &[
     "mp4", "mkv", "webm", "avi", "mov", "m4v", "ts", "m2ts", "flv", "wmv", "mpg", "mpeg",
 ];
 
+const AUDIO_EXTENSIONS: &[&str] = &[
+    "mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma", "alac", "aiff", "ape", "wv", "dsf",
+    "mka",
+];
+
+pub fn is_audio_path(path_or_url: &str) -> bool {
+    let clean = path_or_url.split('?').next().unwrap_or(path_or_url);
+    Path::new(clean)
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|ext| AUDIO_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
+pub fn is_media_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .map(|ext| {
+            let lower = ext.to_ascii_lowercase();
+            VIDEO_EXTENSIONS.contains(&lower.as_str()) || AUDIO_EXTENSIONS.contains(&lower.as_str())
+        })
+        .unwrap_or(false)
+}
+
 impl MediaStore {
     pub fn open(db_path: &Path) -> Result<Self, String> {
         if let Some(parent) = db_path.parent() {
@@ -270,7 +294,7 @@ pub fn scan_folder_media(folder: &str) -> Vec<LibraryEntry> {
     if let Ok(read_dir) = std::fs::read_dir(dir) {
         for entry in read_dir.flatten() {
             let p = entry.path();
-            if p.is_file() && is_video_file(&p) {
+            if p.is_file() && is_media_file(&p) {
                 paths.push(p);
             }
         }
@@ -301,7 +325,7 @@ pub fn scan_folder_media(folder: &str) -> Vec<LibraryEntry> {
     result
 }
 
-/// Detects the next sequential video episode in the same folder using natural filename ordering.
+/// Detects the next sequential media file in the same folder using natural filename ordering.
 pub fn detect_next_episode(current_path: &str) -> Option<String> {
     let p = Path::new(current_path);
     let parent = p.parent()?;
@@ -314,11 +338,17 @@ pub fn detect_next_episode(current_path: &str) -> Option<String> {
     None
 }
 
-pub fn is_video_file(path: &Path) -> bool {
-    path.extension()
-        .and_then(|e| e.to_str())
-        .map(|ext| VIDEO_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
-        .unwrap_or(false)
+/// Detects the previous sequential media file in the same folder using natural filename ordering.
+pub fn detect_prev_episode(current_path: &str) -> Option<String> {
+    let p = Path::new(current_path);
+    let parent = p.parent()?;
+    let entries = scan_folder_media(&parent.to_string_lossy());
+    for i in 0..entries.len() {
+        if entries[i].path.eq_ignore_ascii_case(current_path) && i > 0 {
+            return Some(entries[i - 1].path.clone());
+        }
+    }
+    None
 }
 
 /// Natural alphanumeric comparator so `Ep 2` sorts before `Ep 10`.

@@ -25,7 +25,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
-Name: "associatevideo"; Description: "Associate common video formats (.mp4, .mkv, .webm, .mov, .avi)"; GroupDescription: "File Associations"
+Name: "associatevideo"; Description: "Associate common video & audio formats (.mp4, .mkv, .webm, .mov, .avi, .mp3, .flac, .wav, .m4a)"; GroupDescription: "File Associations"
 
 [Files]
 Source: "..\src-tauri\target\release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
@@ -42,6 +42,12 @@ Root: HKCU; Subkey: "Software\Classes\.mp4\OpenWithProgids"; ValueType: string; 
 Root: HKCU; Subkey: "Software\Classes\.webm\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
 Root: HKCU; Subkey: "Software\Classes\.mov\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
 Root: HKCU; Subkey: "Software\Classes\.avi\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.mp3\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.flac\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.wav\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.m4a\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.ogg\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.opus\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
 Root: HKCU; Subkey: "Software\Classes\AetherPlay.Media\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey; Tasks: associatevideo
 
 [Run]

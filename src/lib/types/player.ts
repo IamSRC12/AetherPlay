@@ -133,6 +133,12 @@ export interface PlaybackSnapshot {
   activePath: string | null;
   title: string;
   folder: string;
+  mediaType: 'video' | 'audio' | string;
+  artist: string;
+  album: string;
+  coverDataUrl: string;
+  sampleRateHz: number;
+  channels: number;
   paused: boolean;
   positionSec: number;
   durationSec: number;

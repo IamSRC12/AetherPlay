@@ -1,59 +1,61 @@
 ================================================================================
-AETHERPLAY - COMPLETE ARRANGED SOURCE CODE (45 FILES)
+AETHERPLAY - COMPLETE ARRANGED SOURCE CODE (46 FILES)
 ================================================================================
 
 TABLE OF CONTENTS
 -----------------
 
 [SECTION 1: ARCHITECTURE, MANIFESTS & INSTALLER]
-  01. ARCHITECTURE_DOSSIER.md                                    ( 192 lines,  26616 bytes)
-  02. GATES.md                                                   (  16 lines,   1801 bytes)
-  03. package.json                                               (  27 lines,    637 bytes)
-  04. tsconfig.json                                              (  21 lines,    516 bytes)
-  05. vite.config.ts                                             (  21 lines,    445 bytes)
-  06. svelte.config.js                                           (   5 lines,    115 bytes)
-  07. index.html                                                 (  18 lines,    697 bytes)
-  08. installer/AetherPlay.iss                                   (  48 lines,   2585 bytes)
-  09. build_installer.ps1                                        (  51 lines,   2934 bytes)
+  01. ARCHITECTURE_DOSSIER.md                                      ( 192 lines,  26616 bytes)
+  02. GATES.md                                                     (  16 lines,   1801 bytes)
+  03. README.md                                                    (  30 lines,   2496 bytes)
+  04. package.json                                                 (  27 lines,    637 bytes)
+  05. tsconfig.json                                                (  21 lines,    516 bytes)
+  06. vite.config.ts                                               (  21 lines,    445 bytes)
+  07. svelte.config.js                                             (   5 lines,    115 bytes)
+  08. index.html                                                   (  18 lines,    697 bytes)
+  09. installer/AetherPlay.iss                                     (  54 lines,   3658 bytes)
+  10. build_installer.ps1                                          (  51 lines,   2934 bytes)
 
 [SECTION 2: RUST BACKEND & TAURI ENGINE (src-tauri)]
-  10. src-tauri/Cargo.toml                                       (  45 lines,   1108 bytes)
-  11. src-tauri/tauri.conf.json                                  (  38 lines,   1050 bytes)
-  12. src-tauri/build.rs                                         (   3 lines,     40 bytes)
-  13. src-tauri/capabilities/default.json                        (  18 lines,    519 bytes)
-  14. src-tauri/src/main.rs                                      (   5 lines,    109 bytes)
-  15. src-tauri/src/lib.rs                                       ( 877 lines,  33728 bytes)
-  16. src-tauri/src/config.rs                                    ( 333 lines,  11907 bytes)
-  17. src-tauri/src/store.rs                                     ( 373 lines,  13459 bytes)
-  18. src-tauri/src/mpv_ffi.rs                                   ( 622 lines,  22488 bytes)
-  19. src-tauri/src/win32_host.rs                                ( 201 lines,   6837 bytes)
-  20. src-tauri/src/dsp.rs                                       ( 264 lines,   9140 bytes)
-  21. src-tauri/src/thumbnails.rs                                ( 333 lines,  11301 bytes)
-  22. src-tauri/src/network.rs                                   (  97 lines,   3772 bytes)
+  11. src-tauri/Cargo.toml                                         (  45 lines,   1108 bytes)
+  12. src-tauri/tauri.conf.json                                    (  38 lines,   1050 bytes)
+  13. src-tauri/build.rs                                           (   3 lines,     40 bytes)
+  14. src-tauri/capabilities/default.json                          (  18 lines,    519 bytes)
+  15. src-tauri/src/main.rs                                        (   5 lines,    109 bytes)
+  16. src-tauri/src/lib.rs                                         (1104 lines,  44579 bytes)
+  17. src-tauri/src/config.rs                                      ( 333 lines,  11907 bytes)
+  18. src-tauri/src/store.rs                                       ( 403 lines,  14498 bytes)
+  19. src-tauri/src/mpv_ffi.rs                                     ( 649 lines,  23490 bytes)
+  20. src-tauri/src/win32_host.rs                                  ( 284 lines,  10082 bytes)
+  21. src-tauri/src/dsp.rs                                         ( 264 lines,   9140 bytes)
+  22. src-tauri/src/thumbnails.rs                                  ( 368 lines,  12446 bytes)
+  23. src-tauri/src/network.rs                                     (  97 lines,   3772 bytes)
 
 [SECTION 3: SVELTE 5 FRONTEND & UI (src)]
-  23. src/app.css                                                ( 103 lines,   2228 bytes)
-  24. src/main.ts                                                (   9 lines,    177 bytes)
-  25. src/App.svelte                                             (  52 lines,   1463 bytes)
-  26. src/lib/types/player.ts                                    ( 210 lines,   4532 bytes)
-  27. src/lib/stores/tauriBridge.ts                              ( 556 lines,  15832 bytes)
-  28. src/lib/stores/playerState.svelte.ts                       ( 788 lines,  25314 bytes)
-  29. src/lib/components/homescreen/ContextMenu.svelte           (  92 lines,   2292 bytes)
-  30. src/lib/components/homescreen/HomescreenHub.svelte         ( 447 lines,  19609 bytes)
-  31. src/lib/components/palette/CommandPalette.svelte           ( 196 lines,   7801 bytes)
-  32. src/lib/components/player/MediaInfoModal.svelte            (  63 lines,   2273 bytes)
-  33. src/lib/components/player/PlayerViewport.svelte            ( 467 lines,  20921 bytes)
-  34. src/lib/components/player/QuickSettingsPopover.svelte      ( 158 lines,   6166 bytes)
-  35. src/lib/components/player/TimelineScrubber.svelte          ( 210 lines,   7482 bytes)
-  36. src/lib/components/settings/EqCurveEditor.svelte           ( 137 lines,   4497 bytes)
-  37. src/lib/components/settings/SettingsDrawer.svelte          ( 118 lines,   5655 bytes)
-  38. src/lib/components/settings/tabs/TabAppearance.svelte      ( 176 lines,   7065 bytes)
-  39. src/lib/components/settings/tabs/TabAudioEq.svelte         ( 173 lines,   6582 bytes)
-  40. src/lib/components/settings/tabs/TabNetworkSystem.svelte   ( 162 lines,   5792 bytes)
-  41. src/lib/components/settings/tabs/TabPlayback.svelte        ( 166 lines,   6605 bytes)
-  42. src/lib/components/settings/tabs/TabShortcuts.svelte       ( 164 lines,   6218 bytes)
-  43. src/lib/components/settings/tabs/TabSubtitles.svelte       ( 265 lines,   9497 bytes)
-  44. src/lib/components/settings/tabs/TabVideoGpu.svelte        ( 223 lines,   8607 bytes)
+  24. src/app.css                                                  ( 103 lines,   2228 bytes)
+  25. src/main.ts                                                  (   9 lines,    177 bytes)
+  26. src/App.svelte                                               (  52 lines,   1463 bytes)
+  27. src/lib/types/player.ts                                      ( 216 lines,   4676 bytes)
+  28. src/lib/stores/tauriBridge.ts                                ( 604 lines,  17461 bytes)
+  29. src/lib/stores/playerState.svelte.ts                         ( 864 lines,  27897 bytes)
+  30. src/lib/components/homescreen/ContextMenu.svelte             (  92 lines,   2292 bytes)
+  31. src/lib/components/homescreen/HomescreenHub.svelte           ( 623 lines,  30141 bytes)
+  32. src/lib/components/palette/CommandPalette.svelte             ( 196 lines,   7819 bytes)
+  33. src/lib/components/player/AudioPlayerStudio.svelte           ( 529 lines,  23282 bytes)
+  34. src/lib/components/player/MediaInfoModal.svelte              (  63 lines,   2273 bytes)
+  35. src/lib/components/player/PlayerViewport.svelte              ( 553 lines,  25170 bytes)
+  36. src/lib/components/player/QuickSettingsPopover.svelte        ( 158 lines,   6166 bytes)
+  37. src/lib/components/player/TimelineScrubber.svelte            ( 210 lines,   7482 bytes)
+  38. src/lib/components/settings/EqCurveEditor.svelte             ( 137 lines,   4497 bytes)
+  39. src/lib/components/settings/SettingsDrawer.svelte            ( 118 lines,   5655 bytes)
+  40. src/lib/components/settings/tabs/TabAppearance.svelte        ( 176 lines,   7065 bytes)
+  41. src/lib/components/settings/tabs/TabAudioEq.svelte           ( 173 lines,   6582 bytes)
+  42. src/lib/components/settings/tabs/TabNetworkSystem.svelte     ( 162 lines,   5792 bytes)
+  43. src/lib/components/settings/tabs/TabPlayback.svelte          ( 166 lines,   6605 bytes)
+  44. src/lib/components/settings/tabs/TabShortcuts.svelte         ( 164 lines,   6218 bytes)
+  45. src/lib/components/settings/tabs/TabSubtitles.svelte         ( 265 lines,   9497 bytes)
+  46. src/lib/components/settings/tabs/TabVideoGpu.svelte          ( 223 lines,   8607 bytes)
 
 
 ********************************************************************************
@@ -61,7 +63,7 @@ TABLE OF CONTENTS
 ********************************************************************************
 
 ################################################################################
-# [01/45] FILENAME: ARCHITECTURE_DOSSIER.md | PATH: ARCHITECTURE_DOSSIER.md (192 lines, 26616 bytes)
+# [01/46] FILENAME: ARCHITECTURE_DOSSIER.md | PATH: ARCHITECTURE_DOSSIER.md (192 lines, 26616 bytes)
 ################################################################################
 
 # Architecture Dossier: Reference Media Player Inspection (VLC 3.0.23 & PotPlayer 1.7.21486)
@@ -258,7 +260,7 @@ Additional shipped non-PE assets inspected:
 *Next step (awaiting user instruction): Scaffold the application architecture based on this dossier.*
 
 ################################################################################
-# [02/45] FILENAME: GATES.md | PATH: GATES.md (16 lines, 1801 bytes)
+# [02/46] FILENAME: GATES.md | PATH: GATES.md (16 lines, 1801 bytes)
 ################################################################################
 
 # AetherPlay Acceptance Gates
@@ -279,7 +281,42 @@ Additional shipped non-PE assets inspected:
   ABANDON: G4 Host environment lacks `cargo`, `rustc`, and MSVC `cl.exe`, so `cargo check` / `tauri build` cannot execute on this host and must be run after installing Rustup + Visual Studio Build Tools.
 
 ################################################################################
-# [03/45] FILENAME: package.json | PATH: package.json (27 lines, 637 bytes)
+# [03/46] FILENAME: README.md | PATH: README.md (30 lines, 2496 bytes)
+################################################################################
+
+# AetherPlay
+
+An ultra-lightweight, native Windows 11 desktop video player built with **Tauri v2 (Rust)**, **Svelte 5 (Runes)**, **Tailwind CSS v4**, and **libmpv / FFmpeg D3D11VA**.
+
+## Architecture Highlights (Grounded in [ARCHITECTURE_DOSSIER.md](ARCHITECTURE_DOSSIER.md))
+
+- **Zero-Copy D3D11 Child-HWND Pipeline:** Dynamically binds `libmpv-2.dll` (`--vo=gpu-next`, `--gpu-api=d3d11`, `--d3d11-flip=yes`, `--hwdec=d3d11va` with `qsv`/`dxva2`/`sw` fallback) to a dedicated Win32 child `HWND` (`HWND_BOTTOM`) underneath a transparent WebView2 HUD. CPU staging textures are avoided during playback and used strictly for user-triggered frame snapshots.
+- **Isolated Keyframe Thumbnail Worker:** Separate single-slot coalesced background worker (`-skip_frame nokey` + `-ss` fast backward seek) scaling keyframes to `280×158` into a bounded **64-entry LRU RAM cache** (~11.3 MB max). Rapid hover scrubbing overwrites pending requests so playback never stalls.
+- **Async Lock-Free IPC & 0 Hz Idle Polling:** Non-blocking `tokio::mpsc` command channel (`256` slots) emits coalesced `15 Hz` state snapshots while the OSD is visible and drops periodic UI polling to `0 Hz` when controls auto-hide.
+- **Float32 Audio DSP (200% Boost + 5-Band Parametric EQ):** RBJ biquad filter cascade (`80 Hz` Low Shelf, `250 Hz` / `1 kHz` / `4 kHz` Peaking, `12 kHz` High Shelf), software amplification up to `200%`, Night-Mode dynamic compressor, and soft-knee `tanh` limiter routed to WASAPI Shared/Exclusive output.
+- **Minimalist Homescreen & 7-Tab Inspector (`Ctrl+,`):** Continue Watching hero card, time-grouped Recents with right-click context menu, Smart Local Library with sequential episode detection, `Ctrl+K` Command Palette (LAN/SMB/DLNA/HLS streams), and searchable 7-tab settings.
+
+## Download & Install (Windows 11 x64)
+
+Download `AetherPlay-Setup-1.0.0.exe` from the [Releases](https://github.com/IamSRC12/AetherPlay/releases) page (bundles `aetherplay.exe` + `libmpv-2.dll` with Desktop/Start Menu shortcuts and media file associations).
+
+## Build From Source (Windows 11)
+
+### Prerequisites
+- **Node.js** `>= 22`
+- **Rust** (`stable-x86_64-pc-windows-msvc`) + **Visual Studio 2022 Build Tools** (`Desktop development with C++`)
+- **FFmpeg** on `PATH` (for offline hover keyframe thumbnail generation)
+- **Inno Setup 6** (optional, for building `AetherPlay-Setup-1.0.0.exe`)
+
+### Commands
+```powershell
+npm install
+npm run check
+powershell -ExecutionPolicy Bypass -File .\build_installer.ps1
+```
+
+################################################################################
+# [04/46] FILENAME: package.json | PATH: package.json (27 lines, 637 bytes)
 ################################################################################
 
 {
@@ -311,7 +348,7 @@ Additional shipped non-PE assets inspected:
 }
 
 ################################################################################
-# [04/45] FILENAME: tsconfig.json | PATH: tsconfig.json (21 lines, 516 bytes)
+# [05/46] FILENAME: tsconfig.json | PATH: tsconfig.json (21 lines, 516 bytes)
 ################################################################################
 
 {
@@ -337,7 +374,7 @@ Additional shipped non-PE assets inspected:
 }
 
 ################################################################################
-# [05/45] FILENAME: vite.config.ts | PATH: vite.config.ts (21 lines, 445 bytes)
+# [06/46] FILENAME: vite.config.ts | PATH: vite.config.ts (21 lines, 445 bytes)
 ################################################################################
 
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -363,7 +400,7 @@ export default defineConfig({
 });
 
 ################################################################################
-# [06/45] FILENAME: svelte.config.js | PATH: svelte.config.js (5 lines, 115 bytes)
+# [07/46] FILENAME: svelte.config.js | PATH: svelte.config.js (5 lines, 115 bytes)
 ################################################################################
 
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -373,7 +410,7 @@ export default {
 };
 
 ################################################################################
-# [07/45] FILENAME: index.html | PATH: index.html (18 lines, 697 bytes)
+# [08/46] FILENAME: index.html | PATH: index.html (18 lines, 697 bytes)
 ################################################################################
 
 <!doctype html>
@@ -396,7 +433,7 @@ export default {
 </html>
 
 ################################################################################
-# [08/45] FILENAME: AetherPlay.iss | PATH: installer/AetherPlay.iss (48 lines, 2585 bytes)
+# [09/46] FILENAME: AetherPlay.iss | PATH: installer/AetherPlay.iss (54 lines, 3658 bytes)
 ################################################################################
 
 #define MyAppName "AetherPlay"
@@ -426,7 +463,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
-Name: "associatevideo"; Description: "Associate common video formats (.mp4, .mkv, .webm, .mov, .avi)"; GroupDescription: "File Associations"
+Name: "associatevideo"; Description: "Associate common video & audio formats (.mp4, .mkv, .webm, .mov, .avi, .mp3, .flac, .wav, .m4a)"; GroupDescription: "File Associations"
 
 [Files]
 Source: "..\src-tauri\target\release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
@@ -443,13 +480,19 @@ Root: HKCU; Subkey: "Software\Classes\.mp4\OpenWithProgids"; ValueType: string; 
 Root: HKCU; Subkey: "Software\Classes\.webm\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
 Root: HKCU; Subkey: "Software\Classes\.mov\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
 Root: HKCU; Subkey: "Software\Classes\.avi\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.mp3\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.flac\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.wav\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.m4a\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.ogg\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
+Root: HKCU; Subkey: "Software\Classes\.opus\OpenWithProgids"; ValueType: string; ValueName: "AetherPlay.Media"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associatevideo
 Root: HKCU; Subkey: "Software\Classes\AetherPlay.Media\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey; Tasks: associatevideo
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 ################################################################################
-# [09/45] FILENAME: build_installer.ps1 | PATH: build_installer.ps1 (51 lines, 2934 bytes)
+# [10/46] FILENAME: build_installer.ps1 | PATH: build_installer.ps1 (51 lines, 2934 bytes)
 ################################################################################
 
 $ErrorActionPreference = "Stop"
@@ -509,7 +552,7 @@ Write-Host "Installed! Setup EXE: $SetupExe"
 ********************************************************************************
 
 ################################################################################
-# [10/45] FILENAME: Cargo.toml | PATH: src-tauri/Cargo.toml (45 lines, 1108 bytes)
+# [11/46] FILENAME: Cargo.toml | PATH: src-tauri/Cargo.toml (45 lines, 1108 bytes)
 ################################################################################
 
 [package]
@@ -559,7 +602,7 @@ codegen-units = 1
 strip = true
 
 ################################################################################
-# [11/45] FILENAME: tauri.conf.json | PATH: src-tauri/tauri.conf.json (38 lines, 1050 bytes)
+# [12/46] FILENAME: tauri.conf.json | PATH: src-tauri/tauri.conf.json (38 lines, 1050 bytes)
 ################################################################################
 
 {
@@ -602,7 +645,7 @@ strip = true
 }
 
 ################################################################################
-# [12/45] FILENAME: build.rs | PATH: src-tauri/build.rs (3 lines, 40 bytes)
+# [13/46] FILENAME: build.rs | PATH: src-tauri/build.rs (3 lines, 40 bytes)
 ################################################################################
 
 fn main() {
@@ -610,7 +653,7 @@ fn main() {
 }
 
 ################################################################################
-# [13/45] FILENAME: default.json | PATH: src-tauri/capabilities/default.json (18 lines, 519 bytes)
+# [14/46] FILENAME: default.json | PATH: src-tauri/capabilities/default.json (18 lines, 519 bytes)
 ################################################################################
 
 {
@@ -633,7 +676,7 @@ fn main() {
 }
 
 ################################################################################
-# [14/45] FILENAME: main.rs | PATH: src-tauri/src/main.rs (5 lines, 109 bytes)
+# [15/46] FILENAME: main.rs | PATH: src-tauri/src/main.rs (5 lines, 109 bytes)
 ################################################################################
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -643,7 +686,7 @@ fn main() {
 }
 
 ################################################################################
-# [15/45] FILENAME: lib.rs | PATH: src-tauri/src/lib.rs (877 lines, 33728 bytes)
+# [16/46] FILENAME: lib.rs | PATH: src-tauri/src/lib.rs (1104 lines, 44579 bytes)
 ################################################################################
 
 mod config;
@@ -667,9 +710,13 @@ use std::sync::{
     Arc, Mutex,
 };
 use store::{
-    chrono_unix_ts, detect_next_episode, MediaStore, PinnedFolder, RecentMediaItem,
+    chrono_unix_ts, detect_next_episode, detect_prev_episode, is_audio_path, MediaStore,
+    PinnedFolder, RecentMediaItem,
 };
-use tauri::{AppHandle, Emitter, Manager, State, WindowEvent};
+use tauri::{
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, Position, Size, State,
+    WindowEvent,
+};
 use thumbnails::{AmbientCornerColors, ThumbnailResult, ThumbnailWorker};
 use tokio::sync::mpsc;
 
@@ -695,6 +742,15 @@ pub enum EngineCommand {
     ApplyConfig(AppConfig),
 }
 
+#[derive(Debug, Clone)]
+pub struct SavedWindowBounds {
+    pub x: i32,
+    pub y: i32,
+    pub width: u32,
+    pub height: u32,
+    pub maximized: bool,
+}
+
 pub struct AppState {
     pub config: Arc<Mutex<AppConfig>>,
     pub config_path: PathBuf,
@@ -703,8 +759,11 @@ pub struct AppState {
     pub cmd_tx: mpsc::Sender<EngineCommand>,
     pub snapshot: Arc<Mutex<PlaybackSnapshot>>,
     pub osd_visible: Arc<AtomicBool>,
+    pub video_active: Arc<AtomicBool>,
     pub parent_hwnd: Arc<Mutex<isize>>,
     pub child_hwnd: Arc<Mutex<isize>>,
+    pub saved_bounds: Arc<Mutex<Option<SavedWindowBounds>>>,
+    pub launch_path: Arc<Mutex<Option<String>>>,
 }
 
 #[tauri::command]
@@ -723,8 +782,10 @@ async fn update_config(state: State<'_, AppState>, mut next: AppConfig) -> Resul
     if let Ok(mut guard) = state.config.lock() {
         *guard = next.clone();
     }
-    if let Ok(hwnd) = state.parent_hwnd.lock() {
-        win32_host::platform::apply_win11_backdrop(*hwnd, &next.appearance.theme);
+    if !state.video_active.load(Ordering::Relaxed) {
+        if let Ok(hwnd) = state.parent_hwnd.lock() {
+            win32_host::platform::apply_win11_backdrop(*hwnd, &next.appearance.theme);
+        }
     }
     let _ = state.cmd_tx.send(EngineCommand::ApplyConfig(next.clone())).await;
     Ok(next)
@@ -1050,8 +1111,104 @@ fn list_library_folders(state: State<'_, AppState>) -> Result<Vec<PinnedFolder>,
 }
 
 #[tauri::command]
+fn take_launch_media_path(state: State<'_, AppState>) -> Option<String> {
+    state.launch_path.lock().ok().and_then(|mut g| g.take())
+}
+
+#[tauri::command]
 fn get_next_episode(current_path: String) -> Option<String> {
     detect_next_episode(&current_path)
+}
+
+#[tauri::command]
+fn get_prev_episode(current_path: String) -> Option<String> {
+    detect_prev_episode(&current_path)
+}
+
+#[tauri::command]
+fn set_mini_player(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    enabled: bool,
+    media_kind: Option<String>,
+) -> Result<(), String> {
+    let win = app
+        .get_webview_window("main")
+        .ok_or_else(|| "Main window not found".to_string())?;
+
+    if enabled {
+        if win.is_fullscreen().unwrap_or(false) {
+            let _ = win.set_fullscreen(false);
+        }
+        let was_maximized = win.is_maximized().unwrap_or(false);
+        if let Ok(mut guard) = state.saved_bounds.lock() {
+            if guard.is_none() {
+                let pos = win.outer_position().unwrap_or(PhysicalPosition::new(100, 100));
+                let size = win.outer_size().unwrap_or(PhysicalSize::new(1280, 760));
+                *guard = Some(SavedWindowBounds {
+                    x: pos.x,
+                    y: pos.y,
+                    width: size.width,
+                    height: size.height,
+                    maximized: was_maximized,
+                });
+            }
+        }
+        if was_maximized {
+            let _ = win.unmaximize();
+        }
+        let _ = win.set_min_size(Some(Size::Logical(LogicalSize::new(320.0, 120.0))));
+        let (target_w, target_h) = if media_kind.as_deref() == Some("audio") {
+            (420.0, 160.0)
+        } else {
+            (460.0, 260.0)
+        };
+        let _ = win.set_size(Size::Logical(LogicalSize::new(target_w, target_h)));
+        let _ = win.set_always_on_top(true);
+
+        if let Ok(Some(mon)) = win.current_monitor() {
+            let wa = mon.work_area();
+            let scale = mon.scale_factor();
+            let phys_w = (target_w * scale).round() as i32;
+            let phys_h = (target_h * scale).round() as i32;
+            let margin = (24.0 * scale).round() as i32;
+            let x = wa.position.x + (wa.size.width as i32 - phys_w - margin).max(0);
+            let y = wa.position.y + (wa.size.height as i32 - phys_h - margin).max(0);
+            let _ = win.set_position(Position::Physical(PhysicalPosition::new(x, y)));
+        }
+    } else {
+        let _ = win.set_min_size(Some(Size::Logical(LogicalSize::new(820.0, 500.0))));
+        let bounds = state.saved_bounds.lock().ok().and_then(|mut g| g.take());
+        if let Some(b) = bounds {
+            let _ = win.set_size(Size::Physical(PhysicalSize::new(b.width, b.height)));
+            let _ = win.set_position(Position::Physical(PhysicalPosition::new(b.x, b.y)));
+            if b.maximized {
+                let _ = win.maximize();
+            }
+        } else {
+            let _ = win.set_size(Size::Logical(LogicalSize::new(1280.0, 760.0)));
+            let _ = win.center();
+        }
+        let always_on_top = state
+            .config
+            .lock()
+            .map(|c| {
+                c.appearance.always_on_top == "always"
+                    || (c.appearance.always_on_top == "playing"
+                        && state
+                            .snapshot
+                            .lock()
+                            .map(|s| s.active_path.is_some() && !s.paused)
+                            .unwrap_or(false))
+            })
+            .unwrap_or(false);
+        let _ = win.set_always_on_top(always_on_top);
+    }
+
+    let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
+    let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+    win32_host::platform::resize_video_child_hwnd(p, c, state.video_active.load(Ordering::Relaxed));
+    Ok(())
 }
 
 #[tauri::command]
@@ -1080,6 +1237,7 @@ fn spawn_engine_actor(
     thumb_worker: Arc<ThumbnailWorker>,
     snapshot: Arc<Mutex<PlaybackSnapshot>>,
     osd_visible: Arc<AtomicBool>,
+    video_active: Arc<AtomicBool>,
     mut cmd_rx: mpsc::Receiver<EngineCommand>,
 ) {
     std::thread::Builder::new()
@@ -1114,10 +1272,17 @@ fn spawn_engine_actor(
                         discrete_event = true;
                         match cmd {
                             EngineCommand::LoadMedia { path, start_pos } => {
+                                let audio_only = is_audio_path(&path);
+                                video_active.store(!audio_only, Ordering::Relaxed);
+                                let theme_mode = config
+                                    .lock()
+                                    .map(|c| c.appearance.theme.clone())
+                                    .unwrap_or_else(|_| "obsidian".into());
                                 win32_host::platform::set_video_child_visible(
                                     parent_hwnd,
                                     child_hwnd,
-                                    true,
+                                    !audio_only,
+                                    &theme_mode,
                                 );
                                 if let Ok(mut s) = snapshot.lock() {
                                     let p = Path::new(&path);
@@ -1130,9 +1295,16 @@ fn spawn_engine_actor(
                                         .parent()
                                         .map(|x| x.to_string_lossy().to_string())
                                         .unwrap_or_default();
+                                    s.media_type = if audio_only { "audio" } else { "video" }.into();
+                                    s.artist.clear();
+                                    s.album.clear();
+                                    s.cover_data_url.clear();
+                                    s.sample_rate_hz = 0;
+                                    s.channels = 0;
                                     s.position_sec = start_pos.unwrap_or(0.0);
                                     s.paused = false;
                                 }
+                                engine.set_prop_str("vid", if audio_only { "no" } else { "auto" });
                                 if let Some(pos) = start_pos {
                                     engine.set_prop_str("start", &format!("{pos:.3}"));
                                 } else {
@@ -1143,13 +1315,25 @@ fn spawn_engine_actor(
                             }
                             EngineCommand::StopMedia => {
                                 engine.command(&["stop"]);
+                                video_active.store(false, Ordering::Relaxed);
+                                let theme_mode = config
+                                    .lock()
+                                    .map(|c| c.appearance.theme.clone())
+                                    .unwrap_or_else(|_| "obsidian".into());
                                 win32_host::platform::set_video_child_visible(
                                     parent_hwnd,
                                     child_hwnd,
                                     false,
+                                    &theme_mode,
                                 );
                                 if let Ok(mut s) = snapshot.lock() {
                                     s.active_path = None;
+                                    s.media_type = "video".into();
+                                    s.artist.clear();
+                                    s.album.clear();
+                                    s.cover_data_url.clear();
+                                    s.sample_rate_hz = 0;
+                                    s.channels = 0;
                                     s.paused = true;
                                     s.position_sec = 0.0;
                                     s.duration_sec = 0.0;
@@ -1242,10 +1426,16 @@ fn spawn_engine_actor(
                             }
                         }
                     } else if let EngineCommand::StopMedia = cmd {
+                        video_active.store(false, Ordering::Relaxed);
+                        let theme_mode = config
+                            .lock()
+                            .map(|c| c.appearance.theme.clone())
+                            .unwrap_or_else(|_| "obsidian".into());
                         win32_host::platform::set_video_child_visible(
                             parent_hwnd,
                             child_hwnd,
                             false,
+                            &theme_mode,
                         );
                         if let Ok(mut s) = snapshot.lock() {
                             s.active_path = None;
@@ -1267,31 +1457,70 @@ fn spawn_engine_actor(
                             let tracks = engine.read_tracks();
                             let chapters = engine.read_chapters();
                             let telemetry = engine.read_telemetry();
+                            let (tag_title, artist, album, sample_rate_hz, channels) =
+                                engine.read_audio_tags();
                             let dur = engine.get_prop_f64("duration").unwrap_or(0.0);
 
                             let bg_meta = if let Ok(mut s) = snapshot.lock() {
+                                let path_str = s.active_path.clone().unwrap_or_default();
+                                let audio_only = is_audio_path(&path_str)
+                                    || (telemetry.width <= 0
+                                        && !tracks.iter().any(|t| t.track_type == "video"));
+                                video_active.store(!audio_only, Ordering::Relaxed);
+                                let theme_mode = config
+                                    .lock()
+                                    .map(|c| c.appearance.theme.clone())
+                                    .unwrap_or_else(|_| "obsidian".into());
+                                win32_host::platform::set_video_child_visible(
+                                    parent_hwnd,
+                                    child_hwnd,
+                                    !audio_only,
+                                    &theme_mode,
+                                );
+
+                                s.media_type = if audio_only { "audio" } else { "video" }.into();
+                                if audio_only && !tag_title.is_empty() {
+                                    s.title = tag_title;
+                                }
+                                s.artist = artist;
+                                s.album = album;
+                                s.sample_rate_hz = sample_rate_hz;
+                                s.channels = channels;
                                 s.tracks = tracks;
                                 s.chapters = chapters;
                                 s.telemetry = telemetry.clone();
                                 s.duration_sec = dur;
                                 s.active_path.clone().map(|p| {
-                                    (p, s.title.clone(), s.folder.clone(), s.position_sec)
+                                    (p, s.title.clone(), s.folder.clone(), s.position_sec, audio_only)
                                 })
                             } else {
                                 None
                             };
 
-                            if let Some((path, title, folder, pos)) = bg_meta {
+                            if let Some((path, title, folder, pos, audio_only)) = bg_meta {
+                                let tw = Arc::clone(&thumb_worker);
+                                let st = Arc::clone(&store);
+                                let snap_arc = Arc::clone(&snapshot);
+                                let app_handle = app.clone();
                                 let is_incognito = config
                                     .lock()
                                     .map(|c| c.network_system.incognito_mode)
                                     .unwrap_or(false);
-                                if !is_incognito {
-                                    let tw = Arc::clone(&thumb_worker);
-                                    let st = Arc::clone(&store);
-                                    std::thread::spawn(move || {
-                                        let thumb =
-                                            tw.capture_sync(&path, pos.max(5.0)).unwrap_or_default();
+                                std::thread::spawn(move || {
+                                    let thumb = if audio_only {
+                                        tw.extract_album_art(&path).unwrap_or_default()
+                                    } else {
+                                        tw.capture_sync(&path, pos.max(5.0)).unwrap_or_default()
+                                    };
+                                    if audio_only && !thumb.is_empty() {
+                                        if let Ok(mut s) = snap_arc.lock() {
+                                            if s.active_path.as_deref() == Some(&path) {
+                                                s.cover_data_url = thumb.clone();
+                                                let _ = app_handle.emit("playback:snapshot", s.clone());
+                                            }
+                                        }
+                                    }
+                                    if !is_incognito {
                                         let _ = st.upsert_recent(&RecentMediaItem {
                                             path,
                                             title,
@@ -1299,7 +1528,9 @@ fn spawn_engine_actor(
                                             position_sec: pos,
                                             duration_sec: dur,
                                             last_played_ts: chrono_unix_ts(),
-                                            resolution_label: if telemetry.height >= 2160 {
+                                            resolution_label: if audio_only {
+                                                "Audio".into()
+                                            } else if telemetry.height >= 2160 {
                                                 "4K".into()
                                             } else if telemetry.height >= 1080 {
                                                 "1080p".into()
@@ -1308,8 +1539,18 @@ fn spawn_engine_actor(
                                             } else {
                                                 String::new()
                                             },
-                                            codec_label: telemetry.video_codec.to_uppercase(),
-                                            hdr_label: if telemetry.pixel_format.contains("p010") {
+                                            codec_label: if audio_only {
+                                                telemetry.audio_codec.to_uppercase()
+                                            } else {
+                                                telemetry.video_codec.to_uppercase()
+                                            },
+                                            hdr_label: if audio_only {
+                                                if sample_rate_hz > 0 {
+                                                    format!("{:.1} kHz", sample_rate_hz as f64 / 1000.0)
+                                                } else {
+                                                    "Studio".into()
+                                                }
+                                            } else if telemetry.pixel_format.contains("p010") {
                                                 "10-bit".into()
                                             } else {
                                                 "8-bit".into()
@@ -1317,8 +1558,8 @@ fn spawn_engine_actor(
                                             thumbnail_data_url: thumb,
                                             pinned: false,
                                         });
-                                    });
-                                }
+                                    }
+                                });
                             }
                         } else if ev == MPV_EVENT_END_FILE {
                             if end_reason == Some(MPV_END_FILE_REASON_EOF) {
@@ -1396,11 +1637,18 @@ pub fn run() {
                 .unwrap_or(64);
             let thumb_worker = Arc::new(ThumbnailWorker::start(max_thumbs, app.handle().clone()));
             let osd_visible = Arc::new(AtomicBool::new(true));
+            let video_active = Arc::new(AtomicBool::new(false));
 
             let snapshot = Arc::new(Mutex::new(PlaybackSnapshot {
                 active_path: None,
                 title: String::new(),
                 folder: String::new(),
+                media_type: "video".into(),
+                artist: String::new(),
+                album: String::new(),
+                cover_data_url: String::new(),
+                sample_rate_hz: 0,
+                channels: 0,
                 paused: true,
                 position_sec: 0.0,
                 duration_sec: 0.0,
@@ -1421,6 +1669,11 @@ pub fn run() {
 
             let parent_hwnd = Arc::new(Mutex::new(0isize));
             let child_hwnd = Arc::new(Mutex::new(0isize));
+            let saved_bounds = Arc::new(Mutex::new(None));
+            let initial_arg = std::env::args()
+                .skip(1)
+                .find(|a| !a.starts_with('-') && Path::new(a).is_file());
+            let launch_path = Arc::new(Mutex::new(initial_arg));
 
             if let Some(main_win) = app.get_webview_window("main") {
                 if let Some(p_hwnd) = win32_host::platform::parent_hwnd_from_webview(&main_win) {
@@ -1451,6 +1704,7 @@ pub fn run() {
                 Arc::clone(&thumb_worker),
                 Arc::clone(&snapshot),
                 Arc::clone(&osd_visible),
+                Arc::clone(&video_active),
                 cmd_rx,
             );
 
@@ -1462,22 +1716,35 @@ pub fn run() {
                 cmd_tx,
                 snapshot,
                 osd_visible,
+                video_active,
                 parent_hwnd,
                 child_hwnd,
+                saved_bounds,
+                launch_path,
             });
 
             Ok(())
         })
         .on_window_event(|window, event| {
-            if matches!(
-                event,
-                WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }
-            ) {
-                if let Some(state) = window.try_state::<AppState>() {
-                    let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
-                    let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
-                    win32_host::platform::resize_video_child_hwnd(p, c);
+            match event {
+                WindowEvent::Moved(_)
+                | WindowEvent::Resized(_)
+                | WindowEvent::ScaleFactorChanged { .. }
+                | WindowEvent::Focused(true) => {
+                    if let Some(state) = window.try_state::<AppState>() {
+                        let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
+                        let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+                        let active = state.video_active.load(Ordering::Relaxed);
+                        win32_host::platform::resize_video_child_hwnd(p, c, active);
+                    }
                 }
+                WindowEvent::Destroyed => {
+                    if let Some(state) = window.try_state::<AppState>() {
+                        let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+                        win32_host::platform::destroy_video_child_hwnd(c);
+                    }
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![
@@ -1515,7 +1782,10 @@ pub fn run() {
             pin_library_folder,
             unpin_library_folder,
             list_library_folders,
+            take_launch_media_path,
             get_next_episode,
+            get_prev_episode,
+            set_mini_player,
             open_file_location,
             scan_dlna_devices,
             trigger_sleep_shutdown
@@ -1525,7 +1795,7 @@ pub fn run() {
 }
 
 ################################################################################
-# [16/45] FILENAME: config.rs | PATH: src-tauri/src/config.rs (333 lines, 11907 bytes)
+# [17/46] FILENAME: config.rs | PATH: src-tauri/src/config.rs (333 lines, 11907 bytes)
 ################################################################################
 
 use serde::{Deserialize, Serialize};
@@ -1863,7 +2133,7 @@ impl AppConfig {
 }
 
 ################################################################################
-# [17/45] FILENAME: store.rs | PATH: src-tauri/src/store.rs (373 lines, 13459 bytes)
+# [18/46] FILENAME: store.rs | PATH: src-tauri/src/store.rs (403 lines, 14498 bytes)
 ################################################################################
 
 use rusqlite::{params, Connection};
@@ -1913,6 +2183,30 @@ pub struct MediaStore {
 const VIDEO_EXTENSIONS: &[&str] = &[
     "mp4", "mkv", "webm", "avi", "mov", "m4v", "ts", "m2ts", "flv", "wmv", "mpg", "mpeg",
 ];
+
+const AUDIO_EXTENSIONS: &[&str] = &[
+    "mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma", "alac", "aiff", "ape", "wv", "dsf",
+    "mka",
+];
+
+pub fn is_audio_path(path_or_url: &str) -> bool {
+    let clean = path_or_url.split('?').next().unwrap_or(path_or_url);
+    Path::new(clean)
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|ext| AUDIO_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
+pub fn is_media_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .map(|ext| {
+            let lower = ext.to_ascii_lowercase();
+            VIDEO_EXTENSIONS.contains(&lower.as_str()) || AUDIO_EXTENSIONS.contains(&lower.as_str())
+        })
+        .unwrap_or(false)
+}
 
 impl MediaStore {
     pub fn open(db_path: &Path) -> Result<Self, String> {
@@ -2138,7 +2432,7 @@ pub fn scan_folder_media(folder: &str) -> Vec<LibraryEntry> {
     if let Ok(read_dir) = std::fs::read_dir(dir) {
         for entry in read_dir.flatten() {
             let p = entry.path();
-            if p.is_file() && is_video_file(&p) {
+            if p.is_file() && is_media_file(&p) {
                 paths.push(p);
             }
         }
@@ -2169,7 +2463,7 @@ pub fn scan_folder_media(folder: &str) -> Vec<LibraryEntry> {
     result
 }
 
-/// Detects the next sequential video episode in the same folder using natural filename ordering.
+/// Detects the next sequential media file in the same folder using natural filename ordering.
 pub fn detect_next_episode(current_path: &str) -> Option<String> {
     let p = Path::new(current_path);
     let parent = p.parent()?;
@@ -2182,11 +2476,17 @@ pub fn detect_next_episode(current_path: &str) -> Option<String> {
     None
 }
 
-pub fn is_video_file(path: &Path) -> bool {
-    path.extension()
-        .and_then(|e| e.to_str())
-        .map(|ext| VIDEO_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
-        .unwrap_or(false)
+/// Detects the previous sequential media file in the same folder using natural filename ordering.
+pub fn detect_prev_episode(current_path: &str) -> Option<String> {
+    let p = Path::new(current_path);
+    let parent = p.parent()?;
+    let entries = scan_folder_media(&parent.to_string_lossy());
+    for i in 0..entries.len() {
+        if entries[i].path.eq_ignore_ascii_case(current_path) && i > 0 {
+            return Some(entries[i - 1].path.clone());
+        }
+    }
+    None
 }
 
 /// Natural alphanumeric comparator so `Ep 2` sorts before `Ep 10`.
@@ -2241,7 +2541,7 @@ pub fn chrono_unix_ts() -> i64 {
 }
 
 ################################################################################
-# [18/45] FILENAME: mpv_ffi.rs | PATH: src-tauri/src/mpv_ffi.rs (622 lines, 22488 bytes)
+# [19/46] FILENAME: mpv_ffi.rs | PATH: src-tauri/src/mpv_ffi.rs (649 lines, 23490 bytes)
 ################################################################################
 
 use crate::config::AppConfig;
@@ -2344,6 +2644,12 @@ pub struct PlaybackSnapshot {
     pub active_path: Option<String>,
     pub title: String,
     pub folder: String,
+    pub media_type: String, // "video" | "audio"
+    pub artist: String,
+    pub album: String,
+    pub cover_data_url: String,
+    pub sample_rate_hz: i64,
+    pub channels: i64,
     pub paused: bool,
     pub position_sec: f64,
     pub duration_sec: f64,
@@ -2714,6 +3020,27 @@ impl MpvEngine {
         tracks
     }
 
+    pub fn read_audio_tags(&self) -> (String, String, String, i64, i64) {
+        let title = self
+            .get_prop_str("metadata/by-key/title")
+            .or_else(|| self.get_prop_str("media-title"))
+            .unwrap_or_default();
+        let artist = self
+            .get_prop_str("metadata/by-key/artist")
+            .or_else(|| self.get_prop_str("metadata/by-key/album_artist"))
+            .unwrap_or_default();
+        let album = self
+            .get_prop_str("metadata/by-key/album")
+            .unwrap_or_default();
+        let sample_rate = self
+            .get_prop_i64("audio-params/samplerate")
+            .unwrap_or(0);
+        let channels = self
+            .get_prop_i64("audio-params/channel-count")
+            .unwrap_or(0);
+        (title, artist, album, sample_rate, channels)
+    }
+
     pub fn read_telemetry(&self) -> GeekTelemetry {
         GeekTelemetry {
             video_codec: self.get_prop_str("video-codec").unwrap_or_default(),
@@ -2868,30 +3195,33 @@ fn load_mpv_library() -> Result<Library, String> {
 }
 
 ################################################################################
-# [19/45] FILENAME: win32_host.rs | PATH: src-tauri/src/win32_host.rs (201 lines, 6837 bytes)
+# [20/46] FILENAME: win32_host.rs | PATH: src-tauri/src/win32_host.rs (284 lines, 10082 bytes)
 ################################################################################
 
 use std::process::Command;
 
-/// Manages the dedicated Win32 child HWND for zero-copy D3D11VA/DXVA2 presentation
-/// underneath Tauri v2's transparent WebView2 surface, plus Windows 11 Mica/Acrylic DWM hooks.
+/// Manages the dedicated Win32 video backdrop HWND for zero-copy D3D11VA/DXVA2 presentation
+/// synchronized directly behind Tauri v2's transparent WebView2 overlay surface, plus Windows 11 DWM hooks.
 #[cfg(windows)]
 pub mod platform {
     use raw_window_handle::{HasWindowHandle, RawWindowHandle};
     use std::ffi::c_void;
     use tauri::WebviewWindow;
     use windows::core::w;
-    use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
+    use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
     use windows::Win32::Graphics::Dwm::{
         DwmSetWindowAttribute, DWMWA_SYSTEMBACKDROP_TYPE, DWMWA_USE_IMMERSIVE_DARK_MODE,
-        DWM_SYSTEMBACKDROP_TYPE, DWMSBT_AUTO, DWMSBT_MAINWINDOW, DWMSBT_NONE,
+        DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_DONOTROUND, DWMWCP_ROUND, DWM_SYSTEMBACKDROP_TYPE,
+        DWM_WINDOW_CORNER_PREFERENCE, DWMSBT_AUTO, DWMSBT_MAINWINDOW, DWMSBT_NONE,
     };
-    use windows::Win32::Graphics::Gdi::{CreateSolidBrush, HBRUSH};
+    use windows::Win32::Graphics::Gdi::{ClientToScreen, CreateSolidBrush, HBRUSH};
     use windows::Win32::System::LibraryLoader::GetModuleHandleW;
     use windows::Win32::UI::WindowsAndMessaging::{
-        CreateWindowExW, DefWindowProcW, GetClientRect, RegisterClassW, SetWindowPos, ShowWindow,
-        HWND_BOTTOM, SWP_NOACTIVATE, SW_HIDE, SW_SHOWNA, WNDCLASSW, WS_CHILD, WS_CLIPSIBLINGS,
-        WS_DISABLED, WS_EX_NOPARENTNOTIFY, WS_EX_TRANSPARENT,
+        CreateWindowExW, DefWindowProcW, DestroyWindow, GetClientRect, GetWindowLongW, IsIconic,
+        IsWindowVisible, IsZoomed, RegisterClassW, SetWindowPos, ShowWindow, GWL_EXSTYLE,
+        HWND_NOTOPMOST, HWND_TOPMOST, MA_NOACTIVATE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+        SW_HIDE, SW_SHOWNA, WM_MOUSEACTIVATE, WNDCLASSW, WS_CLIPCHILDREN, WS_CLIPSIBLINGS,
+        WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
     };
 
     unsafe extern "system" fn video_wnd_proc(
@@ -2900,6 +3230,9 @@ pub mod platform {
         wparam: WPARAM,
         lparam: LPARAM,
     ) -> LRESULT {
+        if msg == WM_MOUSEACTIVATE {
+            return LRESULT(MA_NOACTIVATE as isize);
+        }
         DefWindowProcW(hwnd, msg, wparam, lparam)
     }
 
@@ -2911,13 +3244,13 @@ pub mod platform {
         }
     }
 
-    /// Creates a child HWND positioned at HWND_BOTTOM under WebView2 so libmpv's
-    /// IDXGISwapChain3 flip-model swapchain renders directly without CPU readback.
+    /// Creates an unowned WS_POPUP video surface (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) that sits
+    /// directly underneath WebView2 in Windows Z-order so DirectComposition transparency never hides libmpv.
     pub fn create_video_child_hwnd(parent_raw: isize) -> Result<isize, String> {
         unsafe {
             let hinstance = GetModuleHandleW(None).map_err(|e| format!("GetModuleHandleW: {e}"))?;
             let class_name = w!("AetherPlayVideoSurface");
-            let bg_brush: HBRUSH = CreateSolidBrush(windows::Win32::Foundation::COLORREF(0x000B_0909));
+            let bg_brush: HBRUSH = CreateSolidBrush(COLORREF(0x0000_0000));
 
             let wc = WNDCLASSW {
                 lpfnWndProc: Some(video_wnd_proc),
@@ -2929,73 +3262,143 @@ pub mod platform {
             RegisterClassW(&wc);
 
             let parent = HWND(parent_raw as *mut c_void);
-            let mut rc = RECT::default();
-            let _ = GetClientRect(parent, &mut rc);
+            let (px, py, w, h) = client_screen_rect(parent);
 
-            let child = CreateWindowExW(
-                WS_EX_TRANSPARENT | WS_EX_NOPARENTNOTIFY,
+            let video_hwnd = CreateWindowExW(
+                WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                 class_name,
                 w!("AetherPlayD3D11Host"),
-                WS_CHILD | WS_CLIPSIBLINGS | WS_DISABLED,
-                0,
-                0,
-                (rc.right - rc.left).max(1),
-                (rc.bottom - rc.top).max(1),
-                parent,
+                WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,
+                px,
+                py,
+                w,
+                h,
+                None,
                 None,
                 hinstance,
                 None,
             )
             .map_err(|e| format!("CreateWindowExW: {e}"))?;
 
-            let _ = SetWindowPos(
-                child,
-                HWND_BOTTOM,
-                0,
-                0,
-                (rc.right - rc.left).max(1),
-                (rc.bottom - rc.top).max(1),
-                SWP_NOACTIVATE,
-            );
+            apply_corner_preference(video_hwnd, true);
+            let _ = SetWindowPos(video_hwnd, parent, px, py, w, h, SWP_NOACTIVATE);
 
-            Ok(child.0 as isize)
+            Ok(video_hwnd.0 as isize)
         }
     }
 
-    pub fn set_video_child_visible(parent_raw: isize, child_raw: isize, visible: bool) {
-        if child_raw == 0 {
-            return;
-        }
-        unsafe {
-            let child = HWND(child_raw as *mut c_void);
-            if visible {
-                resize_video_child_hwnd(parent_raw, child_raw);
-                let _ = ShowWindow(child, SW_SHOWNA);
+    unsafe fn client_screen_rect(parent: HWND) -> (i32, i32, i32, i32) {
+        let mut rc = RECT::default();
+        let _ = GetClientRect(parent, &mut rc);
+        let mut pt = POINT {
+            x: rc.left,
+            y: rc.top,
+        };
+        let _ = ClientToScreen(parent, &mut pt);
+        let w = (rc.right - rc.left).max(1);
+        let h = (rc.bottom - rc.top).max(1);
+        (pt.x, pt.y, w, h)
+    }
+
+    unsafe fn apply_corner_preference(hwnd: HWND, rounded: bool) {
+        let pref: DWM_WINDOW_CORNER_PREFERENCE = if rounded {
+            DWMWCP_ROUND
+        } else {
+            DWMWCP_DONOTROUND
+        };
+        let _ = DwmSetWindowAttribute(
+            hwnd,
+            DWMWA_WINDOW_CORNER_PREFERENCE,
+            &pref as *const DWM_WINDOW_CORNER_PREFERENCE as *const c_void,
+            std::mem::size_of::<DWM_WINDOW_CORNER_PREFERENCE>() as u32,
+        );
+    }
+
+    unsafe fn sync_z_order_and_bounds(parent: HWND, video_hwnd: HWND) {
+        let (px, py, w, h) = client_screen_rect(parent);
+        let parent_ex = GetWindowLongW(parent, GWL_EXSTYLE);
+        let parent_topmost = (parent_ex & (WS_EX_TOPMOST.0 as i32)) != 0;
+        let video_ex = GetWindowLongW(video_hwnd, GWL_EXSTYLE);
+        let video_topmost = (video_ex & (WS_EX_TOPMOST.0 as i32)) != 0;
+
+        if parent_topmost != video_topmost {
+            let band = if parent_topmost {
+                HWND_TOPMOST
             } else {
-                let _ = ShowWindow(child, SW_HIDE);
-            }
+                HWND_NOTOPMOST
+            };
+            let _ = SetWindowPos(
+                video_hwnd,
+                band,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+            );
         }
+
+        let is_zoomed = IsZoomed(parent).as_bool();
+        apply_corner_preference(video_hwnd, !is_zoomed);
+
+        let _ = SetWindowPos(video_hwnd, parent, px, py, w, h, SWP_NOACTIVATE);
     }
 
-    pub fn resize_video_child_hwnd(parent_raw: isize, child_raw: isize) {
+    pub fn set_video_child_visible(
+        parent_raw: isize,
+        child_raw: isize,
+        visible: bool,
+        theme_mode: &str,
+    ) {
         if parent_raw == 0 || child_raw == 0 {
             return;
         }
         unsafe {
             let parent = HWND(parent_raw as *mut c_void);
-            let child = HWND(child_raw as *mut c_void);
-            let mut rc = RECT::default();
-            if GetClientRect(parent, &mut rc).is_ok() {
-                let _ = SetWindowPos(
-                    child,
-                    HWND_BOTTOM,
-                    0,
-                    0,
-                    (rc.right - rc.left).max(1),
-                    (rc.bottom - rc.top).max(1),
-                    SWP_NOACTIVATE,
-                );
+            let video_hwnd = HWND(child_raw as *mut c_void);
+            if visible {
+                // Disable DWM backdrop on parent overlay so transparent WebView2 reveals video_hwnd
+                apply_win11_backdrop(parent_raw, "none");
+                if IsIconic(parent).as_bool() || !IsWindowVisible(parent).as_bool() {
+                    let _ = ShowWindow(video_hwnd, SW_HIDE);
+                } else {
+                    sync_z_order_and_bounds(parent, video_hwnd);
+                    let _ = ShowWindow(video_hwnd, SW_SHOWNA);
+                    sync_z_order_and_bounds(parent, video_hwnd);
+                }
+            } else {
+                let _ = ShowWindow(video_hwnd, SW_HIDE);
+                apply_win11_backdrop(parent_raw, theme_mode);
             }
+        }
+    }
+
+    pub fn resize_video_child_hwnd(parent_raw: isize, child_raw: isize, video_active: bool) {
+        if parent_raw == 0 || child_raw == 0 {
+            return;
+        }
+        unsafe {
+            let parent = HWND(parent_raw as *mut c_void);
+            let video_hwnd = HWND(child_raw as *mut c_void);
+            if !video_active || IsIconic(parent).as_bool() || !IsWindowVisible(parent).as_bool() {
+                if IsWindowVisible(video_hwnd).as_bool() {
+                    let _ = ShowWindow(video_hwnd, SW_HIDE);
+                }
+                return;
+            }
+            if !IsWindowVisible(video_hwnd).as_bool() {
+                let _ = ShowWindow(video_hwnd, SW_SHOWNA);
+            }
+            sync_z_order_and_bounds(parent, video_hwnd);
+        }
+    }
+
+    pub fn destroy_video_child_hwnd(child_raw: isize) {
+        if child_raw == 0 {
+            return;
+        }
+        unsafe {
+            let _ = DestroyWindow(HWND(child_raw as *mut c_void));
         }
     }
 
@@ -3037,8 +3440,15 @@ pub mod platform {
     pub fn create_video_child_hwnd(_parent_raw: isize) -> Result<isize, String> {
         Ok(0)
     }
-    pub fn resize_video_child_hwnd(_parent_raw: isize, _child_raw: isize) {}
-    pub fn set_video_child_visible(_parent_raw: isize, _child_raw: isize, _visible: bool) {}
+    pub fn resize_video_child_hwnd(_parent_raw: isize, _child_raw: isize, _video_active: bool) {}
+    pub fn set_video_child_visible(
+        _parent_raw: isize,
+        _child_raw: isize,
+        _visible: bool,
+        _theme_mode: &str,
+    ) {
+    }
+    pub fn destroy_video_child_hwnd(_child_raw: isize) {}
     pub fn apply_win11_backdrop(_parent_raw: isize, _mode: &str) {}
 }
 
@@ -3074,7 +3484,7 @@ pub fn trigger_windows_shutdown() -> Result<(), String> {
 }
 
 ################################################################################
-# [20/45] FILENAME: dsp.rs | PATH: src-tauri/src/dsp.rs (264 lines, 9140 bytes)
+# [21/46] FILENAME: dsp.rs | PATH: src-tauri/src/dsp.rs (264 lines, 9140 bytes)
 ################################################################################
 
 use crate::config::{AudioEqSettings, EqBandConfig};
@@ -3343,7 +3753,7 @@ mod tests {
 }
 
 ################################################################################
-# [21/45] FILENAME: thumbnails.rs | PATH: src-tauri/src/thumbnails.rs (333 lines, 11301 bytes)
+# [22/46] FILENAME: thumbnails.rs | PATH: src-tauri/src/thumbnails.rs (368 lines, 12446 bytes)
 ################################################################################
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -3561,6 +3971,41 @@ impl ThumbnailWorker {
         Some(url)
     }
 
+    /// Extracts embedded album cover art (if present in MP3/FLAC/M4A/OGG) as a square 480x480 JPEG data URL.
+    pub fn extract_album_art(&self, path: &str) -> Option<String> {
+        if path.starts_with("http://") || path.starts_with("https://") || path.starts_with("rtsp://") {
+            return None;
+        }
+        let output = ffmpeg_cmd()
+            .args([
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                path,
+                "-an",
+                "-map",
+                "0:v:0",
+                "-frames:v",
+                "1",
+                "-vf",
+                "scale=480:480:force_original_aspect_ratio=increase,crop=480:480",
+                "-c:v",
+                "mjpeg",
+                "-q:v",
+                "3",
+                "-f",
+                "image2pipe",
+                "pipe:1",
+            ])
+            .output()
+            .ok()?;
+        if !output.status.success() || output.stdout.is_empty() {
+            return None;
+        }
+        Some(format!("data:image/jpeg;base64,{}", B64.encode(&output.stdout)))
+    }
+
     pub fn clear(&self) {
         if let Ok(mut c) = self.cache.lock() {
             c.clear();
@@ -3681,7 +4126,7 @@ fn decode_keyframe_bmp(path: &str, timestamp_sec: f64) -> Option<Vec<u8>> {
 }
 
 ################################################################################
-# [22/45] FILENAME: network.rs | PATH: src-tauri/src/network.rs (97 lines, 3772 bytes)
+# [23/46] FILENAME: network.rs | PATH: src-tauri/src/network.rs (97 lines, 3772 bytes)
 ################################################################################
 
 use serde::{Deserialize, Serialize};
@@ -3787,7 +4232,7 @@ pub fn discover_dlna_renderers(timeout_ms: u64) -> Vec<DlnaDevice> {
 ********************************************************************************
 
 ################################################################################
-# [23/45] FILENAME: app.css | PATH: src/app.css (103 lines, 2228 bytes)
+# [24/46] FILENAME: app.css | PATH: src/app.css (103 lines, 2228 bytes)
 ################################################################################
 
 @import "tailwindcss";
@@ -3895,7 +4340,7 @@ input[type="range"].aether-range::-webkit-slider-thumb:hover {
 }
 
 ################################################################################
-# [24/45] FILENAME: main.ts | PATH: src/main.ts (9 lines, 177 bytes)
+# [25/46] FILENAME: main.ts | PATH: src/main.ts (9 lines, 177 bytes)
 ################################################################################
 
 import { mount } from 'svelte';
@@ -3909,7 +4354,7 @@ const app = mount(App, {
 export default app;
 
 ################################################################################
-# [25/45] FILENAME: App.svelte | PATH: src/App.svelte (52 lines, 1463 bytes)
+# [26/46] FILENAME: App.svelte | PATH: src/App.svelte (52 lines, 1463 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -3966,7 +4411,7 @@ export default app;
 </div>
 
 ################################################################################
-# [26/45] FILENAME: player.ts | PATH: src/lib/types/player.ts (210 lines, 4532 bytes)
+# [27/46] FILENAME: player.ts | PATH: src/lib/types/player.ts (216 lines, 4676 bytes)
 ################################################################################
 
 export interface EqBandConfig {
@@ -4104,6 +4549,12 @@ export interface PlaybackSnapshot {
   activePath: string | null;
   title: string;
   folder: string;
+  mediaType: 'video' | 'audio' | string;
+  artist: string;
+  album: string;
+  coverDataUrl: string;
+  sampleRateHz: number;
+  channels: number;
   paused: boolean;
   positionSec: number;
   durationSec: number;
@@ -4181,7 +4632,7 @@ export type SettingsTabId =
   | 'network';
 
 ################################################################################
-# [27/45] FILENAME: tauriBridge.ts | PATH: src/lib/stores/tauriBridge.ts (556 lines, 15832 bytes)
+# [28/46] FILENAME: tauriBridge.ts | PATH: src/lib/stores/tauriBridge.ts (604 lines, 17461 bytes)
 ################################################################################
 
 import type {
@@ -4635,11 +5086,31 @@ export const bridge = {
     return [];
   },
 
+  async takeLaunchMediaPath(): Promise<string | null> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<string | null>('take_launch_media_path');
+    }
+    return null;
+  },
+
   async getNextEpisode(currentPath: string): Promise<string | null> {
     if (isTauriRuntime()) {
       return tauriInvoke<string | null>('get_next_episode', { currentPath });
     }
     return null;
+  },
+
+  async getPrevEpisode(currentPath: string): Promise<string | null> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<string | null>('get_prev_episode', { currentPath });
+    }
+    return null;
+  },
+
+  async setMiniPlayer(enabled: boolean, mediaKind: 'video' | 'audio'): Promise<void> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<void>('set_mini_player', { enabled, mediaKind });
+    }
   },
 
   async openFileLocation(path: string): Promise<void> {
@@ -4668,8 +5139,36 @@ export const bridge = {
         multiple: false,
         filters: [
           {
-            name: 'Media Files',
-            extensions: ['mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv']
+            name: 'All Media (Video & Audio)',
+            extensions: [
+              'mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv', 'mpg', 'mpeg',
+              'mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka'
+            ]
+          },
+          {
+            name: 'Video Files',
+            extensions: ['mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv', 'mpg', 'mpeg']
+          },
+          {
+            name: 'Audio Files',
+            extensions: ['mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka']
+          }
+        ]
+      });
+      return typeof selected === 'string' ? selected : null;
+    }
+    return null;
+  },
+
+  async pickAudioFile(): Promise<string | null> {
+    if (isTauriRuntime()) {
+      const { open } = await import('@tauri-apps/plugin-dialog');
+      const selected = await open({
+        multiple: false,
+        filters: [
+          {
+            name: 'Audio Files',
+            extensions: ['mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka']
           }
         ]
       });
@@ -4742,7 +5241,7 @@ export const bridge = {
 };
 
 ################################################################################
-# [28/45] FILENAME: playerState.svelte.ts | PATH: src/lib/stores/playerState.svelte.ts (788 lines, 25314 bytes)
+# [29/46] FILENAME: playerState.svelte.ts | PATH: src/lib/stores/playerState.svelte.ts (864 lines, 27897 bytes)
 ################################################################################
 
 import { bridge, cloneConfig, DEFAULT_CONFIG, EQ_PRESETS, isTauriRuntime } from '$lib/stores/tauriBridge';
@@ -4755,6 +5254,13 @@ import type {
   RecentMediaItem,
   SettingsTabId
 } from '$lib/types/player';
+
+const AUDIO_EXT_RE = /\.(mp3|flac|wav|m4a|aac|ogg|opus|wma|alac|aiff|ape|wv|dsf|mka)(\?.*)?$/i;
+
+export function isAudioPath(path: string | null | undefined): boolean {
+  if (!path) return false;
+  return AUDIO_EXT_RE.test(path.trim());
+}
 
 export function formatTimecode(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -4777,6 +5283,12 @@ class AetherPlayerStore {
     activePath: null,
     title: '',
     folder: '',
+    mediaType: 'video',
+    artist: '',
+    album: '',
+    coverDataUrl: '',
+    sampleRateHz: 0,
+    channels: 0,
     paused: true,
     positionSec: 0,
     durationSec: 0,
@@ -4835,7 +5347,9 @@ class AetherPlayerStore {
   toastMessage = $state<string | null>(null);
   loopA = $state<number | null>(null);
   loopB = $state<number | null>(null);
+  trackLoop = $state(false);
   nextEpisodePath = $state<string | null>(null);
+  prevEpisodePath = $state<string | null>(null);
   sleepRemainingSec = $state<number>(0);
 
   isScrubbing = $state(false);
@@ -4876,6 +5390,9 @@ class AetherPlayerStore {
   });
 
   heroRecent = $derived(this.recents.length > 0 ? this.recents[0] : null);
+  isAudioMode = $derived(
+    this.snapshot.mediaType === 'audio' || isAudioPath(this.snapshot.activePath)
+  );
 
   async init(): Promise<void> {
     if (this.initialized) return;
@@ -4903,6 +5420,10 @@ class AetherPlayerStore {
       });
 
       await listen('playback:ended', async () => {
+        if (this.trackLoop && this.snapshot.activePath) {
+          await this.openMedia(this.snapshot.activePath, false);
+          return;
+        }
         if (this.config.playback.autoShutdownAfterPlayback) {
           this.showToast('Playback ended — shutting down in 15s');
           await bridge.triggerSleepShutdown().catch(() => {});
@@ -4910,7 +5431,7 @@ class AetherPlayerStore {
         }
         if (this.config.playback.autoPlayNextInFolder && this.nextEpisodePath) {
           const next = this.nextEpisodePath;
-          this.showToast('Playing next episode');
+          this.showToast(this.isAudioMode ? 'Playing next track' : 'Playing next episode');
           await this.openMedia(next, false);
         }
       });
@@ -4926,6 +5447,11 @@ class AetherPlayerStore {
           await this.openMedia(event.payload.paths[0], true);
         }
       });
+
+      const launchFile = await bridge.takeLaunchMediaPath();
+      if (launchFile) {
+        await this.openMedia(launchFile, true);
+      }
     }
 
     this.startAmbientLoop();
@@ -5020,16 +5546,21 @@ class AetherPlayerStore {
   }
 
   async openMedia(path: string, resume = this.config.playback.autoResume): Promise<void> {
+    const audioGuess = isAudioPath(path);
     this.viewMode = 'player';
     this.loopA = null;
     this.loopB = null;
     this.commandPaletteOpen = false;
+    this.snapshot.mediaType = audioGuess ? 'audio' : 'video';
     this.wakeOsd();
 
     if (isTauriRuntime()) {
       await bridge.openMedia(path, resume);
       this.nextEpisodePath = await bridge.getNextEpisode(path);
-      if (this.config.appearance.alwaysOnTop === 'playing') {
+      this.prevEpisodePath = await bridge.getPrevEpisode(path);
+      if (this.isPip) {
+        await bridge.setMiniPlayer(true, audioGuess ? 'audio' : 'video');
+      } else if (this.config.appearance.alwaysOnTop === 'playing') {
         await bridge.setWindowAlwaysOnTop(true);
       }
     } else {
@@ -5039,6 +5570,10 @@ class AetherPlayerStore {
         activePath: path,
         title: cleanTitle.replace(/\.[^.]+$/, ''),
         folder: 'Local Preview',
+        mediaType: audioGuess ? 'audio' : 'video',
+        artist: '',
+        album: '',
+        coverDataUrl: '',
         paused: false,
         positionSec: 0
       };
@@ -5049,6 +5584,7 @@ class AetherPlayerStore {
       }
       if (!this.config.networkSystem.incognitoMode) {
         const existing = this.recents.filter((r) => r.path !== path);
+        const ext = (cleanTitle.split('.').pop() || '').toUpperCase();
         const item: RecentMediaItem = {
           path,
           title: this.snapshot.title,
@@ -5056,9 +5592,9 @@ class AetherPlayerStore {
           positionSec: 0,
           durationSec: this.snapshot.durationSec || 0,
           lastPlayedTs: Math.floor(Date.now() / 1000),
-          resolutionLabel: '1080p',
-          codecLabel: 'HEVC',
-          hdrLabel: '10-bit',
+          resolutionLabel: audioGuess ? 'Audio' : '1080p',
+          codecLabel: audioGuess ? (ext || 'AUDIO') : 'HEVC',
+          hdrLabel: audioGuess ? 'Studio' : '10-bit',
           thumbnailDataUrl: '',
           pinned: false
         };
@@ -5068,16 +5604,42 @@ class AetherPlayerStore {
     }
   }
 
+  async playNextTrack(): Promise<void> {
+    if (this.nextEpisodePath) {
+      await this.openMedia(this.nextEpisodePath, false);
+    } else {
+      this.showToast('End of folder queue');
+    }
+  }
+
+  async playPrevTrack(): Promise<void> {
+    if (this.prevEpisodePath) {
+      await this.openMedia(this.prevEpisodePath, false);
+    } else {
+      await this.seekTo(0);
+    }
+  }
+
   async openLocalFileObject(file: File): Promise<void> {
     const url = URL.createObjectURL(file);
+    const audio = file.type.startsWith('audio/') || isAudioPath(file.name);
     await this.openMedia(url, false);
     this.snapshot.title = file.name.replace(/\.[^.]+$/, '');
+    this.snapshot.mediaType = audio ? 'audio' : 'video';
   }
 
   async goHome(): Promise<void> {
     this.quickPopoverOpen = false;
     this.castPopoverOpen = false;
     this.screenLocked = false;
+    if (this.isPip) {
+      this.isPip = false;
+      await bridge.setMiniPlayer(false, this.isAudioMode ? 'audio' : 'video');
+    }
+    if (this.isFullscreen) {
+      this.isFullscreen = false;
+      await bridge.setWindowFullscreen(false);
+    }
     this.viewMode = 'home';
     await bridge.stopPlayback();
     if (this.htmlVideoEl) {
@@ -5237,13 +5799,17 @@ class AetherPlayerStore {
   }
 
   async toggleFullscreen(): Promise<void> {
+    if (this.isPip) {
+      this.isPip = false;
+      await bridge.setMiniPlayer(false, this.isAudioMode ? 'audio' : 'video');
+    }
     this.isFullscreen = !this.isFullscreen;
     await bridge.setWindowFullscreen(this.isFullscreen);
     this.wakeOsd();
   }
 
   async togglePip(): Promise<void> {
-    if (!isTauriRuntime() && this.htmlVideoEl && document.pictureInPictureEnabled) {
+    if (!isTauriRuntime() && !this.isAudioMode && this.htmlVideoEl && document.pictureInPictureEnabled) {
       if (document.pictureInPictureElement) {
         await document.exitPictureInPicture().catch(() => {});
         this.isPip = false;
@@ -5253,9 +5819,14 @@ class AetherPlayerStore {
       }
       return;
     }
-    this.isPip = !this.isPip;
-    await bridge.setWindowAlwaysOnTop(this.isPip);
-    this.showToast(this.isPip ? 'Mini PiP Pinned' : 'PiP Off');
+    const nextPip = !this.isPip;
+    this.isPip = nextPip;
+    if (nextPip && this.isFullscreen) {
+      this.isFullscreen = false;
+    }
+    await bridge.setMiniPlayer(nextPip, this.isAudioMode ? 'audio' : 'video');
+    this.wakeOsd();
+    this.showToast(nextPip ? 'Mini Player Active' : 'Full Window Restored');
   }
 
   async takeSnapshot(): Promise<void> {
@@ -5408,6 +5979,10 @@ class AetherPlayerStore {
         this.mediaInfoItem = null;
         return;
       }
+      if (this.isPip) {
+        void this.togglePip();
+        return;
+      }
       if (this.isFullscreen) {
         void this.toggleFullscreen();
         return;
@@ -5535,7 +6110,7 @@ class AetherPlayerStore {
 export const playerState = new AetherPlayerStore();
 
 ################################################################################
-# [29/45] FILENAME: ContextMenu.svelte | PATH: src/lib/components/homescreen/ContextMenu.svelte (92 lines, 2292 bytes)
+# [30/46] FILENAME: ContextMenu.svelte | PATH: src/lib/components/homescreen/ContextMenu.svelte (92 lines, 2292 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -5632,28 +6207,47 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [30/45] FILENAME: HomescreenHub.svelte | PATH: src/lib/components/homescreen/HomescreenHub.svelte (447 lines, 19609 bytes)
+# [31/46] FILENAME: HomescreenHub.svelte | PATH: src/lib/components/homescreen/HomescreenHub.svelte (623 lines, 30141 bytes)
 ################################################################################
 
 <script lang="ts">
   import ContextMenu from '$lib/components/homescreen/ContextMenu.svelte';
-  import { formatRemaining, formatTimecode, playerState } from '$lib/stores/playerState.svelte';
+  import { formatRemaining, formatTimecode, isAudioPath, playerState } from '$lib/stores/playerState.svelte';
   import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
   import type { RecentMediaItem } from '$lib/types/player';
 
   let fileInputEl: HTMLInputElement | undefined = $state();
   let menuState = $state<{ item: RecentMediaItem; x: number; y: number } | null>(null);
   let hoverScrub = $state<{ path: string; pct: number } | null>(null);
+  let mediaFilter = $state<'all' | 'video' | 'audio'>('all');
+  let searchQuery = $state('');
+  let dragOverActive = $state(false);
 
   const themeBg = $derived.by(() => {
     switch (playerState.config.appearance.theme) {
       case 'oled':
         return 'bg-black';
       case 'mica':
-        return 'bg-[#09090B]/70';
+        return 'bg-[#09090B]/78';
       default:
         return 'bg-[#09090B]';
     }
+  });
+
+  function isAudioRecent(item: RecentMediaItem): boolean {
+    return item.resolutionLabel === 'Audio' || isAudioPath(item.path);
+  }
+
+  const filteredRecents = $derived.by(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return playerState.recents.filter((item) => {
+      if (mediaFilter === 'audio' && !isAudioRecent(item)) return false;
+      if (mediaFilter === 'video' && isAudioRecent(item)) return false;
+      if (q && !item.title.toLowerCase().includes(q) && !item.folder.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
   });
 
   const groupedRecents = $derived.by(() => {
@@ -5662,7 +6256,7 @@ export const playerState = new AetherPlayerStore();
     const thisWeek: RecentMediaItem[] = [];
     const earlier: RecentMediaItem[] = [];
 
-    for (const item of playerState.recents) {
+    for (const item of filteredRecents) {
       const age = now - item.lastPlayedTs;
       if (age < 86400) today.push(item);
       else if (age < 86400 * 7) thisWeek.push(item);
@@ -5675,9 +6269,9 @@ export const playerState = new AetherPlayerStore();
     ].filter((g) => g.items.length > 0);
   });
 
-  async function handleOpenFileClick() {
+  async function handleOpenFileClick(audioOnly = false) {
     if (isTauriRuntime()) {
-      const p = await bridge.pickVideoFile();
+      const p = audioOnly ? await bridge.pickAudioFile() : await bridge.pickVideoFile();
       if (p) await playerState.openMedia(p);
     } else {
       fileInputEl?.click();
@@ -5708,66 +6302,91 @@ export const playerState = new AetherPlayerStore();
   }
 </script>
 
-<div class="relative flex h-full w-full flex-col overflow-hidden {themeBg}">
-  <!-- Ultra-subtle radial ambient vignette -->
+<div
+  class="relative flex h-full w-full flex-col overflow-hidden {themeBg}"
+  ondragenter={() => (dragOverActive = true)}
+  ondragleave={() => (dragOverActive = false)}
+  ondrop={() => (dragOverActive = false)}
+  role="presentation"
+>
+  <!-- Ambient studio mesh background -->
   <div
     class="pointer-events-none fixed inset-0"
-    style="background: radial-gradient(ellipse 80% 55% at 50% 0%, #111116 0%, transparent 70%);"
+    style="background:
+      radial-gradient(ellipse 75% 50% at 20% -5%, var(--accent-glow), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 85% 0%, rgba(56, 189, 248, 0.08), transparent 60%);"
   ></div>
+
+  {#if dragOverActive}
+    <div class="pointer-events-none fixed inset-3 z-40 rounded-3xl border-2 border-dashed border-[var(--accent)] bg-black/55 aether-blur flex items-center justify-center">
+      <div class="text-center">
+        <div class="text-base font-semibold text-white">Drop Video or Audio File to Play</div>
+        <p class="mt-1 text-xs text-zinc-400">Instant hardware D3D11VA playback or Audio Studio</p>
+      </div>
+    </div>
+  {/if}
 
   <!-- Hidden file input for standalone browser preview -->
   <input
     bind:this={fileInputEl}
     type="file"
-    accept="video/*,.mkv,.webm,.mp4,.mov,.avi"
+    accept="video/*,audio/*,.mkv,.webm,.mp4,.mov,.avi,.mp3,.flac,.wav,.m4a,.aac,.ogg,.opus"
     class="hidden"
     onchange={handleFileInputChange}
   />
 
-  <!-- Top Minimalist Chrome & Quick Launch Trigger -->
+  <!-- Top Minimalist Chrome & Window Controls -->
   <header
     data-tauri-drag-region
-    class="relative z-10 flex h-13 shrink-0 items-center justify-between px-6 border-b border-white/[0.07]"
+    class="relative z-10 flex h-14 shrink-0 items-center justify-between px-6 border-b border-white/[0.07] bg-black/20"
   >
     <div data-tauri-drag-region class="flex items-center gap-3">
       <div
-        class="flex h-7 w-7 items-center justify-center rounded-lg hairline-border bg-white/[0.04]"
+        class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent)]/30 to-white/[0.04] hairline-border-strong shadow-inner"
       >
-        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="var(--accent)">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="var(--accent)">
           <path d="M7 5.25v13.5l11-6.75L7 5.25z" />
         </svg>
       </div>
-      <span class="text-sm font-semibold tracking-tight text-zinc-100">AetherPlay</span>
-      <span class="rounded-md px-1.5 py-0.5 text-[10px] font-mono-tabular text-zinc-400 bg-white/[0.04] hairline-border">
-        {playerState.snapshot.mpvAvailable ? 'D3D11VA' : 'STANDBY'}
-      </span>
-      {#if playerState.config.networkSystem.incognitoMode}
-        <span class="rounded-md px-2 py-0.5 text-[10px] text-amber-300 bg-amber-500/10 hairline-border">
-          Private Mode
-        </span>
-      {/if}
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold tracking-tight text-white">AetherPlay</span>
+          <span class="rounded-md px-1.5 py-0.5 text-[10px] font-mono-tabular text-indigo-300 bg-indigo-500/10 border border-indigo-500/25">
+            {playerState.snapshot.mpvAvailable ? 'D3D11VA' : 'STANDBY'}
+          </span>
+          {#if playerState.config.networkSystem.incognitoMode}
+            <span class="rounded-md px-2 py-0.5 text-[10px] text-amber-300 bg-amber-500/10 hairline-border">
+              Private
+            </span>
+          {/if}
+        </div>
+      </div>
     </div>
 
     <div class="flex items-center gap-2">
       <button
-        class="flex items-center gap-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.07] hairline-border px-3 py-1.5 text-xs text-zinc-400 hover:text-zinc-100 aether-transition"
+        class="flex items-center gap-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] hairline-border px-3.5 py-1.5 text-xs text-zinc-400 hover:text-zinc-100 aether-transition"
         onclick={() => (playerState.commandPaletteOpen = true)}
       >
-        <span>Open file, LAN URL, or search…</span>
-        <kbd class="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-black/40 hairline-border text-zinc-300">
+        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>Open stream, URL, or search…</span>
+        <kbd class="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-black/45 hairline-border text-zinc-300">
           Ctrl+K
         </kbd>
       </button>
 
       <button
-        class="rounded-lg bg-white/[0.04] hover:bg-white/[0.08] hairline-border px-3 py-1.5 text-xs text-zinc-200 aether-transition"
-        onclick={handleOpenFileClick}
+        class="rounded-xl bg-[var(--accent)] hover:opacity-90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm aether-transition"
+        onclick={() => handleOpenFileClick(false)}
       >
-        Open Media
+        + Open Media
       </button>
 
       <button
-        class="rounded-lg p-1.5 text-zinc-400 hover:text-white hover:bg-white/[0.06] hairline-border aether-transition"
+        class="rounded-xl p-2 text-zinc-400 hover:text-white hover:bg-white/[0.07] hairline-border aether-transition"
         title="Settings (Ctrl+,)"
         onclick={() => (playerState.settingsOpen = true)}
       >
@@ -5778,9 +6397,9 @@ export const playerState = new AetherPlayerStore();
       </button>
 
       <!-- Window Controls -->
-      <div class="ml-2 flex items-center gap-1">
+      <div class="ml-1.5 flex items-center gap-1 pl-2 border-l border-white/[0.08]">
         <button
-          class="h-7 w-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+          class="h-7 w-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.07]"
           onclick={() => bridge.minimizeWindow()}
           title="Minimize"
         >
@@ -5789,7 +6408,7 @@ export const playerState = new AetherPlayerStore();
           </svg>
         </button>
         <button
-          class="h-7 w-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+          class="h-7 w-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.07]"
           onclick={() => bridge.toggleMaximizeWindow()}
           title="Maximize"
         >
@@ -5798,7 +6417,7 @@ export const playerState = new AetherPlayerStore();
           </svg>
         </button>
         <button
-          class="h-7 w-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10"
+          class="h-7 w-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-rose-500/15"
           onclick={() => bridge.closeWindow()}
           title="Close"
         >
@@ -5810,193 +6429,321 @@ export const playerState = new AetherPlayerStore();
     </div>
   </header>
 
-  <!-- Main Scrollable Homescreen Content -->
-  <main class="relative z-10 flex-1 overflow-y-auto aether-scroll px-8 py-7">
-    <div class="mx-auto max-w-6xl space-y-9">
-      <!-- 1. Hero "Continue Watching" Strip -->
+  <!-- Main Scrollable Hub Content -->
+  <main class="relative z-10 flex-1 overflow-y-auto aether-scroll px-8 py-6">
+    <div class="mx-auto max-w-6xl space-y-7">
+      <!-- 1. Hero Section + Quick Launch Action Row -->
       {#if playerState.heroRecent}
         {@const hero = playerState.heroRecent}
-        <section>
-          <div class="mb-3 flex items-center justify-between">
-            <h2 class="text-xs font-medium tracking-wide text-zinc-400">Continue Watching</h2>
-            <span class="font-mono-tabular text-[11px] text-zinc-500">
-              {formatRemaining(hero.positionSec, hero.durationSec)}
-            </span>
-          </div>
-
-          <div
-            class="group relative grid grid-cols-1 md:grid-cols-[360px_1fr] overflow-hidden rounded-2xl bg-[#111116]/90 hairline-border hover:border-white/[0.15] aether-transition"
-          >
-            <div class="relative aspect-video bg-zinc-950 overflow-hidden">
+        {@const heroAudio = isAudioRecent(hero)}
+        <section class="relative overflow-hidden rounded-3xl bg-[#111118]/90 hairline-border-strong shadow-2xl">
+          {#if hero.thumbnailDataUrl}
+            <img
+              src={hero.thumbnailDataUrl}
+              alt=""
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-2xl scale-110"
+            />
+          {/if}
+          <div class="relative grid grid-cols-1 md:grid-cols-[380px_1fr] bg-gradient-to-r from-black/55 via-[#0F0F16]/85 to-[#0F0F16]/95">
+            <button
+              class="group relative aspect-video bg-zinc-950 overflow-hidden text-left"
+              onclick={() => playerState.openMedia(hero.path, true)}
+            >
               {#if hero.thumbnailDataUrl}
                 <img
                   src={hero.thumbnailDataUrl}
                   alt={hero.title}
-                  class="h-full w-full object-cover group-hover:scale-[1.02] aether-transition"
+                  class="h-full w-full object-cover group-hover:scale-[1.03] aether-transition"
                 />
               {:else}
-                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-950/30 to-zinc-950">
-                  <svg viewBox="0 0 24 24" class="h-10 w-10 text-zinc-600" fill="currentColor">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-950/45 via-zinc-950 to-zinc-900">
+                  {#if heroAudio}
+                    <svg viewBox="0 0 24 24" class="h-12 w-12 text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M9 18V5l12-2v13" />
+                      <circle cx="6" cy="18" r="3" />
+                      <circle cx="18" cy="16" r="3" />
+                    </svg>
+                  {:else}
+                    <svg viewBox="0 0 24 24" class="h-12 w-12 text-zinc-500" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  {/if}
                 </div>
               {/if}
-              <div class="absolute inset-x-0 bottom-0 h-1 bg-white/10">
-                <div
-                  class="h-full origin-left bg-[var(--accent)]"
-                  style="width: {watchedPct(hero)}%;"
-                ></div>
+              <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 aether-transition flex items-center justify-center">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-xl">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
               </div>
-            </div>
+              <div class="absolute inset-x-0 bottom-0 h-1.5 bg-white/15">
+                <div class="h-full bg-[var(--accent)]" style="width: {watchedPct(hero)}%;"></div>
+              </div>
+            </button>
 
-            <div class="flex flex-col justify-between p-6">
+            <div class="flex flex-col justify-between p-6 md:p-7">
               <div>
-                <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono-tabular text-zinc-400">
-                  <span class="rounded px-2 py-0.5 bg-white/[0.05] hairline-border text-zinc-200">
-                    {hero.resolutionLabel || '4K'} • {hero.codecLabel || 'HEVC'} • {hero.hdrLabel || '10-bit'}
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono-tabular">
+                    <span class="rounded-md px-2 py-0.5 bg-[var(--accent)]/20 border border-[var(--accent)]/40 text-indigo-200 font-semibold">
+                      {heroAudio ? 'CONTINUE LISTENING' : 'CONTINUE WATCHING'}
+                    </span>
+                    <span class="rounded-md px-2 py-0.5 bg-white/[0.06] hairline-border text-zinc-200">
+                      {hero.resolutionLabel || 'HD'} • {hero.codecLabel || 'AUTO'} • {hero.hdrLabel || '8-bit'}
+                    </span>
+                  </div>
+                  <span class="font-mono-tabular text-[11px] text-zinc-400">
+                    {formatRemaining(hero.positionSec, hero.durationSec)}
                   </span>
-                  <span>{hero.folder}</span>
                 </div>
-                <h1 class="mt-3 text-xl font-semibold tracking-tight text-white line-clamp-1">
+
+                <h1 class="mt-3.5 text-2xl font-semibold tracking-tight text-white line-clamp-1">
                   {hero.title}
                 </h1>
-                <p class="mt-1 font-mono-tabular text-xs text-zinc-400">
-                  {formatTimecode(hero.positionSec)} / {formatTimecode(hero.durationSec)} ({watchedPct(hero)}%)
-                </p>
+                <p class="mt-1 text-xs text-zinc-400 truncate">{hero.folder}</p>
               </div>
 
-              <div class="mt-5 flex items-center gap-3">
-                <button
-                  class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 aether-transition"
-                  onclick={() => playerState.openMedia(hero.path, true)}
-                >
-                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                  <span>Resume Playback</span>
-                </button>
-                <button
-                  class="rounded-xl bg-white/[0.05] hover:bg-white/[0.09] hairline-border px-3.5 py-2 text-xs text-zinc-200 aether-transition"
-                  onclick={() => (playerState.mediaInfoItem = hero)}
-                >
-                  Media Info
-                </button>
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <button
+                    class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 shadow-lg aether-transition"
+                    onclick={() => playerState.openMedia(hero.path, true)}
+                  >
+                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                    <span>Resume ({formatTimecode(hero.positionSec)})</span>
+                  </button>
+                  <button
+                    class="rounded-xl bg-white/[0.06] hover:bg-white/[0.11] hairline-border px-3.5 py-2 text-xs text-zinc-200 aether-transition"
+                    onclick={() => playerState.openMedia(hero.path, false)}
+                  >
+                    Start Over
+                  </button>
+                  <button
+                    class="rounded-xl bg-white/[0.04] hover:bg-white/[0.09] hairline-border px-3 py-2 text-xs text-zinc-300 aether-transition"
+                    onclick={() => (playerState.mediaInfoItem = hero)}
+                  >
+                    Info
+                  </button>
+                </div>
+
+                <div class="font-mono-tabular text-xs text-zinc-400">
+                  {formatTimecode(hero.positionSec)} <span class="text-zinc-600">/</span> {formatTimecode(hero.durationSec)}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      {:else}
-        <!-- Clean Drag & Drop Empty Hero -->
-        <section
-          class="rounded-2xl bg-[#111116]/80 hairline-border p-10 text-center"
-        >
-          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/15 hairline-border text-indigo-400">
-            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
-            </svg>
-          </div>
-          <h1 class="mt-4 text-lg font-semibold tracking-tight text-zinc-100">
-            Drop any video file here to start hardware-accelerated playback
-          </h1>
-          <p class="mt-1.5 text-xs text-zinc-400">
-            Zero-copy D3D11VA pipeline • Keyframe hover thumbnails • Float32 5-band parametric EQ
-          </p>
-          <div class="mt-5 flex items-center justify-center gap-3">
-            <button
-              class="rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
-              onclick={handleOpenFileClick}
-            >
-              Choose Local File
-            </button>
-            <button
-              class="rounded-xl bg-white/[0.05] hover:bg-white/[0.09] hairline-border px-4 py-2 text-xs text-zinc-200"
-              onclick={() => (playerState.commandPaletteOpen = true)}
-            >
-              Open LAN / Stream URL
-            </button>
           </div>
         </section>
       {/if}
 
-      <!-- 2. Time-Grouped Recents Grid -->
-      {#each groupedRecents as group}
-        <section>
-          <h2 class="mb-3 text-xs font-medium tracking-wide text-zinc-400">{group.label}</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {#each group.items as item (item.path)}
-              <div
-                class="group relative flex flex-col overflow-hidden rounded-xl bg-[#111116]/80 hairline-border hover:border-white/[0.16] cursor-pointer aether-transition"
-                onclick={() => playerState.openMedia(item.path, true)}
-                oncontextmenu={(e) => {
-                  e.preventDefault();
-                  menuState = { item, x: e.clientX, y: e.clientY };
-                }}
-                onmousemove={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-                  hoverScrub = { path: item.path, pct };
-                }}
-                onmouseleave={() => (hoverScrub = null)}
-                role="button"
-                tabindex="0"
-                onkeydown={(e) => e.key === 'Enter' && playerState.openMedia(item.path, true)}
+      <!-- 2. Studio Quick Launch Strip (Always visible, prominent when empty) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <button
+          class="group flex items-center gap-3.5 rounded-2xl bg-[#111118]/85 hover:bg-[#171722] hairline-border hover:border-indigo-500/40 p-4 text-left aether-transition"
+          onclick={() => handleOpenFileClick(false)}
+        >
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="2" y="4" width="20" height="16" rx="3" />
+              <path d="m10 9 5 3-5 3V9z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-zinc-100 group-hover:text-white">Open Video</div>
+            <div class="text-[11px] text-zinc-400 truncate">MKV, MP4, 4K HDR • D3D11VA</div>
+          </div>
+        </button>
+
+        <button
+          class="group flex items-center gap-3.5 rounded-2xl bg-[#111118]/85 hover:bg-[#171722] hairline-border hover:border-emerald-500/40 p-4 text-left aether-transition"
+          onclick={() => handleOpenFileClick(true)}
+        >
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-zinc-100 group-hover:text-white">Audio Studio</div>
+            <div class="text-[11px] text-zinc-400 truncate">FLAC, MP3, WAV • 5-Band EQ</div>
+          </div>
+        </button>
+
+        <button
+          class="group flex items-center gap-3.5 rounded-2xl bg-[#111118]/85 hover:bg-[#171722] hairline-border hover:border-sky-500/40 p-4 text-left aether-transition"
+          onclick={() => (playerState.commandPaletteOpen = true)}
+        >
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-zinc-100 group-hover:text-white">Network Stream</div>
+            <div class="text-[11px] text-zinc-400 truncate">HTTP, HLS (M3U8), SMB, DLNA</div>
+          </div>
+        </button>
+
+        <button
+          class="group flex items-center gap-3.5 rounded-2xl bg-[#111118]/85 hover:bg-[#171722] hairline-border hover:border-amber-500/40 p-4 text-left aether-transition"
+          onclick={handlePinFolder}
+        >
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+              <path d="M12 11v6M9 14h6" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-zinc-100 group-hover:text-white">Pin Folder</div>
+            <div class="text-[11px] text-zinc-400 truncate">Auto-Next episodes & albums</div>
+          </div>
+        </button>
+      </section>
+
+      <!-- 3. Recent Media Section (or Helpful Drop Hint when empty) -->
+      {#if playerState.recents.length === 0}
+        <section class="rounded-3xl border border-dashed border-white/[0.12] bg-white/[0.02] p-10 text-center">
+          <div class="text-sm font-medium text-zinc-200">
+            Drag & drop any video or music file anywhere onto this window
+          </div>
+          <p class="mt-1.5 text-xs text-zinc-500">
+            Shortcuts: <span class="font-mono-tabular text-zinc-300">Space</span> Play/Pause •
+            <span class="font-mono-tabular text-zinc-300">Hold Space</span> 2x Speed •
+            <span class="font-mono-tabular text-zinc-300">Tab</span> Telemetry HUD •
+            <span class="font-mono-tabular text-zinc-300">Ctrl+K</span> Stream Launcher
+          </p>
+        </section>
+      {:else}
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-1.5 rounded-xl bg-white/[0.04] p-1 hairline-border">
+            {#each [['all', 'All Media'], ['video', 'Videos'], ['audio', 'Audio']] as [key, label]}
+              <button
+                class="rounded-lg px-3 py-1 text-xs aether-transition {mediaFilter === key
+                  ? 'bg-[var(--accent)] text-white font-medium'
+                  : 'text-zinc-400 hover:text-zinc-200'}"
+                onclick={() => (mediaFilter = key as 'all' | 'video' | 'audio')}
               >
-                <div class="relative aspect-video bg-zinc-950 overflow-hidden">
-                  {#if item.thumbnailDataUrl}
-                    <img
-                      src={item.thumbnailDataUrl}
-                      alt={item.title}
-                      class="h-full w-full object-cover group-hover:scale-[1.02] aether-transition"
-                    />
-                  {:else}
-                    <div class="flex h-full w-full items-center justify-center text-zinc-700">
-                      <svg viewBox="0 0 24 24" class="h-7 w-7" fill="currentColor">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  {/if}
-
-                  <div class="absolute top-2 right-2 flex items-center gap-1.5">
-                    {#if item.pinned}
-                      <span class="rounded-md bg-black/70 px-1.5 py-0.5 text-[10px] text-indigo-300 hairline-border">
-                        Pinned
-                      </span>
-                    {/if}
-                    <span class="rounded-md bg-black/70 px-1.5 py-0.5 font-mono-tabular text-[10px] text-zinc-200 hairline-border">
-                      {watchedPct(item)}%
-                    </span>
-                  </div>
-
-                  <!-- Hover Progress Scrubber Bar -->
-                  <div class="absolute inset-x-0 bottom-0 h-1 bg-white/15">
-                    <div
-                      class="h-full bg-[var(--accent)]"
-                      style="width: {hoverScrub?.path === item.path ? hoverScrub.pct : watchedPct(item)}%;"
-                    ></div>
-                  </div>
-                </div>
-
-                <div class="p-3">
-                  <div class="text-[13px] font-medium text-zinc-100 truncate">{item.title}</div>
-                  <div class="mt-1 flex items-center justify-between text-[11px] font-mono-tabular text-zinc-500">
-                    <span class="truncate">{item.codecLabel || 'Video'}</span>
-                    <span>{formatRemaining(item.positionSec, item.durationSec)}</span>
-                  </div>
-                </div>
-              </div>
+                {label}
+              </button>
             {/each}
           </div>
-        </section>
-      {/each}
 
-      <!-- 3. Smart Local Library & Folder Watchlist -->
-      <section>
+          <div class="flex items-center gap-2">
+            <input
+              bind:value={searchQuery}
+              type="text"
+              placeholder="Filter recents…"
+              class="w-48 rounded-xl bg-white/[0.04] hairline-border px-3 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        {#each groupedRecents as group}
+          <section>
+            <h2 class="mb-3 text-xs font-medium tracking-wide text-zinc-400">{group.label}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {#each group.items as item (item.path)}
+                {@const itemAudio = isAudioRecent(item)}
+                <div
+                  class="group relative flex flex-col overflow-hidden rounded-2xl bg-[#111118]/90 hairline-border hover:border-white/[0.2] hover:-translate-y-0.5 cursor-pointer aether-transition shadow-lg"
+                  onclick={() => playerState.openMedia(item.path, true)}
+                  oncontextmenu={(e) => {
+                    e.preventDefault();
+                    menuState = { item, x: e.clientX, y: e.clientY };
+                  }}
+                  onmousemove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                    hoverScrub = { path: item.path, pct };
+                  }}
+                  onmouseleave={() => (hoverScrub = null)}
+                  role="button"
+                  tabindex="0"
+                  onkeydown={(e) => e.key === 'Enter' && playerState.openMedia(item.path, true)}
+                >
+                  <div class="relative aspect-video bg-zinc-950 overflow-hidden">
+                    {#if item.thumbnailDataUrl}
+                      <img
+                        src={item.thumbnailDataUrl}
+                        alt={item.title}
+                        class="h-full w-full object-cover group-hover:scale-[1.03] aether-transition"
+                      />
+                    {:else}
+                      <div class="flex h-full w-full items-center justify-center bg-gradient-to-br {itemAudio ? 'from-emerald-950/40 via-zinc-950 to-indigo-950/30' : 'from-zinc-900 to-zinc-950'}">
+                        {#if itemAudio}
+                          <svg viewBox="0 0 24 24" class="h-8 w-8 text-emerald-400/80" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                          </svg>
+                        {:else}
+                          <svg viewBox="0 0 24 24" class="h-8 w-8 text-zinc-700" fill="currentColor">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        {/if}
+                      </div>
+                    {/if}
+
+                    <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 aether-transition flex items-center justify-center">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-black/75 hairline-border-strong text-white">
+                        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                      </span>
+                    </div>
+
+                    <div class="absolute top-2 left-2 flex items-center gap-1">
+                      <span class="rounded-md px-1.5 py-0.5 text-[10px] font-mono-tabular backdrop-blur-md {itemAudio
+                        ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/35'
+                        : 'bg-black/65 text-zinc-200 hairline-border'}">
+                        {item.resolutionLabel || (itemAudio ? 'Audio' : 'Video')}
+                      </span>
+                    </div>
+
+                    <div class="absolute top-2 right-2 flex items-center gap-1.5">
+                      {#if item.pinned}
+                        <span class="rounded-md bg-indigo-500/25 px-1.5 py-0.5 text-[10px] text-indigo-200 border border-indigo-400/35">
+                          Pinned
+                        </span>
+                      {/if}
+                      <span class="rounded-md bg-black/70 px-1.5 py-0.5 font-mono-tabular text-[10px] text-zinc-200 hairline-border">
+                        {watchedPct(item)}%
+                      </span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="absolute inset-x-0 bottom-0 h-1 bg-white/15">
+                      <div
+                        class="h-full bg-[var(--accent)]"
+                        style="width: {hoverScrub?.path === item.path ? hoverScrub.pct : watchedPct(item)}%;"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5">
+                    <div class="text-[13px] font-medium text-zinc-100 truncate">{item.title}</div>
+                    <div class="mt-1 flex items-center justify-between text-[11px] font-mono-tabular text-zinc-500">
+                      <span class="truncate">{item.codecLabel || (itemAudio ? 'Audio' : 'Video')}</span>
+                      <span>{formatRemaining(item.positionSec, item.durationSec)}</span>
+                    </div>
+                  </div>
+                </div>
+              {/each}
+            </div>
+          </section>
+        {/each}
+      {/if}
+
+      <!-- 4. Smart Local Library & Folder Watchlist -->
+      <section class="pb-4">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="text-xs font-medium tracking-wide text-zinc-400">
             Smart Local Library & Folder Watchlist
           </h2>
           <button
-            class="rounded-lg bg-white/[0.04] hover:bg-white/[0.08] hairline-border px-2.5 py-1 text-[11px] text-zinc-200"
+            class="rounded-lg bg-white/[0.05] hover:bg-white/[0.09] hairline-border px-2.5 py-1 text-[11px] text-zinc-200"
             onclick={handlePinFolder}
           >
             + Pin Folder
@@ -6004,12 +6751,12 @@ export const playerState = new AetherPlayerStore();
         </div>
 
         {#if playerState.folders.length === 0}
-          <div class="rounded-xl bg-[#111116]/60 hairline-border p-5 flex items-center justify-between">
+          <div class="rounded-2xl bg-[#111118]/70 hairline-border p-5 flex items-center justify-between gap-4">
             <div class="text-xs text-zinc-400">
-              Pin folders like Movies, Anime, or Lectures for automatic sequential episode detection.
+              Pin folders like Movies, Anime, Courses, or Music Albums for one-click browsing and automatic next-track playback.
             </div>
             <button
-              class="rounded-lg bg-white/[0.06] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200"
+              class="shrink-0 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] hairline-border px-3.5 py-1.5 text-xs text-zinc-200"
               onclick={handlePinFolder}
             >
               Add Folder
@@ -6018,16 +6765,16 @@ export const playerState = new AetherPlayerStore();
         {:else}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {#each playerState.folders as folder (folder.path)}
-              <div class="rounded-xl bg-[#111116]/80 hairline-border p-4">
+              <div class="rounded-2xl bg-[#111118]/85 hairline-border p-4">
                 <div class="flex items-center justify-between pb-3 border-b border-white/[0.07]">
-                  <div>
-                    <div class="text-sm font-medium text-zinc-100">{folder.label}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium text-zinc-100 truncate">{folder.label}</div>
                     <div class="text-[11px] font-mono-tabular text-zinc-500 truncate max-w-xs">
-                      {folder.path} • {folder.fileCount} files
+                      {folder.path} • {folder.fileCount} items
                     </div>
                   </div>
                   <button
-                    class="text-[11px] text-zinc-500 hover:text-rose-400"
+                    class="shrink-0 text-[11px] text-zinc-500 hover:text-rose-400"
                     onclick={async () => {
                       await bridge.unpinLibraryFolder(folder.path);
                       await playerState.refreshLibrary();
@@ -6037,13 +6784,17 @@ export const playerState = new AetherPlayerStore();
                   </button>
                 </div>
 
-                <div class="mt-2.5 max-h-40 overflow-y-auto aether-scroll space-y-1">
-                  {#each folder.files.slice(0, 12) as file}
+                <div class="mt-2.5 max-h-44 overflow-y-auto aether-scroll space-y-1">
+                  {#each folder.files.slice(0, 16) as file}
+                    {@const fileAudio = isAudioPath(file.path)}
                     <button
-                      class="w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-white/[0.06] text-zinc-200"
+                      class="w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-white/[0.07] text-zinc-200"
                       onclick={() => playerState.openMedia(file.path, true)}
                     >
-                      <span class="truncate pr-2">{file.title}</span>
+                      <span class="flex items-center gap-2 truncate pr-2">
+                        <span class="h-1.5 w-1.5 rounded-full shrink-0 {fileAudio ? 'bg-emerald-400' : 'bg-indigo-400'}"></span>
+                        <span class="truncate">{file.title}</span>
+                      </span>
                       <span class="shrink-0 flex items-center gap-2 font-mono-tabular text-[10px] text-zinc-500">
                         {#if file.nextEpisodePath}
                           <span class="text-indigo-400">Auto-Next</span>
@@ -6084,7 +6835,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [31/45] FILENAME: CommandPalette.svelte | PATH: src/lib/components/palette/CommandPalette.svelte (196 lines, 7801 bytes)
+# [32/46] FILENAME: CommandPalette.svelte | PATH: src/lib/components/palette/CommandPalette.svelte (196 lines, 7819 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -6230,8 +6981,8 @@ export const playerState = new AetherPlayerStore();
           class="w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs text-zinc-200 hover:bg-white/[0.06]"
           onclick={pickLocalFile}
         >
-          <span>Browse Local Video File…</span>
-          <span class="font-mono-tabular text-[11px] text-zinc-500">D3D11VA</span>
+          <span>Browse Local Video or Audio File…</span>
+          <span class="font-mono-tabular text-[11px] text-zinc-500">D3D11VA / Studio</span>
         </button>
         <button
           class="w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs text-zinc-200 hover:bg-white/[0.06]"
@@ -6285,7 +7036,541 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [32/45] FILENAME: MediaInfoModal.svelte | PATH: src/lib/components/player/MediaInfoModal.svelte (63 lines, 2273 bytes)
+# [33/46] FILENAME: AudioPlayerStudio.svelte | PATH: src/lib/components/player/AudioPlayerStudio.svelte (529 lines, 23282 bytes)
+################################################################################
+
+<script lang="ts">
+  import TimelineScrubber from '$lib/components/player/TimelineScrubber.svelte';
+  import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
+  import { bridge, EQ_PRESETS } from '$lib/stores/tauriBridge';
+
+  let canvasEl: HTMLCanvasElement | undefined = $state();
+  let volumeExpanded = $state(false);
+
+  const presetNames = Object.keys(EQ_PRESETS);
+
+  const audioFormatLabel = $derived.by(() => {
+    const parts: string[] = [];
+    const codec = playerState.snapshot.telemetry.audioCodec;
+    if (codec) parts.push(codec.toUpperCase());
+    if (playerState.snapshot.sampleRateHz > 0) {
+      parts.push(`${(playerState.snapshot.sampleRateHz / 1000).toFixed(1)} kHz`);
+    }
+    if (playerState.snapshot.channels > 0) {
+      parts.push(
+        playerState.snapshot.channels === 2
+          ? 'Stereo'
+          : playerState.snapshot.channels === 1
+            ? 'Mono'
+            : `${playerState.snapshot.channels}ch`
+      );
+    }
+    if (playerState.snapshot.telemetry.audioBitrateKbps > 0) {
+      parts.push(`${Math.round(playerState.snapshot.telemetry.audioBitrateKbps)} kbps`);
+    }
+    return parts.join(' • ') || 'Studio Audio';
+  });
+
+  // Smooth 60fps canvas spectrum bars driven by playback state, speed, volume & active 5-band EQ curve
+  $effect(() => {
+    const canvas = canvasEl;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    const barCount = 40;
+    const heights = new Float32Array(barCount);
+
+    const draw = (ts: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const paused = playerState.snapshot.paused;
+      const muted = playerState.snapshot.muted || playerState.snapshot.volumePct === 0;
+      const volScale = muted ? 0.08 : Math.min(1.4, Math.max(0.25, playerState.snapshot.volumePct / 100));
+      const speed = playerState.snapshot.speed || 1;
+      const bands = playerState.config.audioEq.eqBands;
+      const eqActive = playerState.config.audioEq.eqEnabled;
+      const accent = playerState.config.appearance.accentColor || '#6366F1';
+      const t = (ts / 1000) * speed;
+
+      const gap = 4;
+      const barW = Math.max(3, (w - gap * (barCount - 1)) / barCount);
+
+      for (let i = 0; i < barCount; i++) {
+        const norm = i / (barCount - 1);
+        const bandIdx = Math.min(bands.length - 1, Math.floor(norm * bands.length));
+        const eqBoost = eqActive ? 1 + (bands[bandIdx]?.gainDb ?? 0) * 0.05 : 1;
+
+        let target = 0.08;
+        if (!paused) {
+          const wave1 = Math.sin(t * 4.2 + i * 0.45) * 0.5 + 0.5;
+          const wave2 = Math.cos(t * 6.8 - i * 0.72) * 0.5 + 0.5;
+          const wave3 = Math.sin(t * 2.5 + i * 1.15) * 0.5 + 0.5;
+          const envelope = 1 - Math.abs(norm - 0.38) * 0.55;
+          target = (0.14 + (wave1 * 0.42 + wave2 * 0.34 + wave3 * 0.24) * 0.82 * envelope) * volScale * eqBoost;
+        }
+        target = Math.max(0.06, Math.min(1, target));
+        heights[i] += (target - heights[i]) * (paused ? 0.12 : 0.24);
+
+        const bh = Math.max(4, heights[i] * (h - 6));
+        const x = i * (barW + gap);
+        const y = h - bh;
+
+        const grad = ctx.createLinearGradient(0, y, 0, h);
+        grad.addColorStop(0, accent);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.25)');
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, bh, 3);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(draw);
+    };
+
+    rafId = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(rafId);
+  });
+</script>
+
+{#if playerState.isPip}
+  <!-- Compact Audio Mini Player Mode (420x160) -->
+  <div class="relative flex h-full w-full flex-col justify-between bg-[#0B0B10]/95 px-4 py-3 overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0 opacity-50"
+      style="background: radial-gradient(circle at 15% 20%, var(--accent-glow), transparent 60%);"
+    ></div>
+
+    <!-- Top Drag & Meta Row -->
+    <div data-tauri-drag-region class="relative z-10 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white/[0.06] hairline-border flex items-center justify-center">
+          {#if playerState.snapshot.coverDataUrl}
+            <img src={playerState.snapshot.coverDataUrl} alt="Cover" class="h-full w-full object-cover" />
+          {:else}
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          {/if}
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-white truncate">
+            {playerState.snapshot.title || 'Audio Track'}
+          </div>
+          <div class="text-[10px] text-zinc-400 truncate">
+            {playerState.snapshot.artist || audioFormatLabel}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.08]"
+          onclick={() => playerState.togglePip()}
+          title="Expand to Studio"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+        </button>
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10"
+          onclick={() => bridge.closeWindow()}
+          title="Close"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-10 -my-1">
+      <TimelineScrubber />
+    </div>
+
+    <!-- Bottom Compact Controls -->
+    <div class="relative z-10 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+          onclick={() => playerState.playPrevTrack()}
+          title="Previous Track"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+          </svg>
+        </button>
+        <button
+          class="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent)] text-white hover:opacity-90"
+          onclick={() => playerState.togglePause()}
+          title="Play / Pause"
+        >
+          {#if playerState.snapshot.paused}
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          {:else}
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          {/if}
+        </button>
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+          onclick={() => playerState.playNextTrack()}
+          title="Next Track"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+            <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+          </svg>
+        </button>
+      </div>
+
+      <span class="font-mono-tabular text-[11px] text-zinc-300">
+        {formatTimecode(playerState.snapshot.positionSec)} / {formatTimecode(playerState.snapshot.durationSec)}
+      </span>
+
+      <div class="flex items-center gap-1">
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+          onclick={() => playerState.toggleMute()}
+          title="Mute"
+        >
+          {#if playerState.snapshot.muted || playerState.snapshot.volumePct === 0}
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+            </svg>
+          {:else}
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+          {/if}
+        </button>
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+          onclick={() => playerState.goHome()}
+          title="Back to Home"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+{:else}
+  <!-- Full Audio Player Studio -->
+  <div class="relative flex h-full w-full flex-col overflow-hidden bg-[#09090B]">
+    <!-- Atmospheric Studio Glow & Optional Blurred Album Backdrop -->
+    {#if playerState.snapshot.coverDataUrl}
+      <img
+        src={playerState.snapshot.coverDataUrl}
+        alt=""
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-3xl scale-110"
+      />
+    {/if}
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background:
+        radial-gradient(ellipse 65% 55% at 50% 35%, var(--accent-glow), transparent 70%),
+        linear-gradient(180deg, rgba(9,9,11,0.55) 0%, rgba(9,9,11,0.92) 100%);"
+    ></div>
+
+    <!-- Top Chrome with Window Controls -->
+    <header
+      data-tauri-drag-region
+      class="relative z-20 flex h-14 shrink-0 items-center justify-between px-6 border-b border-white/[0.06]"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.07] hover:bg-white/[0.14] hairline-border text-zinc-100"
+          title="Back to Homescreen (Esc)"
+          onclick={() => playerState.goHome()}
+        >
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="rounded-md bg-[var(--accent)]/20 border border-[var(--accent)]/40 px-2 py-0.5 text-[10px] font-semibold text-indigo-200">
+              AUDIO STUDIO
+            </span>
+            <span class="font-mono-tabular text-[11px] text-zinc-400 truncate">{audioFormatLabel}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          class="rounded-lg bg-white/[0.05] hover:bg-white/[0.1] hairline-border px-3 py-1.5 text-xs text-zinc-200"
+          onclick={() => {
+            playerState.settingsTab = 'audio';
+            playerState.settingsOpen = true;
+          }}
+        >
+          5-Band EQ
+        </button>
+        <button
+          class="rounded-lg bg-white/[0.05] hover:bg-white/[0.1] hairline-border px-3 py-1.5 text-xs text-zinc-200"
+          onclick={() => playerState.togglePip()}
+          title="Switch to Mini Audio Bar"
+        >
+          Mini Player
+        </button>
+
+        <div class="ml-1 flex items-center gap-1 pl-2 border-l border-white/[0.08]">
+          <button
+            class="h-7 w-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08]"
+            onclick={() => bridge.minimizeWindow()}
+            title="Minimize"
+          >
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" stroke="currentColor" stroke-width="1.75" fill="none">
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+          <button
+            class="h-7 w-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08]"
+            onclick={() => bridge.toggleMaximizeWindow()}
+            title="Maximize"
+          >
+            <svg viewBox="0 0 24 24" class="h-3 w-3" stroke="currentColor" stroke-width="1.75" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+            </svg>
+          </button>
+          <button
+            class="h-7 w-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-rose-500/15"
+            onclick={() => bridge.closeWindow()}
+            title="Close"
+          >
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" stroke="currentColor" stroke-width="1.75" fill="none">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Stage: Album Art + Track Metadata + Live Visualizer + EQ Presets -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-8 py-4 min-h-0">
+      <div class="relative group">
+        <div
+          class="absolute -inset-3 rounded-[28px] opacity-60 blur-2xl transition-opacity duration-500 {playerState.snapshot.paused ? 'opacity-20' : 'opacity-65'}"
+          style="background: radial-gradient(circle, var(--accent-glow), transparent 70%);"
+        ></div>
+        <div class="relative h-52 w-52 sm:h-60 sm:w-60 overflow-hidden rounded-3xl bg-[#121218] hairline-border-strong shadow-2xl flex items-center justify-center">
+          {#if playerState.snapshot.coverDataUrl}
+            <img
+              src={playerState.snapshot.coverDataUrl}
+              alt={playerState.snapshot.title}
+              class="h-full w-full object-cover"
+            />
+          {:else}
+            <div class="flex flex-col items-center justify-center gap-3 text-center p-6">
+              <div class="flex h-24 w-24 items-center justify-center rounded-full bg-white/[0.04] hairline-border-strong shadow-inner">
+                <svg viewBox="0 0 24 24" class="h-11 w-11 text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <span class="font-mono-tabular text-[11px] uppercase tracking-widest text-zinc-400">
+                {playerState.snapshot.telemetry.audioCodec || 'Hi-Fi Audio'}
+              </span>
+            </div>
+          {/if}
+        </div>
+      </div>
+
+      <div class="mt-6 text-center max-w-xl">
+        <h1 class="text-2xl font-semibold tracking-tight text-white truncate">
+          {playerState.snapshot.title || 'Untitled Audio'}
+        </h1>
+        <p class="mt-1 text-sm text-zinc-400 truncate">
+          {#if playerState.snapshot.artist || playerState.snapshot.album}
+            {[playerState.snapshot.artist, playerState.snapshot.album].filter(Boolean).join(' — ')}
+          {:else}
+            {playerState.snapshot.folder || 'Local Library'}
+          {/if}
+        </p>
+      </div>
+
+      <!-- Live 40-bar Spectrum Visualizer -->
+      <div class="mt-5 w-full max-w-lg rounded-2xl bg-white/[0.03] hairline-border px-4 py-2.5">
+        <canvas bind:this={canvasEl} width="460" height="56" class="w-full h-14 block"></canvas>
+      </div>
+
+      <!-- Instant EQ Preset Strip -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+        {#each presetNames as preset}
+          <button
+            class="rounded-full px-3 py-1 text-[11px] hairline-border aether-transition {playerState.config.audioEq.eqPreset === preset
+              ? 'bg-[var(--accent)] text-white border-transparent font-medium'
+              : 'bg-white/[0.04] text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.08]'}"
+            onclick={() => playerState.applyEqPreset(preset)}
+          >
+            {preset}
+          </button>
+        {/each}
+      </div>
+    </main>
+
+    <!-- Bottom Studio Transport Dock -->
+    <footer class="relative z-20 mx-auto mb-5 w-[calc(100%-2rem)] max-w-5xl rounded-2xl bg-[#111116]/90 aether-blur hairline-border-strong px-5 pt-2.5 pb-3.5 shadow-2xl">
+      <TimelineScrubber />
+
+      <div class="mt-2 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-[140px] font-mono-tabular text-xs text-zinc-200">
+          <span>{formatTimecode(playerState.snapshot.positionSec)}</span>
+          <span class="text-zinc-500">/ {formatTimecode(playerState.snapshot.durationSec)}</span>
+        </div>
+
+        <!-- Center Transport -->
+        <div class="flex items-center gap-2.5">
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-zinc-200 disabled:opacity-40"
+            onclick={() => playerState.playPrevTrack()}
+            title="Previous Track"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-[11px] font-mono-tabular text-zinc-200"
+            onclick={() => playerState.seekBy(-10)}
+            title="Rewind 10s"
+          >
+            -10
+          </button>
+          <button
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent)] text-white shadow-lg hover:opacity-90 aether-transition"
+            onclick={(e) => {
+              (e.currentTarget as HTMLElement).blur();
+              void playerState.togglePause();
+            }}
+            title="Play / Pause (Space)"
+          >
+            {#if playerState.snapshot.paused}
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            {:else}
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            {/if}
+          </button>
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-[11px] font-mono-tabular text-zinc-200"
+            onclick={() => playerState.seekBy(10)}
+            title="Forward 10s"
+          >
+            +10
+          </button>
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-zinc-200"
+            onclick={() => playerState.playNextTrack()}
+            title="Next Track"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+              <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Studio Controls: Repeat, Volume (200% Boost), Speed, Settings -->
+        <div class="flex items-center gap-2">
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-lg hairline-border aether-transition {playerState.trackLoop
+              ? 'bg-[var(--accent)]/20 text-indigo-300 border-[var(--accent)]/50'
+              : 'bg-white/[0.04] text-zinc-400 hover:text-white'}"
+            onclick={() => {
+              playerState.trackLoop = !playerState.trackLoop;
+              playerState.showToast(playerState.trackLoop ? 'Track Repeat On' : 'Track Repeat Off');
+            }}
+            title="Repeat Current Track"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M17 1l4 4-4 4" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <path d="M7 23l-4-4 4-4" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
+          </button>
+
+          <div
+            class="flex items-center gap-1.5"
+            onmouseenter={() => (volumeExpanded = true)}
+            onmouseleave={() => (volumeExpanded = false)}
+            role="group"
+            aria-label="Audio Volume"
+          >
+            <button
+              class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+              onclick={() => playerState.toggleMute()}
+              title="Mute (M)"
+            >
+              {#if playerState.snapshot.muted || playerState.snapshot.volumePct === 0}
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+                </svg>
+              {:else}
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+              {/if}
+            </button>
+            <div class="relative flex items-center {volumeExpanded ? 'w-28' : 'w-20'} transition-all duration-150">
+              {#if playerState.config.audioEq.maxVolumeBoostPct > 100}
+                <div
+                  class="pointer-events-none absolute top-1/2 -translate-y-1/2 h-2.5 w-[2px] bg-white/50"
+                  style="left: {(100 / playerState.config.audioEq.maxVolumeBoostPct) * 100}%;"
+                ></div>
+              {/if}
+              <input
+                type="range"
+                min="0"
+                max={playerState.config.audioEq.maxVolumeBoostPct}
+                step="1"
+                value={playerState.snapshot.volumePct}
+                onpointerdown={() => (playerState.isAdjustingVolume = true)}
+                onpointerup={() => (playerState.isAdjustingVolume = false)}
+                onpointercancel={() => (playerState.isAdjustingVolume = false)}
+                oninput={(e) => playerState.setVolume(Number((e.currentTarget as HTMLInputElement).value))}
+                class="aether-range w-full"
+              />
+            </div>
+            <span class="font-mono-tabular text-[11px] text-zinc-400 w-9">
+              {Math.round(playerState.snapshot.volumePct)}%
+            </span>
+          </div>
+
+          <button
+            class="rounded-lg px-2 py-1 text-[11px] font-mono-tabular bg-white/[0.04] hover:bg-white/[0.1] hairline-border text-zinc-200"
+            onclick={() => {
+              const next = playerState.snapshot.speed >= 2.0 ? 1.0 : playerState.snapshot.speed + 0.25;
+              void playerState.setSpeed(next);
+            }}
+            title="Playback Speed"
+          >
+            {playerState.snapshot.speed.toFixed(1)}x
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+{/if}
+
+################################################################################
+# [34/46] FILENAME: MediaInfoModal.svelte | PATH: src/lib/components/player/MediaInfoModal.svelte (63 lines, 2273 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -6353,14 +7638,15 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [33/45] FILENAME: PlayerViewport.svelte | PATH: src/lib/components/player/PlayerViewport.svelte (467 lines, 20921 bytes)
+# [35/46] FILENAME: PlayerViewport.svelte | PATH: src/lib/components/player/PlayerViewport.svelte (553 lines, 25170 bytes)
 ################################################################################
 
 <script lang="ts">
+  import AudioPlayerStudio from '$lib/components/player/AudioPlayerStudio.svelte';
   import QuickSettingsPopover from '$lib/components/player/QuickSettingsPopover.svelte';
   import TimelineScrubber from '$lib/components/player/TimelineScrubber.svelte';
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
-  import { cloneConfig, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig, isTauriRuntime } from '$lib/stores/tauriBridge';
 
   let videoEl: HTMLVideoElement | undefined = $state();
   let volumeExpanded = $state(false);
@@ -6431,29 +7717,17 @@ export const playerState = new AetherPlayerStore();
 </script>
 
 <div
-  class="relative h-full w-full overflow-hidden {isTauriRuntime() ? 'bg-transparent' : 'bg-black'}"
+  class="relative h-full w-full overflow-hidden {playerState.isAudioMode ? 'bg-[#09090B]' : isTauriRuntime() ? 'bg-transparent' : 'bg-black'}"
   onmousemove={() => !playerState.screenLocked && playerState.wakeOsd()}
   onwheel={handleWheel}
   role="region"
-  aria-label="Video Player Viewport"
+  aria-label="Media Player Viewport"
 >
-  <!-- Adaptive Ambient Cinema Glow (2 Hz corner averages, GPU opacity/transform only) -->
-  {#if playerState.config.appearance.ambientGlow}
-    <div
-      class="pointer-events-none absolute inset-0 aether-transition"
-      style="background:
-        radial-gradient(circle at 0% 0%, {playerState.ambientGlow.topLeft}, transparent 42%),
-        radial-gradient(circle at 100% 0%, {playerState.ambientGlow.topRight}, transparent 42%),
-        radial-gradient(circle at 0% 100%, {playerState.ambientGlow.bottomLeft}, transparent 42%),
-        radial-gradient(circle at 100% 100%, {playerState.ambientGlow.bottomRight}, transparent 42%);"
-    ></div>
-  {/if}
-
-  <!-- Browser Preview Video Element (In Tauri v2, libmpv renders directly to child HWND underneath) -->
+  <!-- Browser Preview Video/Audio Element (In Tauri v2, libmpv renders directly to synchronized backdrop HWND) -->
   {#if !isTauriRuntime()}
     <video
       bind:this={videoEl}
-      class="h-full w-full {playerState.config.videoGpu.aspectRatio === 'fill' ? 'object-cover' : 'object-contain'}"
+      class="{playerState.isAudioMode ? 'hidden' : 'h-full w-full'} {playerState.config.videoGpu.aspectRatio === 'fill' ? 'object-cover' : 'object-contain'}"
       style="filter: brightness({1 + playerState.config.videoGpu.brightness / 100}) contrast({1 + playerState.config.videoGpu.contrast / 100}) saturate({1 + playerState.config.videoGpu.saturation / 100}) hue-rotate({playerState.config.videoGpu.hue * 1.8}deg);"
       ontimeupdate={() => {
         if (videoEl) playerState.snapshot.positionSec = videoEl.currentTime;
@@ -6469,15 +7743,32 @@ export const playerState = new AetherPlayerStore();
     >
       <track kind="captions" />
     </video>
-  {:else if !playerState.snapshot.mpvAvailable}
-    <!-- Diagnostic notice only when libmpv-2.dll is missing from binary folder -->
-    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div class="rounded-2xl bg-[#09090B]/90 hairline-border-strong px-6 py-4 text-center max-w-md">
-        <div class="text-xs font-semibold text-amber-300">libmpv-2.dll Not Loaded</div>
-        <p class="mt-1.5 text-[11px] text-zinc-400">{playerState.snapshot.backendStatus}</p>
-      </div>
-    </div>
   {/if}
+
+  {#if playerState.isAudioMode}
+    <AudioPlayerStudio />
+  {:else}
+    <!-- Adaptive Ambient Cinema Glow (2 Hz corner averages) -->
+    {#if playerState.config.appearance.ambientGlow}
+      <div
+        class="pointer-events-none absolute inset-0 aether-transition"
+        style="background:
+          radial-gradient(circle at 0% 0%, {playerState.ambientGlow.topLeft}, transparent 42%),
+          radial-gradient(circle at 100% 0%, {playerState.ambientGlow.topRight}, transparent 42%),
+          radial-gradient(circle at 0% 100%, {playerState.ambientGlow.bottomLeft}, transparent 42%),
+          radial-gradient(circle at 100% 100%, {playerState.ambientGlow.bottomRight}, transparent 42%);"
+      ></div>
+    {/if}
+
+    {#if isTauriRuntime() && !playerState.snapshot.mpvAvailable}
+      <!-- Diagnostic notice only when libmpv-2.dll is missing from binary folder -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div class="rounded-2xl bg-[#09090B]/90 hairline-border-strong px-6 py-4 text-center max-w-md">
+          <div class="text-xs font-semibold text-amber-300">libmpv-2.dll Not Loaded</div>
+          <p class="mt-1.5 text-[11px] text-zinc-400">{playerState.snapshot.backendStatus}</p>
+        </div>
+      </div>
+    {/if}
 
   <!-- Click / Double-Click Interactive Hit Surface -->
   <div
@@ -6503,13 +7794,13 @@ export const playerState = new AetherPlayerStore();
   <!-- Top Gradient Bar -->
   <header
     data-tauri-drag-region
-    class="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-6 pt-5 pb-12 bg-gradient-to-b from-black/80 via-black/35 to-transparent aether-transition {playerState.osdVisible && !playerState.screenLocked
+    class="absolute inset-x-0 top-0 z-20 flex items-start justify-between {playerState.isPip ? 'px-3 pt-2.5 pb-6' : 'px-5 pt-4 pb-12'} bg-gradient-to-b from-black/85 via-black/40 to-transparent aether-transition {playerState.osdVisible && !playerState.screenLocked
       ? 'opacity-100 translate-y-0'
       : 'opacity-0 -translate-y-2 pointer-events-none'}"
   >
-    <div class="flex items-center gap-3 min-w-0">
+    <div data-tauri-drag-region class="flex items-center gap-2.5 min-w-0">
       <button
-        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.08] hover:bg-white/[0.15] hairline-border text-zinc-100 {playerState.blurBudgetSlots.allowTopBarBlur ? 'aether-blur' : ''}"
+        class="flex {playerState.isPip ? 'h-7 w-7' : 'h-8 w-8'} shrink-0 items-center justify-center rounded-full bg-white/[0.08] hover:bg-white/[0.15] hairline-border text-zinc-100 {playerState.blurBudgetSlots.allowTopBarBlur ? 'aether-blur' : ''}"
         title="Back to Homescreen (Esc)"
         onclick={(e) => {
           e.stopPropagation();
@@ -6521,48 +7812,107 @@ export const playerState = new AetherPlayerStore();
         </svg>
       </button>
 
-      <div class="min-w-0">
-        <h1 class="text-sm font-semibold tracking-tight text-white truncate">
+      <div data-tauri-drag-region class="min-w-0">
+        <h1 class="{playerState.isPip ? 'text-xs' : 'text-sm'} font-semibold tracking-tight text-white truncate">
           {playerState.snapshot.title || 'Untitled Media'}
         </h1>
-        <p class="text-[11px] text-zinc-400 truncate">
-          {playerState.snapshot.folder || 'Local Playback'}
-        </p>
+        {#if !playerState.isPip}
+          <p class="text-[11px] text-zinc-400 truncate">
+            {playerState.snapshot.folder || 'Local Playback'}
+          </p>
+        {/if}
       </div>
     </div>
 
-    <!-- Top-Right Frosted Pills: Cast & Snapshot/Share -->
-    <div class="flex items-center gap-2 shrink-0">
-      <button
-        class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] hairline-border px-3.5 py-1.5 text-xs text-zinc-100 {playerState.blurBudgetSlots.allowTopBarBlur ? 'aether-blur' : ''}"
-        onclick={async (e) => {
-          e.stopPropagation();
-          playerState.castPopoverOpen = !playerState.castPopoverOpen;
-          playerState.quickPopoverOpen = false;
-          if (playerState.castPopoverOpen) await playerState.refreshDlna();
-        }}
-      >
-        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6" />
-          <line x1="2" y1="20" x2="2.01" y2="20" />
-        </svg>
-        <span>Cast</span>
-      </button>
+    <!-- Top-Right Frosted Pills & Native Window Controls -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      {#if !playerState.isPip}
+        <button
+          class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] hairline-border px-3 py-1.5 text-xs text-zinc-100 {playerState.blurBudgetSlots.allowTopBarBlur ? 'aether-blur' : ''}"
+          onclick={async (e) => {
+            e.stopPropagation();
+            playerState.castPopoverOpen = !playerState.castPopoverOpen;
+            playerState.quickPopoverOpen = false;
+            if (playerState.castPopoverOpen) await playerState.refreshDlna();
+          }}
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6" />
+            <line x1="2" y1="20" x2="2.01" y2="20" />
+          </svg>
+          <span>Cast</span>
+        </button>
 
-      <button
-        class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] hairline-border px-3.5 py-1.5 text-xs text-zinc-100 {playerState.blurBudgetSlots.allowTopBarBlur ? 'aether-blur' : ''}"
-        onclick={(e) => {
-          e.stopPropagation();
-          void playerState.takeSnapshot();
-        }}
-        title="Clean Frame Snapshot (S)"
-      >
-        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-          <circle cx="12" cy="13" r="4" />
-        </svg>
-        <span>Snapshot</span>
-      </button>
+        <button
+          class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] hairline-border px-3 py-1.5 text-xs text-zinc-100 {playerState.blurBudgetSlots.allowTopBarBlur ? 'aether-blur' : ''}"
+          onclick={(e) => {
+            e.stopPropagation();
+            void playerState.takeSnapshot();
+          }}
+          title="Clean Frame Snapshot (S)"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <span>Snapshot</span>
+        </button>
+      {:else}
+        <button
+          class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.1] hover:bg-white/[0.2] text-zinc-100"
+          onclick={(e) => {
+            e.stopPropagation();
+            void playerState.togglePip();
+          }}
+          title="Expand to Full Window"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+        </button>
+      {/if}
+
+      <!-- Window Minimize / Maximize / Close Buttons -->
+      <div class="ml-1 flex items-center gap-1 pl-1.5 border-l border-white/[0.12]">
+        <button
+          class="h-7 w-7 rounded-lg flex items-center justify-center bg-white/[0.06] text-zinc-300 hover:text-white hover:bg-white/[0.14]"
+          onclick={(e) => {
+            e.stopPropagation();
+            void bridge.minimizeWindow();
+          }}
+          title="Minimize"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" stroke="currentColor" stroke-width="1.75" fill="none">
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+        {#if !playerState.isPip}
+          <button
+            class="h-7 w-7 rounded-lg flex items-center justify-center bg-white/[0.06] text-zinc-300 hover:text-white hover:bg-white/[0.14]"
+            onclick={(e) => {
+              e.stopPropagation();
+              void bridge.toggleMaximizeWindow();
+            }}
+            title="Maximize / Restore"
+          >
+            <svg viewBox="0 0 24 24" class="h-3 w-3" stroke="currentColor" stroke-width="1.75" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+            </svg>
+          </button>
+        {/if}
+        <button
+          class="h-7 w-7 rounded-lg flex items-center justify-center bg-white/[0.06] text-zinc-300 hover:text-rose-400 hover:bg-rose-500/20"
+          onclick={(e) => {
+            e.stopPropagation();
+            void bridge.closeWindow();
+          }}
+          title="Close"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" stroke="currentColor" stroke-width="1.75" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -6634,7 +7984,7 @@ export const playerState = new AetherPlayerStore();
 
   <!-- Floating Bottom Control Dock -->
   <footer
-    class="absolute inset-x-4 bottom-4 z-20 mx-auto max-w-6xl rounded-2xl bg-[#09090B]/82 hairline-border-strong px-4 pt-2 pb-3 shadow-2xl aether-transition {playerState.blurBudgetSlots.allowDockBlur
+    class="absolute {playerState.isPip ? 'inset-x-2.5 bottom-2.5 rounded-xl px-3 pt-1.5 pb-2' : 'inset-x-4 bottom-4 rounded-2xl px-4 pt-2 pb-3'} z-20 mx-auto max-w-6xl bg-[#09090B]/85 hairline-border-strong shadow-2xl aether-transition {playerState.blurBudgetSlots.allowDockBlur
       ? 'aether-blur'
       : ''} {playerState.osdVisible && !playerState.screenLocked
       ? 'opacity-100 translate-y-0'
@@ -6645,11 +7995,11 @@ export const playerState = new AetherPlayerStore();
     <TimelineScrubber />
 
     <!-- Controls Row -->
-    <div class="mt-1 flex items-center justify-between gap-4">
-      <!-- Left Controls: Play/Pause, -10s/+10s, Volume (0-200% with 100% detent), Timecode -->
-      <div class="flex items-center gap-2">
+    <div class="mt-1 flex items-center justify-between gap-2">
+      <!-- Left Controls -->
+      <div class="flex items-center gap-1.5">
         <button
-          class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-white aether-transition"
+          class="flex {playerState.isPip ? 'h-7 w-7 rounded-lg' : 'h-9 w-9 rounded-xl'} items-center justify-center bg-white/[0.08] hover:bg-white/[0.15] text-white aether-transition"
           onclick={(e) => {
             (e.currentTarget as HTMLElement).blur();
             void playerState.togglePause();
@@ -6669,131 +8019,151 @@ export const playerState = new AetherPlayerStore();
         </button>
 
         <button
-          class="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-[11px] font-mono-tabular text-zinc-200"
+          class="flex {playerState.isPip ? 'h-7 w-7 text-[10px]' : 'h-8 w-8 text-[11px]'} items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] font-mono-tabular text-zinc-200"
           onclick={() => playerState.seekBy(-seekStep)}
           title="Back {seekStep}s"
         >
           -{seekStep}
         </button>
         <button
-          class="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-[11px] font-mono-tabular text-zinc-200"
+          class="flex {playerState.isPip ? 'h-7 w-7 text-[10px]' : 'h-8 w-8 text-[11px]'} items-center justify-center rounded-full bg-white/[0.05] hover:bg-white/[0.12] font-mono-tabular text-zinc-200"
           onclick={() => playerState.seekBy(seekStep)}
           title="Forward {seekStep}s"
         >
           +{seekStep}
         </button>
 
-        <!-- Volume + 0-200% Smooth Indigo Slider with 100% Detent -->
-        <div
-          class="flex items-center gap-2 pl-1"
-          onmouseenter={() => (volumeExpanded = true)}
-          onmouseleave={() => (volumeExpanded = false)}
-          role="group"
-          aria-label="Volume Control"
-        >
-          <button
-            class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.07]"
-            onclick={() => playerState.toggleMute()}
-            title="Mute (M)"
+        {#if !playerState.isPip}
+          <!-- Volume + 0-200% Smooth Indigo Slider with 100% Detent -->
+          <div
+            class="flex items-center gap-2 pl-1"
+            onmouseenter={() => (volumeExpanded = true)}
+            onmouseleave={() => (volumeExpanded = false)}
+            role="group"
+            aria-label="Volume Control"
           >
-            {#if playerState.snapshot.muted || playerState.snapshot.volumePct === 0}
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
-              </svg>
-            {:else}
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              </svg>
-            {/if}
-          </button>
+            <button
+              class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.07]"
+              onclick={() => playerState.toggleMute()}
+              title="Mute (M)"
+            >
+              {#if playerState.snapshot.muted || playerState.snapshot.volumePct === 0}
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+                </svg>
+              {:else}
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+              {/if}
+            </button>
 
-          <div class="relative flex items-center {volumeExpanded ? 'w-28' : 'w-20'} transition-all duration-150">
-            <!-- 100% Detent Tick when max boost > 100 -->
-            {#if playerState.config.audioEq.maxVolumeBoostPct > 100}
-              <div
-                class="pointer-events-none absolute top-1/2 -translate-y-1/2 h-2.5 w-[2px] bg-white/50"
-                style="left: {(100 / playerState.config.audioEq.maxVolumeBoostPct) * 100}%;"
-              ></div>
-            {/if}
-            <input
-              type="range"
-              min="0"
-              max={playerState.config.audioEq.maxVolumeBoostPct}
-              step="1"
-              value={playerState.snapshot.volumePct}
-              onpointerdown={() => (playerState.isAdjustingVolume = true)}
-              onpointerup={() => (playerState.isAdjustingVolume = false)}
-              onpointercancel={() => (playerState.isAdjustingVolume = false)}
-              oninput={(e) => playerState.setVolume(Number((e.currentTarget as HTMLInputElement).value))}
-              class="aether-range w-full"
-            />
+            <div class="relative flex items-center {volumeExpanded ? 'w-28' : 'w-20'} transition-all duration-150">
+              {#if playerState.config.audioEq.maxVolumeBoostPct > 100}
+                <div
+                  class="pointer-events-none absolute top-1/2 -translate-y-1/2 h-2.5 w-[2px] bg-white/50"
+                  style="left: {(100 / playerState.config.audioEq.maxVolumeBoostPct) * 100}%;"
+                ></div>
+              {/if}
+              <input
+                type="range"
+                min="0"
+                max={playerState.config.audioEq.maxVolumeBoostPct}
+                step="1"
+                value={playerState.snapshot.volumePct}
+                onpointerdown={() => (playerState.isAdjustingVolume = true)}
+                onpointerup={() => (playerState.isAdjustingVolume = false)}
+                onpointercancel={() => (playerState.isAdjustingVolume = false)}
+                oninput={(e) => playerState.setVolume(Number((e.currentTarget as HTMLInputElement).value))}
+                class="aether-range w-full"
+              />
+            </div>
+
+            <span class="font-mono-tabular text-[11px] text-zinc-400 w-9">
+              {Math.round(playerState.snapshot.volumePct)}%
+            </span>
           </div>
-
-          <span class="font-mono-tabular text-[11px] text-zinc-400 w-9">
-            {Math.round(playerState.snapshot.volumePct)}%
-          </span>
-        </div>
+        {/if}
 
         <!-- Monospace Timecode -->
-        <div class="ml-1 font-mono-tabular text-xs text-zinc-200">
+        <div class="ml-1 font-mono-tabular {playerState.isPip ? 'text-[11px]' : 'text-xs'} text-zinc-200">
           {formatTimecode(playerState.snapshot.positionSec)}
           <span class="text-zinc-500">/ {formatTimecode(playerState.snapshot.durationSec)}</span>
         </div>
       </div>
 
-      <!-- Right Controls: CC, Speed Pill, Gear, Aspect/Theater, PiP, Fullscreen -->
+      <!-- Right Controls -->
       <div class="flex items-center gap-1.5">
-        <button
-          class="rounded-lg px-2 py-1 text-[11px] font-mono-tabular hairline-border {ccActive
-            ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
-            : 'bg-white/[0.04] text-zinc-400 hover:text-zinc-100'}"
-          onclick={toggleCc}
-          title="Toggle Subtitles"
-        >
-          CC
-        </button>
+        {#if !playerState.isPip}
+          <button
+            class="rounded-lg px-2 py-1 text-[11px] font-mono-tabular hairline-border {ccActive
+              ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
+              : 'bg-white/[0.04] text-zinc-400 hover:text-zinc-100'}"
+            onclick={toggleCc}
+            title="Toggle Subtitles"
+          >
+            CC
+          </button>
+
+          <button
+            class="rounded-lg px-2 py-1 text-[11px] font-mono-tabular bg-white/[0.04] hover:bg-white/[0.1] hairline-border text-zinc-200"
+            onclick={() => {
+              const next = playerState.snapshot.speed >= 2.0 ? 1.0 : playerState.snapshot.speed + 0.25;
+              void playerState.setSpeed(next);
+            }}
+            title="Playback Speed"
+          >
+            {playerState.snapshot.speed.toFixed(1)}x
+          </button>
+
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08] {playerState.quickPopoverOpen ? 'bg-white/[0.12] text-white' : ''}"
+            onclick={() => {
+              playerState.quickPopoverOpen = !playerState.quickPopoverOpen;
+              playerState.castPopoverOpen = false;
+              playerState.wakeOsd();
+            }}
+            title="Quick Settings"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+
+          <button
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+            onclick={cycleAspect}
+            title="Aspect / Theater (A)"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="3" y="6" width="18" height="12" rx="2" />
+            </svg>
+          </button>
+        {:else}
+          <button
+            class="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+            onclick={() => playerState.toggleMute()}
+            title="Mute (M)"
+          >
+            {#if playerState.snapshot.muted || playerState.snapshot.volumePct === 0}
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+              </svg>
+            {:else}
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+            {/if}
+          </button>
+        {/if}
 
         <button
-          class="rounded-lg px-2 py-1 text-[11px] font-mono-tabular bg-white/[0.04] hover:bg-white/[0.1] hairline-border text-zinc-200"
-          onclick={() => {
-            const next = playerState.snapshot.speed >= 2.0 ? 1.0 : playerState.snapshot.speed + 0.25;
-            void playerState.setSpeed(next);
-          }}
-          title="Playback Speed"
-        >
-          {playerState.snapshot.speed.toFixed(1)}x
-        </button>
-
-        <button
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08] {playerState.quickPopoverOpen ? 'bg-white/[0.12] text-white' : ''}"
-          onclick={() => {
-            playerState.quickPopoverOpen = !playerState.quickPopoverOpen;
-            playerState.castPopoverOpen = false;
-            playerState.wakeOsd();
-          }}
-          title="Quick Settings"
-        >
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-          </svg>
-        </button>
-
-        <button
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
-          onclick={cycleAspect}
-          title="Aspect / Theater (A)"
-        >
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
-            <rect x="3" y="6" width="18" height="12" rx="2" />
-          </svg>
-        </button>
-
-        <button
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+          class="flex {playerState.isPip ? 'h-7 w-7 bg-[var(--accent)]/25 text-indigo-200' : 'h-8 w-8 text-zinc-300 hover:text-white hover:bg-white/[0.08]'} items-center justify-center rounded-lg"
           onclick={() => playerState.togglePip()}
-          title="Picture-in-Picture"
+          title={playerState.isPip ? 'Restore Full Window' : 'Mini Player (Always on Top)'}
         >
           <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75">
             <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -6802,7 +8172,7 @@ export const playerState = new AetherPlayerStore();
         </button>
 
         <button
-          class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+          class="flex {playerState.isPip ? 'h-7 w-7' : 'h-8 w-8'} items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.08]"
           onclick={() => playerState.toggleFullscreen()}
           title="Fullscreen (F)"
         >
@@ -6822,10 +8192,11 @@ export const playerState = new AetherPlayerStore();
       onOpenAllSettings={() => (playerState.settingsOpen = true)}
     />
   {/if}
+  {/if}
 </div>
 
 ################################################################################
-# [34/45] FILENAME: QuickSettingsPopover.svelte | PATH: src/lib/components/player/QuickSettingsPopover.svelte (158 lines, 6166 bytes)
+# [36/46] FILENAME: QuickSettingsPopover.svelte | PATH: src/lib/components/player/QuickSettingsPopover.svelte (158 lines, 6166 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -6988,7 +8359,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [35/45] FILENAME: TimelineScrubber.svelte | PATH: src/lib/components/player/TimelineScrubber.svelte (210 lines, 7482 bytes)
+# [37/46] FILENAME: TimelineScrubber.svelte | PATH: src/lib/components/player/TimelineScrubber.svelte (210 lines, 7482 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7203,7 +8574,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [36/45] FILENAME: EqCurveEditor.svelte | PATH: src/lib/components/settings/EqCurveEditor.svelte (137 lines, 4497 bytes)
+# [38/46] FILENAME: EqCurveEditor.svelte | PATH: src/lib/components/settings/EqCurveEditor.svelte (137 lines, 4497 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7345,7 +8716,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [37/45] FILENAME: SettingsDrawer.svelte | PATH: src/lib/components/settings/SettingsDrawer.svelte (118 lines, 5655 bytes)
+# [39/46] FILENAME: SettingsDrawer.svelte | PATH: src/lib/components/settings/SettingsDrawer.svelte (118 lines, 5655 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7468,7 +8839,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [38/45] FILENAME: TabAppearance.svelte | PATH: src/lib/components/settings/tabs/TabAppearance.svelte (176 lines, 7065 bytes)
+# [40/46] FILENAME: TabAppearance.svelte | PATH: src/lib/components/settings/tabs/TabAppearance.svelte (176 lines, 7065 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7649,7 +9020,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [39/45] FILENAME: TabAudioEq.svelte | PATH: src/lib/components/settings/tabs/TabAudioEq.svelte (173 lines, 6582 bytes)
+# [41/46] FILENAME: TabAudioEq.svelte | PATH: src/lib/components/settings/tabs/TabAudioEq.svelte (173 lines, 6582 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7827,7 +9198,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [40/45] FILENAME: TabNetworkSystem.svelte | PATH: src/lib/components/settings/tabs/TabNetworkSystem.svelte (162 lines, 5792 bytes)
+# [42/46] FILENAME: TabNetworkSystem.svelte | PATH: src/lib/components/settings/tabs/TabNetworkSystem.svelte (162 lines, 5792 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7994,7 +9365,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [41/45] FILENAME: TabPlayback.svelte | PATH: src/lib/components/settings/tabs/TabPlayback.svelte (166 lines, 6605 bytes)
+# [43/46] FILENAME: TabPlayback.svelte | PATH: src/lib/components/settings/tabs/TabPlayback.svelte (166 lines, 6605 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -8165,7 +9536,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [42/45] FILENAME: TabShortcuts.svelte | PATH: src/lib/components/settings/tabs/TabShortcuts.svelte (164 lines, 6218 bytes)
+# [44/46] FILENAME: TabShortcuts.svelte | PATH: src/lib/components/settings/tabs/TabShortcuts.svelte (164 lines, 6218 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -8334,7 +9705,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [43/45] FILENAME: TabSubtitles.svelte | PATH: src/lib/components/settings/tabs/TabSubtitles.svelte (265 lines, 9497 bytes)
+# [45/46] FILENAME: TabSubtitles.svelte | PATH: src/lib/components/settings/tabs/TabSubtitles.svelte (265 lines, 9497 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -8604,7 +9975,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [44/45] FILENAME: TabVideoGpu.svelte | PATH: src/lib/components/settings/tabs/TabVideoGpu.svelte (223 lines, 8607 bytes)
+# [46/46] FILENAME: TabVideoGpu.svelte | PATH: src/lib/components/settings/tabs/TabVideoGpu.svelte (223 lines, 8607 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -8830,4 +10201,3 @@ export const playerState = new AetherPlayerStore();
     </div>
   </div>
 </div>
-

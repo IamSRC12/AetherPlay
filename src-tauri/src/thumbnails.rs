@@ -213,6 +213,41 @@ impl ThumbnailWorker {
         Some(url)
     }
 
+    /// Extracts embedded album cover art (if present in MP3/FLAC/M4A/OGG) as a square 480x480 JPEG data URL.
+    pub fn extract_album_art(&self, path: &str) -> Option<String> {
+        if path.starts_with("http://") || path.starts_with("https://") || path.starts_with("rtsp://") {
+            return None;
+        }
+        let output = ffmpeg_cmd()
+            .args([
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                path,
+                "-an",
+                "-map",
+                "0:v:0",
+                "-frames:v",
+                "1",
+                "-vf",
+                "scale=480:480:force_original_aspect_ratio=increase,crop=480:480",
+                "-c:v",
+                "mjpeg",
+                "-q:v",
+                "3",
+                "-f",
+                "image2pipe",
+                "pipe:1",
+            ])
+            .output()
+            .ok()?;
+        if !output.status.success() || output.stdout.is_empty() {
+            return None;
+        }
+        Some(format!("data:image/jpeg;base64,{}", B64.encode(&output.stdout)))
+    }
+
     pub fn clear(&self) {
         if let Ok(mut c) = self.cache.lock() {
             c.clear();

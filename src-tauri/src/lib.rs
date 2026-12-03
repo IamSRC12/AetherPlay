@@ -19,9 +19,13 @@ use std::sync::{
     Arc, Mutex,
 };
 use store::{
-    chrono_unix_ts, detect_next_episode, MediaStore, PinnedFolder, RecentMediaItem,
+    chrono_unix_ts, detect_next_episode, detect_prev_episode, is_audio_path, MediaStore,
+    PinnedFolder, RecentMediaItem,
 };
-use tauri::{AppHandle, Emitter, Manager, State, WindowEvent};
+use tauri::{
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, Position, Size, State,
+    WindowEvent,
+};
 use thumbnails::{AmbientCornerColors, ThumbnailResult, ThumbnailWorker};
 use tokio::sync::mpsc;
 
@@ -47,6 +51,15 @@ pub enum EngineCommand {
     ApplyConfig(AppConfig),
 }
 
+#[derive(Debug, Clone)]
+pub struct SavedWindowBounds {
+    pub x: i32,
+    pub y: i32,
+    pub width: u32,
+    pub height: u32,
+    pub maximized: bool,
+}
+
 pub struct AppState {
     pub config: Arc<Mutex<AppConfig>>,
     pub config_path: PathBuf,
@@ -55,8 +68,11 @@ pub struct AppState {
     pub cmd_tx: mpsc::Sender<EngineCommand>,
     pub snapshot: Arc<Mutex<PlaybackSnapshot>>,
     pub osd_visible: Arc<AtomicBool>,
+    pub video_active: Arc<AtomicBool>,
     pub parent_hwnd: Arc<Mutex<isize>>,
     pub child_hwnd: Arc<Mutex<isize>>,
+    pub saved_bounds: Arc<Mutex<Option<SavedWindowBounds>>>,
+    pub launch_path: Arc<Mutex<Option<String>>>,
 }
 
 #[tauri::command]
@@ -75,8 +91,10 @@ async fn update_config(state: State<'_, AppState>, mut next: AppConfig) -> Resul
     if let Ok(mut guard) = state.config.lock() {
         *guard = next.clone();
     }
-    if let Ok(hwnd) = state.parent_hwnd.lock() {
-        win32_host::platform::apply_win11_backdrop(*hwnd, &next.appearance.theme);
+    if !state.video_active.load(Ordering::Relaxed) {
+        if let Ok(hwnd) = state.parent_hwnd.lock() {
+            win32_host::platform::apply_win11_backdrop(*hwnd, &next.appearance.theme);
+        }
     }
     let _ = state.cmd_tx.send(EngineCommand::ApplyConfig(next.clone())).await;
     Ok(next)
@@ -402,8 +420,104 @@ fn list_library_folders(state: State<'_, AppState>) -> Result<Vec<PinnedFolder>,
 }
 
 #[tauri::command]
+fn take_launch_media_path(state: State<'_, AppState>) -> Option<String> {
+    state.launch_path.lock().ok().and_then(|mut g| g.take())
+}
+
+#[tauri::command]
 fn get_next_episode(current_path: String) -> Option<String> {
     detect_next_episode(&current_path)
+}
+
+#[tauri::command]
+fn get_prev_episode(current_path: String) -> Option<String> {
+    detect_prev_episode(&current_path)
+}
+
+#[tauri::command]
+fn set_mini_player(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    enabled: bool,
+    media_kind: Option<String>,
+) -> Result<(), String> {
+    let win = app
+        .get_webview_window("main")
+        .ok_or_else(|| "Main window not found".to_string())?;
+
+    if enabled {
+        if win.is_fullscreen().unwrap_or(false) {
+            let _ = win.set_fullscreen(false);
+        }
+        let was_maximized = win.is_maximized().unwrap_or(false);
+        if let Ok(mut guard) = state.saved_bounds.lock() {
+            if guard.is_none() {
+                let pos = win.outer_position().unwrap_or(PhysicalPosition::new(100, 100));
+                let size = win.outer_size().unwrap_or(PhysicalSize::new(1280, 760));
+                *guard = Some(SavedWindowBounds {
+                    x: pos.x,
+                    y: pos.y,
+                    width: size.width,
+                    height: size.height,
+                    maximized: was_maximized,
+                });
+            }
+        }
+        if was_maximized {
+            let _ = win.unmaximize();
+        }
+        let _ = win.set_min_size(Some(Size::Logical(LogicalSize::new(320.0, 120.0))));
+        let (target_w, target_h) = if media_kind.as_deref() == Some("audio") {
+            (420.0, 160.0)
+        } else {
+            (460.0, 260.0)
+        };
+        let _ = win.set_size(Size::Logical(LogicalSize::new(target_w, target_h)));
+        let _ = win.set_always_on_top(true);
+
+        if let Ok(Some(mon)) = win.current_monitor() {
+            let wa = mon.work_area();
+            let scale = mon.scale_factor();
+            let phys_w = (target_w * scale).round() as i32;
+            let phys_h = (target_h * scale).round() as i32;
+            let margin = (24.0 * scale).round() as i32;
+            let x = wa.position.x + (wa.size.width as i32 - phys_w - margin).max(0);
+            let y = wa.position.y + (wa.size.height as i32 - phys_h - margin).max(0);
+            let _ = win.set_position(Position::Physical(PhysicalPosition::new(x, y)));
+        }
+    } else {
+        let _ = win.set_min_size(Some(Size::Logical(LogicalSize::new(820.0, 500.0))));
+        let bounds = state.saved_bounds.lock().ok().and_then(|mut g| g.take());
+        if let Some(b) = bounds {
+            let _ = win.set_size(Size::Physical(PhysicalSize::new(b.width, b.height)));
+            let _ = win.set_position(Position::Physical(PhysicalPosition::new(b.x, b.y)));
+            if b.maximized {
+                let _ = win.maximize();
+            }
+        } else {
+            let _ = win.set_size(Size::Logical(LogicalSize::new(1280.0, 760.0)));
+            let _ = win.center();
+        }
+        let always_on_top = state
+            .config
+            .lock()
+            .map(|c| {
+                c.appearance.always_on_top == "always"
+                    || (c.appearance.always_on_top == "playing"
+                        && state
+                            .snapshot
+                            .lock()
+                            .map(|s| s.active_path.is_some() && !s.paused)
+                            .unwrap_or(false))
+            })
+            .unwrap_or(false);
+        let _ = win.set_always_on_top(always_on_top);
+    }
+
+    let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
+    let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+    win32_host::platform::resize_video_child_hwnd(p, c, state.video_active.load(Ordering::Relaxed));
+    Ok(())
 }
 
 #[tauri::command]
@@ -432,6 +546,7 @@ fn spawn_engine_actor(
     thumb_worker: Arc<ThumbnailWorker>,
     snapshot: Arc<Mutex<PlaybackSnapshot>>,
     osd_visible: Arc<AtomicBool>,
+    video_active: Arc<AtomicBool>,
     mut cmd_rx: mpsc::Receiver<EngineCommand>,
 ) {
     std::thread::Builder::new()
@@ -466,10 +581,17 @@ fn spawn_engine_actor(
                         discrete_event = true;
                         match cmd {
                             EngineCommand::LoadMedia { path, start_pos } => {
+                                let audio_only = is_audio_path(&path);
+                                video_active.store(!audio_only, Ordering::Relaxed);
+                                let theme_mode = config
+                                    .lock()
+                                    .map(|c| c.appearance.theme.clone())
+                                    .unwrap_or_else(|_| "obsidian".into());
                                 win32_host::platform::set_video_child_visible(
                                     parent_hwnd,
                                     child_hwnd,
-                                    true,
+                                    !audio_only,
+                                    &theme_mode,
                                 );
                                 if let Ok(mut s) = snapshot.lock() {
                                     let p = Path::new(&path);
@@ -482,9 +604,16 @@ fn spawn_engine_actor(
                                         .parent()
                                         .map(|x| x.to_string_lossy().to_string())
                                         .unwrap_or_default();
+                                    s.media_type = if audio_only { "audio" } else { "video" }.into();
+                                    s.artist.clear();
+                                    s.album.clear();
+                                    s.cover_data_url.clear();
+                                    s.sample_rate_hz = 0;
+                                    s.channels = 0;
                                     s.position_sec = start_pos.unwrap_or(0.0);
                                     s.paused = false;
                                 }
+                                engine.set_prop_str("vid", if audio_only { "no" } else { "auto" });
                                 if let Some(pos) = start_pos {
                                     engine.set_prop_str("start", &format!("{pos:.3}"));
                                 } else {
@@ -495,13 +624,25 @@ fn spawn_engine_actor(
                             }
                             EngineCommand::StopMedia => {
                                 engine.command(&["stop"]);
+                                video_active.store(false, Ordering::Relaxed);
+                                let theme_mode = config
+                                    .lock()
+                                    .map(|c| c.appearance.theme.clone())
+                                    .unwrap_or_else(|_| "obsidian".into());
                                 win32_host::platform::set_video_child_visible(
                                     parent_hwnd,
                                     child_hwnd,
                                     false,
+                                    &theme_mode,
                                 );
                                 if let Ok(mut s) = snapshot.lock() {
                                     s.active_path = None;
+                                    s.media_type = "video".into();
+                                    s.artist.clear();
+                                    s.album.clear();
+                                    s.cover_data_url.clear();
+                                    s.sample_rate_hz = 0;
+                                    s.channels = 0;
                                     s.paused = true;
                                     s.position_sec = 0.0;
                                     s.duration_sec = 0.0;
@@ -594,10 +735,16 @@ fn spawn_engine_actor(
                             }
                         }
                     } else if let EngineCommand::StopMedia = cmd {
+                        video_active.store(false, Ordering::Relaxed);
+                        let theme_mode = config
+                            .lock()
+                            .map(|c| c.appearance.theme.clone())
+                            .unwrap_or_else(|_| "obsidian".into());
                         win32_host::platform::set_video_child_visible(
                             parent_hwnd,
                             child_hwnd,
                             false,
+                            &theme_mode,
                         );
                         if let Ok(mut s) = snapshot.lock() {
                             s.active_path = None;
@@ -619,31 +766,70 @@ fn spawn_engine_actor(
                             let tracks = engine.read_tracks();
                             let chapters = engine.read_chapters();
                             let telemetry = engine.read_telemetry();
+                            let (tag_title, artist, album, sample_rate_hz, channels) =
+                                engine.read_audio_tags();
                             let dur = engine.get_prop_f64("duration").unwrap_or(0.0);
 
                             let bg_meta = if let Ok(mut s) = snapshot.lock() {
+                                let path_str = s.active_path.clone().unwrap_or_default();
+                                let audio_only = is_audio_path(&path_str)
+                                    || (telemetry.width <= 0
+                                        && !tracks.iter().any(|t| t.track_type == "video"));
+                                video_active.store(!audio_only, Ordering::Relaxed);
+                                let theme_mode = config
+                                    .lock()
+                                    .map(|c| c.appearance.theme.clone())
+                                    .unwrap_or_else(|_| "obsidian".into());
+                                win32_host::platform::set_video_child_visible(
+                                    parent_hwnd,
+                                    child_hwnd,
+                                    !audio_only,
+                                    &theme_mode,
+                                );
+
+                                s.media_type = if audio_only { "audio" } else { "video" }.into();
+                                if audio_only && !tag_title.is_empty() {
+                                    s.title = tag_title;
+                                }
+                                s.artist = artist;
+                                s.album = album;
+                                s.sample_rate_hz = sample_rate_hz;
+                                s.channels = channels;
                                 s.tracks = tracks;
                                 s.chapters = chapters;
                                 s.telemetry = telemetry.clone();
                                 s.duration_sec = dur;
                                 s.active_path.clone().map(|p| {
-                                    (p, s.title.clone(), s.folder.clone(), s.position_sec)
+                                    (p, s.title.clone(), s.folder.clone(), s.position_sec, audio_only)
                                 })
                             } else {
                                 None
                             };
 
-                            if let Some((path, title, folder, pos)) = bg_meta {
+                            if let Some((path, title, folder, pos, audio_only)) = bg_meta {
+                                let tw = Arc::clone(&thumb_worker);
+                                let st = Arc::clone(&store);
+                                let snap_arc = Arc::clone(&snapshot);
+                                let app_handle = app.clone();
                                 let is_incognito = config
                                     .lock()
                                     .map(|c| c.network_system.incognito_mode)
                                     .unwrap_or(false);
-                                if !is_incognito {
-                                    let tw = Arc::clone(&thumb_worker);
-                                    let st = Arc::clone(&store);
-                                    std::thread::spawn(move || {
-                                        let thumb =
-                                            tw.capture_sync(&path, pos.max(5.0)).unwrap_or_default();
+                                std::thread::spawn(move || {
+                                    let thumb = if audio_only {
+                                        tw.extract_album_art(&path).unwrap_or_default()
+                                    } else {
+                                        tw.capture_sync(&path, pos.max(5.0)).unwrap_or_default()
+                                    };
+                                    if audio_only && !thumb.is_empty() {
+                                        if let Ok(mut s) = snap_arc.lock() {
+                                            if s.active_path.as_deref() == Some(&path) {
+                                                s.cover_data_url = thumb.clone();
+                                                let _ = app_handle.emit("playback:snapshot", s.clone());
+                                            }
+                                        }
+                                    }
+                                    if !is_incognito {
                                         let _ = st.upsert_recent(&RecentMediaItem {
                                             path,
                                             title,
@@ -651,7 +837,9 @@ fn spawn_engine_actor(
                                             position_sec: pos,
                                             duration_sec: dur,
                                             last_played_ts: chrono_unix_ts(),
-                                            resolution_label: if telemetry.height >= 2160 {
+                                            resolution_label: if audio_only {
+                                                "Audio".into()
+                                            } else if telemetry.height >= 2160 {
                                                 "4K".into()
                                             } else if telemetry.height >= 1080 {
                                                 "1080p".into()
@@ -660,8 +848,18 @@ fn spawn_engine_actor(
                                             } else {
                                                 String::new()
                                             },
-                                            codec_label: telemetry.video_codec.to_uppercase(),
-                                            hdr_label: if telemetry.pixel_format.contains("p010") {
+                                            codec_label: if audio_only {
+                                                telemetry.audio_codec.to_uppercase()
+                                            } else {
+                                                telemetry.video_codec.to_uppercase()
+                                            },
+                                            hdr_label: if audio_only {
+                                                if sample_rate_hz > 0 {
+                                                    format!("{:.1} kHz", sample_rate_hz as f64 / 1000.0)
+                                                } else {
+                                                    "Studio".into()
+                                                }
+                                            } else if telemetry.pixel_format.contains("p010") {
                                                 "10-bit".into()
                                             } else {
                                                 "8-bit".into()
@@ -669,8 +867,8 @@ fn spawn_engine_actor(
                                             thumbnail_data_url: thumb,
                                             pinned: false,
                                         });
-                                    });
-                                }
+                                    }
+                                });
                             }
                         } else if ev == MPV_EVENT_END_FILE {
                             if end_reason == Some(MPV_END_FILE_REASON_EOF) {
@@ -748,11 +946,18 @@ pub fn run() {
                 .unwrap_or(64);
             let thumb_worker = Arc::new(ThumbnailWorker::start(max_thumbs, app.handle().clone()));
             let osd_visible = Arc::new(AtomicBool::new(true));
+            let video_active = Arc::new(AtomicBool::new(false));
 
             let snapshot = Arc::new(Mutex::new(PlaybackSnapshot {
                 active_path: None,
                 title: String::new(),
                 folder: String::new(),
+                media_type: "video".into(),
+                artist: String::new(),
+                album: String::new(),
+                cover_data_url: String::new(),
+                sample_rate_hz: 0,
+                channels: 0,
                 paused: true,
                 position_sec: 0.0,
                 duration_sec: 0.0,
@@ -773,6 +978,11 @@ pub fn run() {
 
             let parent_hwnd = Arc::new(Mutex::new(0isize));
             let child_hwnd = Arc::new(Mutex::new(0isize));
+            let saved_bounds = Arc::new(Mutex::new(None));
+            let initial_arg = std::env::args()
+                .skip(1)
+                .find(|a| !a.starts_with('-') && Path::new(a).is_file());
+            let launch_path = Arc::new(Mutex::new(initial_arg));
 
             if let Some(main_win) = app.get_webview_window("main") {
                 if let Some(p_hwnd) = win32_host::platform::parent_hwnd_from_webview(&main_win) {
@@ -803,6 +1013,7 @@ pub fn run() {
                 Arc::clone(&thumb_worker),
                 Arc::clone(&snapshot),
                 Arc::clone(&osd_visible),
+                Arc::clone(&video_active),
                 cmd_rx,
             );
 
@@ -814,22 +1025,35 @@ pub fn run() {
                 cmd_tx,
                 snapshot,
                 osd_visible,
+                video_active,
                 parent_hwnd,
                 child_hwnd,
+                saved_bounds,
+                launch_path,
             });
 
             Ok(())
         })
         .on_window_event(|window, event| {
-            if matches!(
-                event,
-                WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }
-            ) {
-                if let Some(state) = window.try_state::<AppState>() {
-                    let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
-                    let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
-                    win32_host::platform::resize_video_child_hwnd(p, c);
+            match event {
+                WindowEvent::Moved(_)
+                | WindowEvent::Resized(_)
+                | WindowEvent::ScaleFactorChanged { .. }
+                | WindowEvent::Focused(true) => {
+                    if let Some(state) = window.try_state::<AppState>() {
+                        let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
+                        let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+                        let active = state.video_active.load(Ordering::Relaxed);
+                        win32_host::platform::resize_video_child_hwnd(p, c, active);
+                    }
                 }
+                WindowEvent::Destroyed => {
+                    if let Some(state) = window.try_state::<AppState>() {
+                        let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+                        win32_host::platform::destroy_video_child_hwnd(c);
+                    }
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![
@@ -867,7 +1091,10 @@ pub fn run() {
             pin_library_folder,
             unpin_library_folder,
             list_library_folders,
+            take_launch_media_path,
             get_next_episode,
+            get_prev_episode,
+            set_mini_player,
             open_file_location,
             scan_dlna_devices,
             trigger_sleep_shutdown
