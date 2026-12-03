@@ -16,9 +16,9 @@ pub mod platform {
     use windows::Win32::Graphics::Gdi::{CreateSolidBrush, HBRUSH};
     use windows::Win32::System::LibraryLoader::GetModuleHandleW;
     use windows::Win32::UI::WindowsAndMessaging::{
-        CreateWindowExW, DefWindowProcW, GetClientRect, RegisterClassW, SetWindowPos,
-        HWND_BOTTOM, SWP_NOACTIVATE, SWP_SHOWWINDOW, WNDCLASSW, WS_CHILD, WS_CLIPSIBLINGS,
-        WS_DISABLED, WS_EX_NOPARENTNOTIFY, WS_EX_TRANSPARENT, WS_VISIBLE,
+        CreateWindowExW, DefWindowProcW, GetClientRect, RegisterClassW, SetWindowPos, ShowWindow,
+        HWND_BOTTOM, SWP_NOACTIVATE, SW_HIDE, SW_SHOWNA, WNDCLASSW, WS_CHILD, WS_CLIPSIBLINGS,
+        WS_DISABLED, WS_EX_NOPARENTNOTIFY, WS_EX_TRANSPARENT,
     };
 
     unsafe extern "system" fn video_wnd_proc(
@@ -63,7 +63,7 @@ pub mod platform {
                 WS_EX_TRANSPARENT | WS_EX_NOPARENTNOTIFY,
                 class_name,
                 w!("AetherPlayD3D11Host"),
-                WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_DISABLED,
+                WS_CHILD | WS_CLIPSIBLINGS | WS_DISABLED,
                 0,
                 0,
                 (rc.right - rc.left).max(1),
@@ -82,10 +82,25 @@ pub mod platform {
                 0,
                 (rc.right - rc.left).max(1),
                 (rc.bottom - rc.top).max(1),
-                SWP_NOACTIVATE | SWP_SHOWWINDOW,
+                SWP_NOACTIVATE,
             );
 
             Ok(child.0 as isize)
+        }
+    }
+
+    pub fn set_video_child_visible(parent_raw: isize, child_raw: isize, visible: bool) {
+        if child_raw == 0 {
+            return;
+        }
+        unsafe {
+            let child = HWND(child_raw as *mut c_void);
+            if visible {
+                resize_video_child_hwnd(parent_raw, child_raw);
+                let _ = ShowWindow(child, SW_SHOWNA);
+            } else {
+                let _ = ShowWindow(child, SW_HIDE);
+            }
         }
     }
 
@@ -150,6 +165,7 @@ pub mod platform {
         Ok(0)
     }
     pub fn resize_video_child_hwnd(_parent_raw: isize, _child_raw: isize) {}
+    pub fn set_video_child_visible(_parent_raw: isize, _child_raw: isize, _visible: bool) {}
     pub fn apply_win11_backdrop(_parent_raw: isize, _mode: &str) {}
 }
 

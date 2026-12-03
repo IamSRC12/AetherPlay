@@ -5,6 +5,7 @@
   import PlayerViewport from '$lib/components/player/PlayerViewport.svelte';
   import SettingsDrawer from '$lib/components/settings/SettingsDrawer.svelte';
   import { playerState } from '$lib/stores/playerState.svelte';
+  import { isTauriRuntime } from '$lib/stores/tauriBridge';
 
   $effect(() => {
     void playerState.init();
@@ -12,6 +13,7 @@
 
   function handleDrop(e: DragEvent) {
     e.preventDefault();
+    if (isTauriRuntime()) return;
     const file = e.dataTransfer?.files?.[0];
     if (file) {
       void playerState.openLocalFileObject(file);

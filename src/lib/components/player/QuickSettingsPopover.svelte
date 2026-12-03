@@ -1,6 +1,6 @@
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { bridge } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig } from '$lib/stores/tauriBridge';
 
   let {
     onClose,
@@ -26,7 +26,7 @@
   ];
 
   async function selectDecoder(id: 'd3d11va' | 'qsv' | 'dxva2' | 'sw') {
-    const next = structuredClone(playerState.config);
+    const next = cloneConfig(playerState.config);
     next.videoGpu.hwDecoder = id;
     await playerState.saveConfig(next);
     playerState.showToast(`Decoder: ${id.toUpperCase()}`);

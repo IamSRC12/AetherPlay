@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig, isTauriRuntime } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -13,7 +13,7 @@
   const swatches = ['#6366F1', '#818CF8', '#38BDF8', '#10B981', '#F59E0B', '#F43F5E'];
 
   function update<K extends keyof AppConfig['appearance']>(key: K, val: AppConfig['appearance'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.appearance[key] = val;
     onCommit(next);
   }

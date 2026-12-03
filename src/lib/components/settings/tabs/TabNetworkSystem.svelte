@@ -1,6 +1,6 @@
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { bridge } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -23,7 +23,7 @@
     key: K,
     val: AppConfig['networkSystem'][K]
   ) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.networkSystem[key] = val;
     onCommit(next);
   }

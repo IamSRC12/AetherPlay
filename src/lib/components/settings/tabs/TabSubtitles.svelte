@@ -1,6 +1,6 @@
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { bridge } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -14,7 +14,7 @@
   const subTracks = $derived(playerState.snapshot.tracks.filter((t) => t.trackType === 'sub'));
 
   function update<K extends keyof AppConfig['subtitles']>(key: K, val: AppConfig['subtitles'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.subtitles[key] = val;
     onCommit(next);
   }

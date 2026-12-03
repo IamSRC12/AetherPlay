@@ -1,7 +1,7 @@
 <script lang="ts">
   import EqCurveEditor from '$lib/components/settings/EqCurveEditor.svelte';
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { EQ_PRESETS } from '$lib/stores/tauriBridge';
+  import { cloneConfig, EQ_PRESETS } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -13,13 +13,13 @@
   } = $props();
 
   function update<K extends keyof AppConfig['audioEq']>(key: K, val: AppConfig['audioEq'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.audioEq[key] = val;
     onCommit(next);
   }
 
   function handleBandChange(index: number, gainDb: number, q: number) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.audioEq.eqEnabled = true;
     next.audioEq.eqPreset = 'Custom';
     next.audioEq.eqBands[index].gainDb = gainDb;
