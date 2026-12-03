@@ -1,0 +1,16 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-installer/
+src-tauri/target/
+src-tauri/resources/
+src-tauri/gen/
+
+# Runtime & local databases
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+Thumbs.db
+.unlazy/

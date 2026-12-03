@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #09090b;
+  --bg-vignette: #111116;
+  --bg-oled: #000000;
+  --accent: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.38);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.13);
+  --surface-glass: rgba(14, 14, 18, 0.78);
+  --surface-card: rgba(20, 20, 26, 0.72);
+  --ease-aether: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-aether: 180ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", "Geist", "Segoe UI", system-ui, sans-serif;
+  color: #f4f4f5;
+  user-select: none;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-border {
+  border: 1px solid var(--hairline);
+}
+
+.hairline-border-strong {
+  border: 1px solid var(--hairline-strong);
+}
+
+.aether-blur {
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+}
+
+.aether-transition {
+  transition:
+    transform var(--dur-aether) var(--ease-aether),
+    opacity var(--dur-aether) var(--ease-aether);
+}
+
+/* Custom slim range slider */
+input[type="range"].aether-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.12);
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].aether-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-aether);
+}
+
+input[type="range"].aether-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Minimal dark scrollbar */
+.aether-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.aether-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aether-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.aether-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
