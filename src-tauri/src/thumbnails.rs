@@ -3,6 +3,7 @@ use serde::Serialize;
 use std::collections::{HashMap, VecDeque};
 use std::process::Command;
 use std::sync::{Arc, Condvar, Mutex};
+use tauri::{AppHandle, Emitter};
 
 pub const THUMB_WIDTH: u32 = 280;
 pub const THUMB_HEIGHT: u32 = 158;
@@ -89,7 +90,7 @@ pub struct ThumbnailWorker {
 }
 
 impl ThumbnailWorker {
-    pub fn start(max_entries: usize) -> Self {
+    pub fn start(max_entries: usize, app: AppHandle) -> Self {
         let cache = Arc::new(Mutex::new(LruThumbCache::new(max_entries)));
         let pending = Arc::new((Mutex::new(None::<ThumbRequest>), Condvar::new()));
 
@@ -118,15 +119,36 @@ impl ThumbnailWorker {
                 let cache_key = LruThumbCache::key(&req.path, req.bucket_sec);
 
                 if let Ok(mut c) = worker_cache.lock() {
-                    if c.get(&cache_key).is_some() {
+                    if let Some(existing) = c.get(&cache_key) {
+                        let _ = app.emit(
+                            "thumbnail:ready",
+                            ThumbnailResult {
+                                path: req.path.clone(),
+                                bucket_sec: req.bucket_sec,
+                                data_url: format!("data:image/bmp;base64,{}", B64.encode(&existing)),
+                                width: THUMB_WIDTH,
+                                height: THUMB_HEIGHT,
+                            },
+                        );
                         continue;
                     }
                 }
 
                 if let Some(bmp_bytes) = decode_keyframe_bmp(&req.path, req.bucket_sec as f64) {
+                    let data_url = format!("data:image/bmp;base64,{}", B64.encode(&bmp_bytes));
                     if let Ok(mut c) = worker_cache.lock() {
                         c.insert(cache_key, bmp_bytes);
                     }
+                    let _ = app.emit(
+                        "thumbnail:ready",
+                        ThumbnailResult {
+                            path: req.path,
+                            bucket_sec: req.bucket_sec,
+                            data_url,
+                            width: THUMB_WIDTH,
+                            height: THUMB_HEIGHT,
+                        },
+                    );
                 }
             })
             .ok();

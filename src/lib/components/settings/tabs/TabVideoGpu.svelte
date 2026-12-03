@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -10,13 +11,13 @@
   } = $props();
 
   function update<K extends keyof AppConfig['videoGpu']>(key: K, val: AppConfig['videoGpu'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.videoGpu[key] = val;
     onCommit(next);
   }
 
   function resetShaders() {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.videoGpu.brightness = 0;
     next.videoGpu.contrast = 0;
     next.videoGpu.saturation = 0;

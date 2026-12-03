@@ -8,7 +8,10 @@ mod win32_host;
 
 use config::AppConfig;
 use dsp::compute_eq_curve;
-use mpv_ffi::{MpvEngine, PlaybackSnapshot, MPV_EVENT_END_FILE, MPV_EVENT_FILE_LOADED, MPV_EVENT_NONE};
+use mpv_ffi::{
+    MpvEngine, PlaybackSnapshot, MPV_END_FILE_REASON_EOF, MPV_EVENT_END_FILE,
+    MPV_EVENT_FILE_LOADED, MPV_EVENT_NONE, MPV_EVENT_PROPERTY_CHANGE,
+};
 use network::{discover_dlna_renderers, validate_stream_url, DlnaDevice};
 use std::path::{Path, PathBuf};
 use std::sync::{
@@ -128,10 +131,6 @@ async fn open_media(
             .parent()
             .map(|d| d.to_string_lossy().to_string())
             .unwrap_or_else(|| "Network Stream".into());
-        let thumb = state
-            .thumb_worker
-            .capture_sync(&validated, start_pos.unwrap_or(5.0))
-            .unwrap_or_default();
         let _ = state.store.upsert_recent(&RecentMediaItem {
             path: validated.clone(),
             title,
@@ -142,7 +141,7 @@ async fn open_media(
             resolution_label: String::new(),
             codec_label: String::new(),
             hdr_label: String::new(),
-            thumbnail_data_url: thumb,
+            thumbnail_data_url: String::new(),
             pinned: false,
         });
     }
@@ -426,6 +425,7 @@ fn trigger_sleep_shutdown() -> Result<(), String> {
 
 fn spawn_engine_actor(
     app: AppHandle,
+    parent_hwnd: isize,
     child_hwnd: isize,
     config: Arc<Mutex<AppConfig>>,
     store: Arc<MediaStore>,
@@ -459,11 +459,18 @@ fn spawn_engine_actor(
             let mut last_checkpoint = std::time::Instant::now();
 
             loop {
-                // Drain non-blocking IPC commands from UI
+                let mut discrete_event = false;
+
                 while let Ok(cmd) = cmd_rx.try_recv() {
                     if let Some(ref engine) = mpv {
+                        discrete_event = true;
                         match cmd {
                             EngineCommand::LoadMedia { path, start_pos } => {
+                                win32_host::platform::set_video_child_visible(
+                                    parent_hwnd,
+                                    child_hwnd,
+                                    true,
+                                );
                                 if let Ok(mut s) = snapshot.lock() {
                                     let p = Path::new(&path);
                                     s.active_path = Some(path.clone());
@@ -479,7 +486,7 @@ fn spawn_engine_actor(
                                     s.paused = false;
                                 }
                                 if let Some(pos) = start_pos {
-                                    engine.set_prop_f64("start", pos);
+                                    engine.set_prop_str("start", &format!("{pos:.3}"));
                                 } else {
                                     engine.set_prop_str("start", "none");
                                 }
@@ -488,14 +495,21 @@ fn spawn_engine_actor(
                             }
                             EngineCommand::StopMedia => {
                                 engine.command(&["stop"]);
+                                win32_host::platform::set_video_child_visible(
+                                    parent_hwnd,
+                                    child_hwnd,
+                                    false,
+                                );
                                 if let Ok(mut s) = snapshot.lock() {
                                     s.active_path = None;
+                                    s.paused = true;
                                     s.position_sec = 0.0;
                                     s.duration_sec = 0.0;
                                     s.chapters.clear();
                                     s.tracks.clear();
                                 }
                                 let _ = app.emit("playback:stopped", ());
+                                discrete_event = false;
                             }
                             EngineCommand::SetPaused(p) => engine.set_prop_flag("pause", p),
                             EngineCommand::TogglePause => engine.command(&["cycle", "pause"]),
@@ -531,6 +545,10 @@ fn spawn_engine_actor(
                                 } else {
                                     engine.set_prop_i64(prop, id);
                                 }
+                                let tracks = engine.read_tracks();
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.tracks = tracks;
+                                }
                             }
                             EngineCommand::SetSecondarySub(id) => {
                                 if id <= 0 {
@@ -541,12 +559,22 @@ fn spawn_engine_actor(
                             }
                             EngineCommand::AddExternalSub(path) => {
                                 engine.command(&["sub-add", &path, "select"]);
+                                let tracks = engine.read_tracks();
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.tracks = tracks;
+                                }
                             }
                             EngineCommand::SetSubDelayMs(ms) => {
                                 engine.set_prop_f64("sub-delay", (ms as f64) / 1000.0);
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.sub_delay_ms = ms;
+                                }
                             }
                             EngineCommand::SetAudioDelayMs(ms) => {
                                 engine.set_prop_f64("audio-delay", (ms as f64) / 1000.0);
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.audio_delay_ms = ms;
+                                }
                             }
                             EngineCommand::SetAbLoop(a, b) => {
                                 match a {
@@ -566,52 +594,71 @@ fn spawn_engine_actor(
                             }
                         }
                     } else if let EngineCommand::StopMedia = cmd {
+                        win32_host::platform::set_video_child_visible(
+                            parent_hwnd,
+                            child_hwnd,
+                            false,
+                        );
                         if let Ok(mut s) = snapshot.lock() {
                             s.active_path = None;
                         }
+                        let _ = app.emit("playback:stopped", ());
                     }
                 }
 
-                let mut discrete_event = false;
                 if let Some(ref engine) = mpv {
                     loop {
-                        let ev = engine.poll_event(0.015);
+                        let (ev, end_reason) = engine.poll_event(0.01);
                         if ev == MPV_EVENT_NONE {
                             break;
                         }
-                        if ev == MPV_EVENT_FILE_LOADED {
+                        if ev == MPV_EVENT_PROPERTY_CHANGE {
+                            discrete_event = true;
+                        } else if ev == MPV_EVENT_FILE_LOADED {
                             discrete_event = true;
                             let tracks = engine.read_tracks();
                             let chapters = engine.read_chapters();
                             let telemetry = engine.read_telemetry();
                             let dur = engine.get_prop_f64("duration").unwrap_or(0.0);
-                            if let Ok(mut s) = snapshot.lock() {
+
+                            let bg_meta = if let Ok(mut s) = snapshot.lock() {
                                 s.tracks = tracks;
                                 s.chapters = chapters;
                                 s.telemetry = telemetry.clone();
                                 s.duration_sec = dur;
-                                if let Some(ref path) = s.active_path {
-                                    let is_incognito = config
-                                        .lock()
-                                        .map(|c| c.network_system.incognito_mode)
-                                        .unwrap_or(false);
-                                    if !is_incognito {
-                                        let thumb = thumb_worker
-                                            .capture_sync(path, s.position_sec.max(5.0))
-                                            .unwrap_or_default();
-                                        let _ = store.upsert_recent(&RecentMediaItem {
-                                            path: path.clone(),
-                                            title: s.title.clone(),
-                                            folder: s.folder.clone(),
-                                            position_sec: s.position_sec,
+                                s.active_path.clone().map(|p| {
+                                    (p, s.title.clone(), s.folder.clone(), s.position_sec)
+                                })
+                            } else {
+                                None
+                            };
+
+                            if let Some((path, title, folder, pos)) = bg_meta {
+                                let is_incognito = config
+                                    .lock()
+                                    .map(|c| c.network_system.incognito_mode)
+                                    .unwrap_or(false);
+                                if !is_incognito {
+                                    let tw = Arc::clone(&thumb_worker);
+                                    let st = Arc::clone(&store);
+                                    std::thread::spawn(move || {
+                                        let thumb =
+                                            tw.capture_sync(&path, pos.max(5.0)).unwrap_or_default();
+                                        let _ = st.upsert_recent(&RecentMediaItem {
+                                            path,
+                                            title,
+                                            folder,
+                                            position_sec: pos,
                                             duration_sec: dur,
                                             last_played_ts: chrono_unix_ts(),
                                             resolution_label: if telemetry.height >= 2160 {
                                                 "4K".into()
                                             } else if telemetry.height >= 1080 {
                                                 "1080p".into()
-                                            } else {
+                                            } else if telemetry.height > 0 {
                                                 format!("{}p", telemetry.height)
+                                            } else {
+                                                String::new()
                                             },
                                             codec_label: telemetry.video_codec.to_uppercase(),
                                             hdr_label: if telemetry.pixel_format.contains("p010") {
@@ -622,12 +669,14 @@ fn spawn_engine_actor(
                                             thumbnail_data_url: thumb,
                                             pinned: false,
                                         });
-                                    }
+                                    });
                                 }
                             }
                         } else if ev == MPV_EVENT_END_FILE {
-                            discrete_event = true;
-                            let _ = app.emit("playback:ended", ());
+                            if end_reason == Some(MPV_END_FILE_REASON_EOF) {
+                                discrete_event = true;
+                                let _ = app.emit("playback:ended", ());
+                            }
                         }
                     }
 
@@ -648,6 +697,7 @@ fn spawn_engine_actor(
                                     engine.get_prop_f64("volume").unwrap_or(s.volume_pct);
                                 s.muted = engine.get_prop_flag("mute").unwrap_or(s.muted);
                                 s.speed = engine.get_prop_f64("speed").unwrap_or(s.speed);
+                                s.tracks = engine.read_tracks();
                                 s.telemetry = engine.read_telemetry();
                                 let _ = app.emit("playback:snapshot", s.clone());
                             }
@@ -664,7 +714,8 @@ fn spawn_engine_actor(
                                     .map(|c| c.network_system.incognito_mode)
                                     .unwrap_or(false);
                                 if !is_incognito && s.position_sec > 1.0 {
-                                    let _ = store.update_position(path, s.position_sec, s.duration_sec);
+                                    let _ =
+                                        store.update_position(path, s.position_sec, s.duration_sec);
                                 }
                             }
                         }
@@ -695,7 +746,7 @@ pub fn run() {
                 .lock()
                 .map(|c| c.network_system.max_thumb_cache_entries)
                 .unwrap_or(64);
-            let thumb_worker = Arc::new(ThumbnailWorker::start(max_thumbs));
+            let thumb_worker = Arc::new(ThumbnailWorker::start(max_thumbs, app.handle().clone()));
             let osd_visible = Arc::new(AtomicBool::new(true));
 
             let snapshot = Arc::new(Mutex::new(PlaybackSnapshot {
@@ -741,9 +792,11 @@ pub fn run() {
                 }
             }
 
+            let resolved_parent = parent_hwnd.lock().map(|g| *g).unwrap_or(0);
             let resolved_child = child_hwnd.lock().map(|g| *g).unwrap_or(0);
             spawn_engine_actor(
                 app.handle().clone(),
+                resolved_parent,
                 resolved_child,
                 Arc::clone(&config),
                 Arc::clone(&store),
@@ -768,7 +821,10 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            if let WindowEvent::Resized(_) = event {
+            if matches!(
+                event,
+                WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }
+            ) {
                 if let Some(state) = window.try_state::<AppState>() {
                     let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
                     let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);

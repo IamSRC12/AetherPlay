@@ -12,6 +12,10 @@ import type {
 export const isTauriRuntime = (): boolean =>
   typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
+export function cloneConfig<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 export const DEFAULT_CONFIG: AppConfig = {
   playback: {
     autoResume: true,
@@ -148,7 +152,7 @@ export const bridge = {
     } catch {
       // Fallback to default config if storage is unavailable
     }
-    return structuredClone(DEFAULT_CONFIG);
+    return cloneConfig(DEFAULT_CONFIG);
   },
 
   async updateConfig(next: AppConfig): Promise<AppConfig> {

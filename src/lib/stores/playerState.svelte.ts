@@ -1,4 +1,4 @@
-import { bridge, DEFAULT_CONFIG, EQ_PRESETS, isTauriRuntime } from '$lib/stores/tauriBridge';
+import { bridge, cloneConfig, DEFAULT_CONFIG, EQ_PRESETS, isTauriRuntime } from '$lib/stores/tauriBridge';
 import type {
   AmbientCornerColors,
   AppConfig,
@@ -25,7 +25,7 @@ export function formatRemaining(positionSec: number, durationSec: number): strin
 }
 
 class AetherPlayerStore {
-  config = $state<AppConfig>(structuredClone(DEFAULT_CONFIG));
+  config = $state<AppConfig>(cloneConfig(DEFAULT_CONFIG));
   snapshot = $state<PlaybackSnapshot>({
     activePath: null,
     title: '',
@@ -91,6 +91,11 @@ class AetherPlayerStore {
   nextEpisodePath = $state<string | null>(null);
   sleepRemainingSec = $state<number>(0);
 
+  isScrubbing = $state(false);
+  isAdjustingVolume = $state(false);
+  isRecordingShortcut = $state(false);
+  private spaceDownOwned = false;
+
   // Space-hold 2x boost tracking
   private spaceHeldTimer: number | null = null;
   private spaceBoostActive = $state(false);
@@ -139,7 +144,12 @@ class AetherPlayerStore {
       if (snap) this.snapshot = snap;
 
       await listen<PlaybackSnapshot>('playback:snapshot', (ev) => {
-        this.snapshot = ev.payload;
+        const incoming = ev.payload;
+        this.snapshot = {
+          ...incoming,
+          positionSec: this.isScrubbing ? this.snapshot.positionSec : incoming.positionSec,
+          volumePct: this.isAdjustingVolume ? this.snapshot.volumePct : incoming.volumePct
+        };
         if (this.loopA !== null && this.loopB !== null && this.snapshot.positionSec >= this.loopB) {
           void bridge.seekAbsolute(this.loopA);
         }
@@ -220,7 +230,9 @@ class AetherPlayerStore {
   applyThemeVars(): void {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
-    root.style.setProperty('--accent', this.config.appearance.accentColor || '#6366F1');
+    const hex = this.config.appearance.accentColor || '#6366F1';
+    root.style.setProperty('--accent', hex);
+    root.style.setProperty('--accent-glow', `${hex}61`);
   }
 
   async saveConfig(next: AppConfig): Promise<void> {
@@ -360,20 +372,46 @@ class AetherPlayerStore {
   }
 
   async togglePause(): Promise<void> {
+    const nextPaused = !this.snapshot.paused;
+    this.snapshot.paused = nextPaused;
     this.wakeOsd();
     if (isTauriRuntime()) {
-      await bridge.togglePause();
+      await bridge.setPaused(nextPaused);
     } else if (this.htmlVideoEl) {
-      if (this.htmlVideoEl.paused) {
+      if (!nextPaused) {
         await this.audioCtx?.resume().catch(() => {});
         await this.htmlVideoEl.play().catch(() => {});
-        this.snapshot.paused = false;
       } else {
         this.htmlVideoEl.pause();
-        this.snapshot.paused = true;
       }
     }
-    this.showToast(this.snapshot.paused ? 'Paused' : 'Playing');
+    this.showToast(nextPaused ? 'Paused' : 'Playing');
+  }
+
+  async toggleSubtitles(): Promise<void> {
+    const subs = this.snapshot.tracks.filter((t) => t.trackType === 'sub');
+    const active = subs.some((t) => t.selected);
+    if (active) {
+      await bridge.setTrack('sub', 0);
+      this.showToast('Subtitles Off');
+    } else if (subs.length > 0) {
+      await bridge.setTrack('sub', subs[0].id);
+      this.showToast(`Subtitles: ${subs[0].title || 'Track 1'}`);
+    } else {
+      this.showToast('No subtitle tracks detected');
+    }
+  }
+
+  async cycleAudioTrack(): Promise<void> {
+    const audios = this.snapshot.tracks.filter((t) => t.trackType === 'audio');
+    if (audios.length === 0) {
+      this.showToast('No audio tracks detected');
+      return;
+    }
+    const idx = audios.findIndex((t) => t.selected);
+    const next = audios[(idx + 1) % audios.length];
+    await bridge.setTrack('audio', next.id);
+    this.showToast(`Audio: ${next.title || next.lang || `Track #${next.id}`}`);
   }
 
   async seekTo(sec: number): Promise<void> {
@@ -481,7 +519,7 @@ class AetherPlayerStore {
   async applyEqPreset(presetName: string): Promise<void> {
     const gains = EQ_PRESETS[presetName];
     if (!gains) return;
-    const next = structuredClone(this.config);
+    const next = cloneConfig(this.config);
     next.audioEq.eqEnabled = presetName !== 'Flat';
     next.audioEq.eqPreset = presetName;
     next.audioEq.eqBands.forEach((b, i) => {
@@ -557,18 +595,44 @@ class AetherPlayerStore {
     }, 500); // 2 Hz GPU ambient glow budget
   }
 
+  private formatEventCombo(e: KeyboardEvent): string {
+    const parts: string[] = [];
+    if (e.ctrlKey || e.metaKey) parts.push('Ctrl');
+    if (e.shiftKey && e.key.length > 1) parts.push('Shift');
+    if (e.altKey) parts.push('Alt');
+    const k = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    parts.push(k);
+    return parts.join('+');
+  }
+
+  private findBoundAction(e: KeyboardEvent): string | null {
+    const combo = this.formatEventCombo(e).toLowerCase();
+    const rawKey = (e.key === ' ' ? 'Space' : e.key).toLowerCase();
+    for (const [action, binding] of Object.entries(this.config.shortcuts.bindings)) {
+      const b = binding.toLowerCase();
+      if (b === combo || (!e.ctrlKey && !e.metaKey && !e.altKey && b === rawKey)) {
+        return action;
+      }
+    }
+    return null;
+  }
+
   handleKeyDown(e: KeyboardEvent): void {
+    if (this.isRecordingShortcut) return;
+
     const target = e.target as HTMLElement | null;
     const isInput =
       target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable;
 
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    const action = this.findBoundAction(e);
+
+    if (action === 'commandPalette') {
       e.preventDefault();
       this.commandPaletteOpen = !this.commandPaletteOpen;
       this.settingsOpen = false;
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && e.key === ',') {
+    if (action === 'openSettings') {
       e.preventDefault();
       this.settingsOpen = !this.settingsOpen;
       this.commandPaletteOpen = false;
@@ -607,12 +671,12 @@ class AetherPlayerStore {
       }
     }
 
-    if (this.viewMode !== 'player' || this.screenLocked) return;
+    if (this.viewMode !== 'player' || this.screenLocked || !action) return;
 
-    const key = e.key;
-    if (key === ' ') {
+    if (action === 'playPause') {
       e.preventDefault();
       if (!e.repeat && this.spaceHeldTimer === null) {
+        this.spaceDownOwned = true;
         this.speedBeforeBoost = this.snapshot.speed;
         this.spaceHeldTimer = window.setTimeout(() => {
           this.spaceBoostActive = true;
@@ -623,84 +687,90 @@ class AetherPlayerStore {
       return;
     }
 
-    switch (key) {
-      case 'ArrowLeft':
+    switch (action) {
+      case 'seekBack':
         e.preventDefault();
         void this.seekBy(-this.config.playback.defaultSeekStepSec);
         break;
-      case 'ArrowRight':
+      case 'seekForward':
         e.preventDefault();
         void this.seekBy(this.config.playback.defaultSeekStepSec);
         break;
-      case 'ArrowUp':
+      case 'volumeUp':
         e.preventDefault();
         void this.setVolume(this.snapshot.volumePct + 5);
         break;
-      case 'ArrowDown':
+      case 'volumeDown':
         e.preventDefault();
         void this.setVolume(this.snapshot.volumePct - 5);
         break;
-      case 'm':
-      case 'M':
+      case 'mute':
         void this.toggleMute();
         break;
-      case 'f':
-      case 'F':
+      case 'fullscreen':
         void this.toggleFullscreen();
         break;
-      case '.':
+      case 'frameStepForward':
         void bridge.frameStep(1);
         this.showToast('Frame +1');
         break;
-      case ',':
+      case 'frameStepBackward':
         void bridge.frameStep(-1);
         this.showToast('Frame -1');
         break;
-      case '[':
+      case 'speedDecrease':
         void this.setSpeed(this.snapshot.speed - 0.1);
         break;
-      case ']':
+      case 'speedIncrease':
         void this.setSpeed(this.snapshot.speed + 0.1);
         break;
-      case 'Backspace':
+      case 'speedReset':
         void this.setSpeed(1.0);
         break;
-      case 'a':
-      case 'A': {
+      case 'cycleAspect': {
         const modes: AppConfig['videoGpu']['aspectRatio'][] = ['fit', 'fill', '16:9', '21:9', '4:3'];
         const idx = modes.indexOf(this.config.videoGpu.aspectRatio);
         const nextAspect = modes[(idx + 1) % modes.length];
-        const nextCfg = structuredClone(this.config);
+        const nextCfg = cloneConfig(this.config);
         nextCfg.videoGpu.aspectRatio = nextAspect;
         void this.saveConfig(nextCfg);
         this.showToast(`Aspect: ${nextAspect.toUpperCase()}`);
         break;
       }
-      case 's':
-      case 'S':
+      case 'screenshot':
         void this.takeSnapshot();
         break;
-      case 'Tab':
+      case 'toggleGeekHud':
         e.preventDefault();
         this.geekHudVisible = !this.geekHudVisible;
         break;
-      case 'z':
-      case 'Z':
+      case 'subSyncEarlier':
         void this.setSubDelay(this.snapshot.subDelayMs - 50);
         break;
-      case 'x':
-      case 'X':
+      case 'subSyncLater':
         void this.setSubDelay(this.snapshot.subDelayMs + 50);
         break;
-      case 'l':
-      case 'L':
+      case 'toggleSubtitles':
+        void this.toggleSubtitles();
+        break;
+      case 'cycleAudioTrack':
+        void this.cycleAudioTrack();
+        break;
+      case 'abLoop':
         void this.cycleAbLoop();
+        break;
+      case 'goHome':
+        void this.goHome();
         break;
     }
   }
 
   handleKeyUp(e: KeyboardEvent): void {
-    if (e.key === ' ' && this.viewMode === 'player' && !this.screenLocked) {
+    if (!this.spaceDownOwned) return;
+    const action = this.findBoundAction(e);
+    if (action === 'playPause' || e.key === ' ') {
+      e.preventDefault();
+      this.spaceDownOwned = false;
       if (this.spaceHeldTimer !== null) {
         window.clearTimeout(this.spaceHeldTimer);
         this.spaceHeldTimer = null;
@@ -708,7 +778,7 @@ class AetherPlayerStore {
       if (this.spaceBoostActive) {
         this.spaceBoostActive = false;
         void this.setSpeed(this.speedBeforeBoost);
-      } else {
+      } else if (this.viewMode === 'player' && !this.screenLocked) {
         void this.togglePause();
       }
     }

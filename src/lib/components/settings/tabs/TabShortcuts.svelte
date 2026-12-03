@@ -1,5 +1,6 @@
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
+  import { cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -12,6 +13,13 @@
 
   let filterText = $state('');
   let recordingAction = $state<string | null>(null);
+
+  $effect(() => {
+    playerState.isRecordingShortcut = recordingAction !== null;
+    return () => {
+      playerState.isRecordingShortcut = false;
+    };
+  });
 
   const labels: Record<string, string> = {
     playPause: 'Play / Pause (Hold for 2x Boost)',
@@ -59,7 +67,7 @@
     const k = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
     if (!['Control', 'Shift', 'Alt'].includes(e.key)) {
       parts.push(k);
-      const next = structuredClone(draft);
+      const next = cloneConfig(draft);
       next.shortcuts.bindings[recordingAction] = parts.join('+');
       recordingAction = null;
       onCommit(next);
@@ -81,7 +89,7 @@
       <select
         value={draft.shortcuts.mouseWheelAction}
         onchange={(e) => {
-          const next = structuredClone(draft);
+          const next = cloneConfig(draft);
           next.shortcuts.mouseWheelAction = (e.currentTarget as HTMLSelectElement).value as 'volume' | 'seek';
           onCommit(next);
         }}
@@ -97,7 +105,7 @@
       <select
         value={draft.shortcuts.doubleClickAction}
         onchange={(e) => {
-          const next = structuredClone(draft);
+          const next = cloneConfig(draft);
           next.shortcuts.doubleClickAction = (e.currentTarget as HTMLSelectElement).value as 'fullscreen' | 'play_pause';
           onCommit(next);
         }}
@@ -120,7 +128,7 @@
       onchange={(e) => {
         const locked = (e.currentTarget as HTMLInputElement).checked;
         playerState.screenLocked = locked;
-        const next = structuredClone(draft);
+        const next = cloneConfig(draft);
         next.shortcuts.screenLockEnabled = locked;
         onCommit(next);
       }}

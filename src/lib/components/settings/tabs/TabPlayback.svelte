@@ -1,5 +1,6 @@
 <script lang="ts">
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
+  import { cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -11,7 +12,7 @@
   } = $props();
 
   function update<K extends keyof AppConfig['playback']>(key: K, val: AppConfig['playback'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.playback[key] = val;
     onCommit(next);
   }

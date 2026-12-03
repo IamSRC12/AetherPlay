@@ -1,16 +1,34 @@
 <script lang="ts">
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
   import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import type { ThumbnailResult } from '$lib/types/player';
 
   let trackEl: HTMLDivElement | undefined = $state();
   let hoverRatio = $state<number | null>(null);
   let hoverThumbUrl = $state<string | null>(null);
   let dragging = $state(false);
+  let scrubRatio = $state(0);
   let lastThumbDebounce = 0;
+  let lastSeekAt = 0;
+
+  $effect(() => {
+    if (!isTauriRuntime()) return;
+    let unlisten: (() => void) | undefined;
+    void import('@tauri-apps/api/event').then(async ({ listen }) => {
+      unlisten = await listen<ThumbnailResult>('thumbnail:ready', (ev) => {
+        if (ev.payload.path === playerState.snapshot.activePath && ev.payload.dataUrl) {
+          hoverThumbUrl = ev.payload.dataUrl;
+        }
+      });
+    });
+    return () => unlisten?.();
+  });
 
   const duration = $derived(Math.max(0.001, playerState.snapshot.durationSec));
   const progressRatio = $derived(
-    Math.min(1, Math.max(0, playerState.snapshot.positionSec / duration))
+    dragging
+      ? scrubRatio
+      : Math.min(1, Math.max(0, playerState.snapshot.positionSec / duration))
   );
   const bufferedRatio = $derived(
     Math.min(1, Math.max(progressRatio, playerState.snapshot.bufferedEndSec / duration))
@@ -38,11 +56,11 @@
     const path = playerState.snapshot.activePath;
     if (!path || !isTauriRuntime()) return;
     const now = performance.now();
-    if (now - lastThumbDebounce < 32) return;
+    if (now - lastThumbDebounce < 40) return;
     lastThumbDebounce = now;
 
     const res = await bridge.requestHoverThumbnail(path, sec, duration);
-    if (res && res.dataUrl) {
+    if (res?.dataUrl) {
       hoverThumbUrl = res.dataUrl;
     }
   }
@@ -53,23 +71,38 @@
     const t = r * duration;
     void requestThumbnailForTime(t);
     if (dragging) {
-      void playerState.seekTo(t);
+      scrubRatio = r;
+      playerState.snapshot.positionSec = t;
+      const now = performance.now();
+      if (now - lastSeekAt >= 90) {
+        lastSeekAt = now;
+        void playerState.seekTo(t);
+      }
     }
   }
 
   function handlePointerDown(e: PointerEvent) {
     e.stopPropagation();
     dragging = true;
+    playerState.isScrubbing = true;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const r = ratioFromPointer(e.clientX);
     hoverRatio = r;
+    scrubRatio = r;
+    lastSeekAt = performance.now();
     void playerState.seekTo(r * duration);
   }
 
-  function handlePointerUp(e: PointerEvent) {
+  function finishDrag(e: PointerEvent) {
     if (!dragging) return;
     dragging = false;
-    (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    playerState.isScrubbing = false;
+    try {
+      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture already released
+    }
+    void playerState.seekTo(scrubRatio * duration);
   }
 
   const tooltipLeftPct = $derived(
@@ -116,7 +149,8 @@
     class="group relative flex h-5 w-full cursor-pointer items-center"
     onpointermove={handlePointerMove}
     onpointerdown={handlePointerDown}
-    onpointerup={handlePointerUp}
+    onpointerup={finishDrag}
+    onpointercancel={finishDrag}
     onpointerleave={() => {
       if (!dragging) hoverRatio = null;
     }}

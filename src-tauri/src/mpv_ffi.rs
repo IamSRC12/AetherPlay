@@ -19,6 +19,17 @@ pub struct MpvEvent {
     pub data: *mut c_void,
 }
 
+#[repr(C)]
+pub struct MpvEventEndFile {
+    pub reason: c_int,
+    pub error: c_int,
+    pub playlist_entry_id: i64,
+    pub playlist_insert_id: i64,
+    pub playlist_insert_num_entries: c_int,
+}
+
+pub const MPV_END_FILE_REASON_EOF: c_int = 0;
+
 #[allow(dead_code)]
 pub const MPV_FORMAT_NONE: c_int = 0;
 #[allow(dead_code)]
@@ -203,12 +214,12 @@ impl MpvEngine {
                 );
             }
 
-            // Zero-copy D3D11VA -> IDXGISwapChain3 flip-model pipeline
-            set_opt("vo", "gpu-next");
+            // Zero-copy D3D11VA -> IDXGISwapChain3 flip-model pipeline (with safe fallbacks)
+            set_opt("vo", "gpu-next,gpu");
             set_opt("gpu-api", "d3d11");
             set_opt("d3d11-flip", "yes");
             set_opt("hwdec", map_hwdec(&config.video_gpu.hw_decoder));
-            set_opt("keep-open", "yes");
+            set_opt("keep-open", "no");
             set_opt("osc", "no");
             set_opt("osd-level", "0");
             set_opt("input-default-bindings", "no");
@@ -383,13 +394,20 @@ impl MpvEngine {
         }
     }
 
-    pub fn poll_event(&self, timeout_sec: f64) -> c_int {
+    pub fn poll_event(&self, timeout_sec: f64) -> (c_int, Option<c_int>) {
         unsafe {
             let ev = (self.mpv_wait_event)(self.handle, timeout_sec);
             if ev.is_null() {
-                MPV_EVENT_NONE
+                (MPV_EVENT_NONE, None)
             } else {
-                (*ev).event_id
+                let id = (*ev).event_id;
+                let end_reason = if id == MPV_EVENT_END_FILE && !(*ev).data.is_null() {
+                    let ef = (*ev).data as *const MpvEventEndFile;
+                    Some((*ef).reason)
+                } else {
+                    None
+                };
+                (id, end_reason)
             }
         }
     }
@@ -540,9 +558,14 @@ impl MpvEngine {
         );
         self.set_prop_str("sub-font", &cfg.subtitles.font_family);
         self.set_prop_i64("sub-font-size", cfg.subtitles.font_size as i64);
+        self.set_prop_flag("sub-bold", cfg.subtitles.font_weight >= 600);
         self.set_prop_str("sub-color", &cfg.subtitles.text_color);
         self.set_prop_f64("sub-border-size", cfg.subtitles.outline_thickness as f64);
         self.set_prop_f64("sub-shadow-offset", cfg.subtitles.shadow_depth as f64);
+        self.set_prop_str(
+            "sub-back-color",
+            &format!("0.0/0.0/0.0/{:.2}", cfg.subtitles.box_opacity.clamp(0.0, 1.0)),
+        );
         self.set_prop_i64("sub-margin-y", cfg.subtitles.vertical_margin_px as i64);
         self.set_prop_f64("sub-delay", (cfg.subtitles.sync_offset_ms as f64) / 1000.0);
         if cfg.subtitles.secondary_track > 0 {
@@ -570,11 +593,11 @@ impl Drop for MpvEngine {
 
 fn map_hwdec(mode: &str) -> &'static str {
     match mode {
-        "d3d11va" => "d3d11va",
-        "qsv" => "qsv",
-        "dxva2" => "dxva2",
+        "d3d11va" => "d3d11va,d3d11va-copy,auto-safe",
+        "qsv" => "qsv,d3d11va-copy,auto-safe",
+        "dxva2" => "dxva2,dxva2-copy,auto-safe",
         "sw" => "no",
-        _ => "d3d11va-copy",
+        _ => "auto-safe",
     }
 }
 

@@ -2,10 +2,11 @@
   import QuickSettingsPopover from '$lib/components/player/QuickSettingsPopover.svelte';
   import TimelineScrubber from '$lib/components/player/TimelineScrubber.svelte';
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
-  import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import { cloneConfig, isTauriRuntime } from '$lib/stores/tauriBridge';
 
   let videoEl: HTMLVideoElement | undefined = $state();
   let volumeExpanded = $state(false);
+  let clickTimer: number | null = null;
 
   $effect(() => {
     playerState.attachHtmlVideo(videoEl ?? null);
@@ -25,10 +26,18 @@
       playerState.castPopoverOpen = false;
       return;
     }
-    void playerState.togglePause();
+    if (clickTimer !== null) window.clearTimeout(clickTimer);
+    clickTimer = window.setTimeout(() => {
+      clickTimer = null;
+      void playerState.togglePause();
+    }, 180);
   }
 
   function handleVideoDblClick() {
+    if (clickTimer !== null) {
+      window.clearTimeout(clickTimer);
+      clickTimer = null;
+    }
     if (playerState.screenLocked) return;
     if (playerState.config.shortcuts.doubleClickAction === 'fullscreen') {
       void playerState.toggleFullscreen();
@@ -49,21 +58,13 @@
   }
 
   async function toggleCc() {
-    if (ccActive) {
-      await bridge.setTrack('sub', 0);
-      playerState.showToast('Subtitles Off');
-    } else if (subTracks.length > 0) {
-      await bridge.setTrack('sub', subTracks[0].id);
-      playerState.showToast(`Subtitles: ${subTracks[0].title || 'Track 1'}`);
-    } else {
-      playerState.showToast('No subtitle tracks detected');
-    }
+    await playerState.toggleSubtitles();
   }
 
   function cycleAspect() {
     const order: ('fit' | 'fill' | '16:9' | '21:9' | '4:3')[] = ['fit', 'fill', '16:9', '21:9', '4:3'];
     const idx = order.indexOf(playerState.config.videoGpu.aspectRatio);
-    const next = structuredClone(playerState.config);
+    const next = cloneConfig(playerState.config);
     next.videoGpu.aspectRatio = order[(idx + 1) % order.length];
     playerState.theaterMode = next.videoGpu.aspectRatio === 'fill';
     void playerState.saveConfig(next);
@@ -291,7 +292,10 @@
       <div class="flex items-center gap-2">
         <button
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-white aether-transition"
-          onclick={() => playerState.togglePause()}
+          onclick={(e) => {
+            (e.currentTarget as HTMLElement).blur();
+            void playerState.togglePause();
+          }}
           title="Play / Pause (Space)"
         >
           {#if playerState.snapshot.paused}
@@ -360,6 +364,9 @@
               max={playerState.config.audioEq.maxVolumeBoostPct}
               step="1"
               value={playerState.snapshot.volumePct}
+              onpointerdown={() => (playerState.isAdjustingVolume = true)}
+              onpointerup={() => (playerState.isAdjustingVolume = false)}
+              onpointercancel={() => (playerState.isAdjustingVolume = false)}
               oninput={(e) => playerState.setVolume(Number((e.currentTarget as HTMLInputElement).value))}
               class="aether-range w-full"
             />

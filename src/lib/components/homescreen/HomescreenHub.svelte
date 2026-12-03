@@ -425,20 +425,21 @@
   </main>
 
   {#if menuState}
+    {@const activeItem = menuState.item}
     <ContextMenu
-      item={menuState.item}
+      item={activeItem}
       x={menuState.x}
       y={menuState.y}
       onClose={() => (menuState = null)}
-      onResume={() => playerState.openMedia(menuState!.item.path, true)}
+      onResume={() => playerState.openMedia(activeItem.path, true)}
       onTogglePin={async () => {
-        await bridge.togglePinRecent(menuState!.item.path);
+        await bridge.togglePinRecent(activeItem.path);
         await playerState.refreshLibrary();
       }}
-      onOpenLocation={() => bridge.openFileLocation(menuState!.item.path)}
-      onMediaInfo={() => (playerState.mediaInfoItem = menuState!.item)}
+      onOpenLocation={() => bridge.openFileLocation(activeItem.path)}
+      onMediaInfo={() => (playerState.mediaInfoItem = activeItem)}
       onRemove={async () => {
-        await bridge.removeRecent(menuState!.item.path);
+        await bridge.removeRecent(activeItem.path);
         await playerState.refreshLibrary();
       }}
     />

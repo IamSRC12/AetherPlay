@@ -1,5 +1,5 @@
 ================================================================================
-AETHERPLAY - COMPLETE ARRANGED SOURCE CODE (44 FILES)
+AETHERPLAY - COMPLETE ARRANGED SOURCE CODE (45 FILES)
 ================================================================================
 
 TABLE OF CONTENTS
@@ -22,38 +22,38 @@ TABLE OF CONTENTS
   12. src-tauri/build.rs                                         (   3 lines,     40 bytes)
   13. src-tauri/capabilities/default.json                        (  18 lines,    519 bytes)
   14. src-tauri/src/main.rs                                      (   5 lines,    109 bytes)
-  15. src-tauri/src/lib.rs                                       ( 821 lines,  31018 bytes)
+  15. src-tauri/src/lib.rs                                       ( 877 lines,  33728 bytes)
   16. src-tauri/src/config.rs                                    ( 333 lines,  11907 bytes)
   17. src-tauri/src/store.rs                                     ( 373 lines,  13459 bytes)
-  18. src-tauri/src/mpv_ffi.rs                                   ( 599 lines,  21596 bytes)
-  19. src-tauri/src/win32_host.rs                                ( 185 lines,   6303 bytes)
+  18. src-tauri/src/mpv_ffi.rs                                   ( 622 lines,  22488 bytes)
+  19. src-tauri/src/win32_host.rs                                ( 201 lines,   6837 bytes)
   20. src-tauri/src/dsp.rs                                       ( 264 lines,   9140 bytes)
-  21. src-tauri/src/thumbnails.rs                                ( 311 lines,  10219 bytes)
+  21. src-tauri/src/thumbnails.rs                                ( 333 lines,  11301 bytes)
   22. src-tauri/src/network.rs                                   (  97 lines,   3772 bytes)
 
 [SECTION 3: SVELTE 5 FRONTEND & UI (src)]
   23. src/app.css                                                ( 103 lines,   2228 bytes)
   24. src/main.ts                                                (   9 lines,    177 bytes)
-  25. src/App.svelte                                             (  50 lines,   1369 bytes)
+  25. src/App.svelte                                             (  52 lines,   1463 bytes)
   26. src/lib/types/player.ts                                    ( 210 lines,   4532 bytes)
-  27. src/lib/stores/tauriBridge.ts                              ( 552 lines,  15738 bytes)
-  28. src/lib/stores/playerState.svelte.ts                       ( 718 lines,  22574 bytes)
+  27. src/lib/stores/tauriBridge.ts                              ( 556 lines,  15832 bytes)
+  28. src/lib/stores/playerState.svelte.ts                       ( 788 lines,  25314 bytes)
   29. src/lib/components/homescreen/ContextMenu.svelte           (  92 lines,   2292 bytes)
-  30. src/lib/components/homescreen/HomescreenHub.svelte         ( 446 lines,  19597 bytes)
+  30. src/lib/components/homescreen/HomescreenHub.svelte         ( 447 lines,  19609 bytes)
   31. src/lib/components/palette/CommandPalette.svelte           ( 196 lines,   7801 bytes)
   32. src/lib/components/player/MediaInfoModal.svelte            (  63 lines,   2273 bytes)
-  33. src/lib/components/player/PlayerViewport.svelte            ( 460 lines,  20634 bytes)
-  34. src/lib/components/player/QuickSettingsPopover.svelte      ( 158 lines,   6157 bytes)
-  35. src/lib/components/player/TimelineScrubber.svelte          ( 176 lines,   6433 bytes)
+  33. src/lib/components/player/PlayerViewport.svelte            ( 467 lines,  20921 bytes)
+  34. src/lib/components/player/QuickSettingsPopover.svelte      ( 158 lines,   6166 bytes)
+  35. src/lib/components/player/TimelineScrubber.svelte          ( 210 lines,   7482 bytes)
   36. src/lib/components/settings/EqCurveEditor.svelte           ( 137 lines,   4497 bytes)
   37. src/lib/components/settings/SettingsDrawer.svelte          ( 118 lines,   5655 bytes)
-  38. src/lib/components/settings/tabs/TabAppearance.svelte      ( 176 lines,   7056 bytes)
-  39. src/lib/components/settings/tabs/TabAudioEq.svelte         ( 173 lines,   6577 bytes)
-  40. src/lib/components/settings/tabs/TabNetworkSystem.svelte   ( 162 lines,   5783 bytes)
-  41. src/lib/components/settings/tabs/TabPlayback.svelte        ( 165 lines,   6552 bytes)
-  42. src/lib/components/settings/tabs/TabShortcuts.svelte       ( 156 lines,   6015 bytes)
-  43. src/lib/components/settings/tabs/TabSubtitles.svelte       ( 265 lines,   9488 bytes)
-  44. src/lib/components/settings/tabs/TabVideoGpu.svelte        ( 222 lines,   8558 bytes)
+  38. src/lib/components/settings/tabs/TabAppearance.svelte      ( 176 lines,   7065 bytes)
+  39. src/lib/components/settings/tabs/TabAudioEq.svelte         ( 173 lines,   6582 bytes)
+  40. src/lib/components/settings/tabs/TabNetworkSystem.svelte   ( 162 lines,   5792 bytes)
+  41. src/lib/components/settings/tabs/TabPlayback.svelte        ( 166 lines,   6605 bytes)
+  42. src/lib/components/settings/tabs/TabShortcuts.svelte       ( 164 lines,   6218 bytes)
+  43. src/lib/components/settings/tabs/TabSubtitles.svelte       ( 265 lines,   9497 bytes)
+  44. src/lib/components/settings/tabs/TabVideoGpu.svelte        ( 223 lines,   8607 bytes)
 
 
 ********************************************************************************
@@ -61,7 +61,7 @@ TABLE OF CONTENTS
 ********************************************************************************
 
 ################################################################################
-# [01/44] FILENAME: ARCHITECTURE_DOSSIER.md | PATH: ARCHITECTURE_DOSSIER.md (192 lines, 26616 bytes)
+# [01/45] FILENAME: ARCHITECTURE_DOSSIER.md | PATH: ARCHITECTURE_DOSSIER.md (192 lines, 26616 bytes)
 ################################################################################
 
 # Architecture Dossier: Reference Media Player Inspection (VLC 3.0.23 & PotPlayer 1.7.21486)
@@ -258,7 +258,7 @@ Additional shipped non-PE assets inspected:
 *Next step (awaiting user instruction): Scaffold the application architecture based on this dossier.*
 
 ################################################################################
-# [02/44] FILENAME: GATES.md | PATH: GATES.md (16 lines, 1801 bytes)
+# [02/45] FILENAME: GATES.md | PATH: GATES.md (16 lines, 1801 bytes)
 ################################################################################
 
 # AetherPlay Acceptance Gates
@@ -279,7 +279,7 @@ Additional shipped non-PE assets inspected:
   ABANDON: G4 Host environment lacks `cargo`, `rustc`, and MSVC `cl.exe`, so `cargo check` / `tauri build` cannot execute on this host and must be run after installing Rustup + Visual Studio Build Tools.
 
 ################################################################################
-# [03/44] FILENAME: package.json | PATH: package.json (27 lines, 637 bytes)
+# [03/45] FILENAME: package.json | PATH: package.json (27 lines, 637 bytes)
 ################################################################################
 
 {
@@ -311,7 +311,7 @@ Additional shipped non-PE assets inspected:
 }
 
 ################################################################################
-# [04/44] FILENAME: tsconfig.json | PATH: tsconfig.json (21 lines, 516 bytes)
+# [04/45] FILENAME: tsconfig.json | PATH: tsconfig.json (21 lines, 516 bytes)
 ################################################################################
 
 {
@@ -337,7 +337,7 @@ Additional shipped non-PE assets inspected:
 }
 
 ################################################################################
-# [05/44] FILENAME: vite.config.ts | PATH: vite.config.ts (21 lines, 445 bytes)
+# [05/45] FILENAME: vite.config.ts | PATH: vite.config.ts (21 lines, 445 bytes)
 ################################################################################
 
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -363,7 +363,7 @@ export default defineConfig({
 });
 
 ################################################################################
-# [06/44] FILENAME: svelte.config.js | PATH: svelte.config.js (5 lines, 115 bytes)
+# [06/45] FILENAME: svelte.config.js | PATH: svelte.config.js (5 lines, 115 bytes)
 ################################################################################
 
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -373,7 +373,7 @@ export default {
 };
 
 ################################################################################
-# [07/44] FILENAME: index.html | PATH: index.html (18 lines, 697 bytes)
+# [07/45] FILENAME: index.html | PATH: index.html (18 lines, 697 bytes)
 ################################################################################
 
 <!doctype html>
@@ -396,7 +396,7 @@ export default {
 </html>
 
 ################################################################################
-# [08/44] FILENAME: AetherPlay.iss | PATH: installer/AetherPlay.iss (48 lines, 2585 bytes)
+# [08/45] FILENAME: AetherPlay.iss | PATH: installer/AetherPlay.iss (48 lines, 2585 bytes)
 ################################################################################
 
 #define MyAppName "AetherPlay"
@@ -449,7 +449,7 @@ Root: HKCU; Subkey: "Software\Classes\AetherPlay.Media\shell\open\command"; Valu
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 ################################################################################
-# [09/44] FILENAME: build_installer.ps1 | PATH: build_installer.ps1 (51 lines, 2934 bytes)
+# [09/45] FILENAME: build_installer.ps1 | PATH: build_installer.ps1 (51 lines, 2934 bytes)
 ################################################################################
 
 $ErrorActionPreference = "Stop"
@@ -509,7 +509,7 @@ Write-Host "Installed! Setup EXE: $SetupExe"
 ********************************************************************************
 
 ################################################################################
-# [10/44] FILENAME: Cargo.toml | PATH: src-tauri/Cargo.toml (45 lines, 1108 bytes)
+# [10/45] FILENAME: Cargo.toml | PATH: src-tauri/Cargo.toml (45 lines, 1108 bytes)
 ################################################################################
 
 [package]
@@ -559,7 +559,7 @@ codegen-units = 1
 strip = true
 
 ################################################################################
-# [11/44] FILENAME: tauri.conf.json | PATH: src-tauri/tauri.conf.json (38 lines, 1050 bytes)
+# [11/45] FILENAME: tauri.conf.json | PATH: src-tauri/tauri.conf.json (38 lines, 1050 bytes)
 ################################################################################
 
 {
@@ -602,7 +602,7 @@ strip = true
 }
 
 ################################################################################
-# [12/44] FILENAME: build.rs | PATH: src-tauri/build.rs (3 lines, 40 bytes)
+# [12/45] FILENAME: build.rs | PATH: src-tauri/build.rs (3 lines, 40 bytes)
 ################################################################################
 
 fn main() {
@@ -610,7 +610,7 @@ fn main() {
 }
 
 ################################################################################
-# [13/44] FILENAME: default.json | PATH: src-tauri/capabilities/default.json (18 lines, 519 bytes)
+# [13/45] FILENAME: default.json | PATH: src-tauri/capabilities/default.json (18 lines, 519 bytes)
 ################################################################################
 
 {
@@ -633,7 +633,7 @@ fn main() {
 }
 
 ################################################################################
-# [14/44] FILENAME: main.rs | PATH: src-tauri/src/main.rs (5 lines, 109 bytes)
+# [14/45] FILENAME: main.rs | PATH: src-tauri/src/main.rs (5 lines, 109 bytes)
 ################################################################################
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -643,7 +643,7 @@ fn main() {
 }
 
 ################################################################################
-# [15/44] FILENAME: lib.rs | PATH: src-tauri/src/lib.rs (821 lines, 31018 bytes)
+# [15/45] FILENAME: lib.rs | PATH: src-tauri/src/lib.rs (877 lines, 33728 bytes)
 ################################################################################
 
 mod config;
@@ -656,7 +656,10 @@ mod win32_host;
 
 use config::AppConfig;
 use dsp::compute_eq_curve;
-use mpv_ffi::{MpvEngine, PlaybackSnapshot, MPV_EVENT_END_FILE, MPV_EVENT_FILE_LOADED, MPV_EVENT_NONE};
+use mpv_ffi::{
+    MpvEngine, PlaybackSnapshot, MPV_END_FILE_REASON_EOF, MPV_EVENT_END_FILE,
+    MPV_EVENT_FILE_LOADED, MPV_EVENT_NONE, MPV_EVENT_PROPERTY_CHANGE,
+};
 use network::{discover_dlna_renderers, validate_stream_url, DlnaDevice};
 use std::path::{Path, PathBuf};
 use std::sync::{
@@ -776,10 +779,6 @@ async fn open_media(
             .parent()
             .map(|d| d.to_string_lossy().to_string())
             .unwrap_or_else(|| "Network Stream".into());
-        let thumb = state
-            .thumb_worker
-            .capture_sync(&validated, start_pos.unwrap_or(5.0))
-            .unwrap_or_default();
         let _ = state.store.upsert_recent(&RecentMediaItem {
             path: validated.clone(),
             title,
@@ -790,7 +789,7 @@ async fn open_media(
             resolution_label: String::new(),
             codec_label: String::new(),
             hdr_label: String::new(),
-            thumbnail_data_url: thumb,
+            thumbnail_data_url: String::new(),
             pinned: false,
         });
     }
@@ -1074,6 +1073,7 @@ fn trigger_sleep_shutdown() -> Result<(), String> {
 
 fn spawn_engine_actor(
     app: AppHandle,
+    parent_hwnd: isize,
     child_hwnd: isize,
     config: Arc<Mutex<AppConfig>>,
     store: Arc<MediaStore>,
@@ -1107,11 +1107,18 @@ fn spawn_engine_actor(
             let mut last_checkpoint = std::time::Instant::now();
 
             loop {
-                // Drain non-blocking IPC commands from UI
+                let mut discrete_event = false;
+
                 while let Ok(cmd) = cmd_rx.try_recv() {
                     if let Some(ref engine) = mpv {
+                        discrete_event = true;
                         match cmd {
                             EngineCommand::LoadMedia { path, start_pos } => {
+                                win32_host::platform::set_video_child_visible(
+                                    parent_hwnd,
+                                    child_hwnd,
+                                    true,
+                                );
                                 if let Ok(mut s) = snapshot.lock() {
                                     let p = Path::new(&path);
                                     s.active_path = Some(path.clone());
@@ -1127,7 +1134,7 @@ fn spawn_engine_actor(
                                     s.paused = false;
                                 }
                                 if let Some(pos) = start_pos {
-                                    engine.set_prop_f64("start", pos);
+                                    engine.set_prop_str("start", &format!("{pos:.3}"));
                                 } else {
                                     engine.set_prop_str("start", "none");
                                 }
@@ -1136,14 +1143,21 @@ fn spawn_engine_actor(
                             }
                             EngineCommand::StopMedia => {
                                 engine.command(&["stop"]);
+                                win32_host::platform::set_video_child_visible(
+                                    parent_hwnd,
+                                    child_hwnd,
+                                    false,
+                                );
                                 if let Ok(mut s) = snapshot.lock() {
                                     s.active_path = None;
+                                    s.paused = true;
                                     s.position_sec = 0.0;
                                     s.duration_sec = 0.0;
                                     s.chapters.clear();
                                     s.tracks.clear();
                                 }
                                 let _ = app.emit("playback:stopped", ());
+                                discrete_event = false;
                             }
                             EngineCommand::SetPaused(p) => engine.set_prop_flag("pause", p),
                             EngineCommand::TogglePause => engine.command(&["cycle", "pause"]),
@@ -1179,6 +1193,10 @@ fn spawn_engine_actor(
                                 } else {
                                     engine.set_prop_i64(prop, id);
                                 }
+                                let tracks = engine.read_tracks();
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.tracks = tracks;
+                                }
                             }
                             EngineCommand::SetSecondarySub(id) => {
                                 if id <= 0 {
@@ -1189,12 +1207,22 @@ fn spawn_engine_actor(
                             }
                             EngineCommand::AddExternalSub(path) => {
                                 engine.command(&["sub-add", &path, "select"]);
+                                let tracks = engine.read_tracks();
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.tracks = tracks;
+                                }
                             }
                             EngineCommand::SetSubDelayMs(ms) => {
                                 engine.set_prop_f64("sub-delay", (ms as f64) / 1000.0);
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.sub_delay_ms = ms;
+                                }
                             }
                             EngineCommand::SetAudioDelayMs(ms) => {
                                 engine.set_prop_f64("audio-delay", (ms as f64) / 1000.0);
+                                if let Ok(mut s) = snapshot.lock() {
+                                    s.audio_delay_ms = ms;
+                                }
                             }
                             EngineCommand::SetAbLoop(a, b) => {
                                 match a {
@@ -1214,52 +1242,71 @@ fn spawn_engine_actor(
                             }
                         }
                     } else if let EngineCommand::StopMedia = cmd {
+                        win32_host::platform::set_video_child_visible(
+                            parent_hwnd,
+                            child_hwnd,
+                            false,
+                        );
                         if let Ok(mut s) = snapshot.lock() {
                             s.active_path = None;
                         }
+                        let _ = app.emit("playback:stopped", ());
                     }
                 }
 
-                let mut discrete_event = false;
                 if let Some(ref engine) = mpv {
                     loop {
-                        let ev = engine.poll_event(0.015);
+                        let (ev, end_reason) = engine.poll_event(0.01);
                         if ev == MPV_EVENT_NONE {
                             break;
                         }
-                        if ev == MPV_EVENT_FILE_LOADED {
+                        if ev == MPV_EVENT_PROPERTY_CHANGE {
+                            discrete_event = true;
+                        } else if ev == MPV_EVENT_FILE_LOADED {
                             discrete_event = true;
                             let tracks = engine.read_tracks();
                             let chapters = engine.read_chapters();
                             let telemetry = engine.read_telemetry();
                             let dur = engine.get_prop_f64("duration").unwrap_or(0.0);
-                            if let Ok(mut s) = snapshot.lock() {
+
+                            let bg_meta = if let Ok(mut s) = snapshot.lock() {
                                 s.tracks = tracks;
                                 s.chapters = chapters;
                                 s.telemetry = telemetry.clone();
                                 s.duration_sec = dur;
-                                if let Some(ref path) = s.active_path {
-                                    let is_incognito = config
-                                        .lock()
-                                        .map(|c| c.network_system.incognito_mode)
-                                        .unwrap_or(false);
-                                    if !is_incognito {
-                                        let thumb = thumb_worker
-                                            .capture_sync(path, s.position_sec.max(5.0))
-                                            .unwrap_or_default();
-                                        let _ = store.upsert_recent(&RecentMediaItem {
-                                            path: path.clone(),
-                                            title: s.title.clone(),
-                                            folder: s.folder.clone(),
-                                            position_sec: s.position_sec,
+                                s.active_path.clone().map(|p| {
+                                    (p, s.title.clone(), s.folder.clone(), s.position_sec)
+                                })
+                            } else {
+                                None
+                            };
+
+                            if let Some((path, title, folder, pos)) = bg_meta {
+                                let is_incognito = config
+                                    .lock()
+                                    .map(|c| c.network_system.incognito_mode)
+                                    .unwrap_or(false);
+                                if !is_incognito {
+                                    let tw = Arc::clone(&thumb_worker);
+                                    let st = Arc::clone(&store);
+                                    std::thread::spawn(move || {
+                                        let thumb =
+                                            tw.capture_sync(&path, pos.max(5.0)).unwrap_or_default();
+                                        let _ = st.upsert_recent(&RecentMediaItem {
+                                            path,
+                                            title,
+                                            folder,
+                                            position_sec: pos,
                                             duration_sec: dur,
                                             last_played_ts: chrono_unix_ts(),
                                             resolution_label: if telemetry.height >= 2160 {
                                                 "4K".into()
                                             } else if telemetry.height >= 1080 {
                                                 "1080p".into()
-                                            } else {
+                                            } else if telemetry.height > 0 {
                                                 format!("{}p", telemetry.height)
+                                            } else {
+                                                String::new()
                                             },
                                             codec_label: telemetry.video_codec.to_uppercase(),
                                             hdr_label: if telemetry.pixel_format.contains("p010") {
@@ -1270,12 +1317,14 @@ fn spawn_engine_actor(
                                             thumbnail_data_url: thumb,
                                             pinned: false,
                                         });
-                                    }
+                                    });
                                 }
                             }
                         } else if ev == MPV_EVENT_END_FILE {
-                            discrete_event = true;
-                            let _ = app.emit("playback:ended", ());
+                            if end_reason == Some(MPV_END_FILE_REASON_EOF) {
+                                discrete_event = true;
+                                let _ = app.emit("playback:ended", ());
+                            }
                         }
                     }
 
@@ -1296,6 +1345,7 @@ fn spawn_engine_actor(
                                     engine.get_prop_f64("volume").unwrap_or(s.volume_pct);
                                 s.muted = engine.get_prop_flag("mute").unwrap_or(s.muted);
                                 s.speed = engine.get_prop_f64("speed").unwrap_or(s.speed);
+                                s.tracks = engine.read_tracks();
                                 s.telemetry = engine.read_telemetry();
                                 let _ = app.emit("playback:snapshot", s.clone());
                             }
@@ -1312,7 +1362,8 @@ fn spawn_engine_actor(
                                     .map(|c| c.network_system.incognito_mode)
                                     .unwrap_or(false);
                                 if !is_incognito && s.position_sec > 1.0 {
-                                    let _ = store.update_position(path, s.position_sec, s.duration_sec);
+                                    let _ =
+                                        store.update_position(path, s.position_sec, s.duration_sec);
                                 }
                             }
                         }
@@ -1343,7 +1394,7 @@ pub fn run() {
                 .lock()
                 .map(|c| c.network_system.max_thumb_cache_entries)
                 .unwrap_or(64);
-            let thumb_worker = Arc::new(ThumbnailWorker::start(max_thumbs));
+            let thumb_worker = Arc::new(ThumbnailWorker::start(max_thumbs, app.handle().clone()));
             let osd_visible = Arc::new(AtomicBool::new(true));
 
             let snapshot = Arc::new(Mutex::new(PlaybackSnapshot {
@@ -1389,9 +1440,11 @@ pub fn run() {
                 }
             }
 
+            let resolved_parent = parent_hwnd.lock().map(|g| *g).unwrap_or(0);
             let resolved_child = child_hwnd.lock().map(|g| *g).unwrap_or(0);
             spawn_engine_actor(
                 app.handle().clone(),
+                resolved_parent,
                 resolved_child,
                 Arc::clone(&config),
                 Arc::clone(&store),
@@ -1416,7 +1469,10 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            if let WindowEvent::Resized(_) = event {
+            if matches!(
+                event,
+                WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }
+            ) {
                 if let Some(state) = window.try_state::<AppState>() {
                     let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
                     let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
@@ -1469,7 +1525,7 @@ pub fn run() {
 }
 
 ################################################################################
-# [16/44] FILENAME: config.rs | PATH: src-tauri/src/config.rs (333 lines, 11907 bytes)
+# [16/45] FILENAME: config.rs | PATH: src-tauri/src/config.rs (333 lines, 11907 bytes)
 ################################################################################
 
 use serde::{Deserialize, Serialize};
@@ -1807,7 +1863,7 @@ impl AppConfig {
 }
 
 ################################################################################
-# [17/44] FILENAME: store.rs | PATH: src-tauri/src/store.rs (373 lines, 13459 bytes)
+# [17/45] FILENAME: store.rs | PATH: src-tauri/src/store.rs (373 lines, 13459 bytes)
 ################################################################################
 
 use rusqlite::{params, Connection};
@@ -2185,7 +2241,7 @@ pub fn chrono_unix_ts() -> i64 {
 }
 
 ################################################################################
-# [18/44] FILENAME: mpv_ffi.rs | PATH: src-tauri/src/mpv_ffi.rs (599 lines, 21596 bytes)
+# [18/45] FILENAME: mpv_ffi.rs | PATH: src-tauri/src/mpv_ffi.rs (622 lines, 22488 bytes)
 ################################################################################
 
 use crate::config::AppConfig;
@@ -2208,6 +2264,17 @@ pub struct MpvEvent {
     pub reply_userdata: u64,
     pub data: *mut c_void,
 }
+
+#[repr(C)]
+pub struct MpvEventEndFile {
+    pub reason: c_int,
+    pub error: c_int,
+    pub playlist_entry_id: i64,
+    pub playlist_insert_id: i64,
+    pub playlist_insert_num_entries: c_int,
+}
+
+pub const MPV_END_FILE_REASON_EOF: c_int = 0;
 
 #[allow(dead_code)]
 pub const MPV_FORMAT_NONE: c_int = 0;
@@ -2393,12 +2460,12 @@ impl MpvEngine {
                 );
             }
 
-            // Zero-copy D3D11VA -> IDXGISwapChain3 flip-model pipeline
-            set_opt("vo", "gpu-next");
+            // Zero-copy D3D11VA -> IDXGISwapChain3 flip-model pipeline (with safe fallbacks)
+            set_opt("vo", "gpu-next,gpu");
             set_opt("gpu-api", "d3d11");
             set_opt("d3d11-flip", "yes");
             set_opt("hwdec", map_hwdec(&config.video_gpu.hw_decoder));
-            set_opt("keep-open", "yes");
+            set_opt("keep-open", "no");
             set_opt("osc", "no");
             set_opt("osd-level", "0");
             set_opt("input-default-bindings", "no");
@@ -2573,13 +2640,20 @@ impl MpvEngine {
         }
     }
 
-    pub fn poll_event(&self, timeout_sec: f64) -> c_int {
+    pub fn poll_event(&self, timeout_sec: f64) -> (c_int, Option<c_int>) {
         unsafe {
             let ev = (self.mpv_wait_event)(self.handle, timeout_sec);
             if ev.is_null() {
-                MPV_EVENT_NONE
+                (MPV_EVENT_NONE, None)
             } else {
-                (*ev).event_id
+                let id = (*ev).event_id;
+                let end_reason = if id == MPV_EVENT_END_FILE && !(*ev).data.is_null() {
+                    let ef = (*ev).data as *const MpvEventEndFile;
+                    Some((*ef).reason)
+                } else {
+                    None
+                };
+                (id, end_reason)
             }
         }
     }
@@ -2730,9 +2804,14 @@ impl MpvEngine {
         );
         self.set_prop_str("sub-font", &cfg.subtitles.font_family);
         self.set_prop_i64("sub-font-size", cfg.subtitles.font_size as i64);
+        self.set_prop_flag("sub-bold", cfg.subtitles.font_weight >= 600);
         self.set_prop_str("sub-color", &cfg.subtitles.text_color);
         self.set_prop_f64("sub-border-size", cfg.subtitles.outline_thickness as f64);
         self.set_prop_f64("sub-shadow-offset", cfg.subtitles.shadow_depth as f64);
+        self.set_prop_str(
+            "sub-back-color",
+            &format!("0.0/0.0/0.0/{:.2}", cfg.subtitles.box_opacity.clamp(0.0, 1.0)),
+        );
         self.set_prop_i64("sub-margin-y", cfg.subtitles.vertical_margin_px as i64);
         self.set_prop_f64("sub-delay", (cfg.subtitles.sync_offset_ms as f64) / 1000.0);
         if cfg.subtitles.secondary_track > 0 {
@@ -2760,11 +2839,11 @@ impl Drop for MpvEngine {
 
 fn map_hwdec(mode: &str) -> &'static str {
     match mode {
-        "d3d11va" => "d3d11va",
-        "qsv" => "qsv",
-        "dxva2" => "dxva2",
+        "d3d11va" => "d3d11va,d3d11va-copy,auto-safe",
+        "qsv" => "qsv,d3d11va-copy,auto-safe",
+        "dxva2" => "dxva2,dxva2-copy,auto-safe",
         "sw" => "no",
-        _ => "d3d11va-copy",
+        _ => "auto-safe",
     }
 }
 
@@ -2789,7 +2868,7 @@ fn load_mpv_library() -> Result<Library, String> {
 }
 
 ################################################################################
-# [19/44] FILENAME: win32_host.rs | PATH: src-tauri/src/win32_host.rs (185 lines, 6303 bytes)
+# [19/45] FILENAME: win32_host.rs | PATH: src-tauri/src/win32_host.rs (201 lines, 6837 bytes)
 ################################################################################
 
 use std::process::Command;
@@ -2810,9 +2889,9 @@ pub mod platform {
     use windows::Win32::Graphics::Gdi::{CreateSolidBrush, HBRUSH};
     use windows::Win32::System::LibraryLoader::GetModuleHandleW;
     use windows::Win32::UI::WindowsAndMessaging::{
-        CreateWindowExW, DefWindowProcW, GetClientRect, RegisterClassW, SetWindowPos,
-        HWND_BOTTOM, SWP_NOACTIVATE, SWP_SHOWWINDOW, WNDCLASSW, WS_CHILD, WS_CLIPSIBLINGS,
-        WS_DISABLED, WS_EX_NOPARENTNOTIFY, WS_EX_TRANSPARENT, WS_VISIBLE,
+        CreateWindowExW, DefWindowProcW, GetClientRect, RegisterClassW, SetWindowPos, ShowWindow,
+        HWND_BOTTOM, SWP_NOACTIVATE, SW_HIDE, SW_SHOWNA, WNDCLASSW, WS_CHILD, WS_CLIPSIBLINGS,
+        WS_DISABLED, WS_EX_NOPARENTNOTIFY, WS_EX_TRANSPARENT,
     };
 
     unsafe extern "system" fn video_wnd_proc(
@@ -2857,7 +2936,7 @@ pub mod platform {
                 WS_EX_TRANSPARENT | WS_EX_NOPARENTNOTIFY,
                 class_name,
                 w!("AetherPlayD3D11Host"),
-                WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_DISABLED,
+                WS_CHILD | WS_CLIPSIBLINGS | WS_DISABLED,
                 0,
                 0,
                 (rc.right - rc.left).max(1),
@@ -2876,10 +2955,25 @@ pub mod platform {
                 0,
                 (rc.right - rc.left).max(1),
                 (rc.bottom - rc.top).max(1),
-                SWP_NOACTIVATE | SWP_SHOWWINDOW,
+                SWP_NOACTIVATE,
             );
 
             Ok(child.0 as isize)
+        }
+    }
+
+    pub fn set_video_child_visible(parent_raw: isize, child_raw: isize, visible: bool) {
+        if child_raw == 0 {
+            return;
+        }
+        unsafe {
+            let child = HWND(child_raw as *mut c_void);
+            if visible {
+                resize_video_child_hwnd(parent_raw, child_raw);
+                let _ = ShowWindow(child, SW_SHOWNA);
+            } else {
+                let _ = ShowWindow(child, SW_HIDE);
+            }
         }
     }
 
@@ -2944,6 +3038,7 @@ pub mod platform {
         Ok(0)
     }
     pub fn resize_video_child_hwnd(_parent_raw: isize, _child_raw: isize) {}
+    pub fn set_video_child_visible(_parent_raw: isize, _child_raw: isize, _visible: bool) {}
     pub fn apply_win11_backdrop(_parent_raw: isize, _mode: &str) {}
 }
 
@@ -2979,7 +3074,7 @@ pub fn trigger_windows_shutdown() -> Result<(), String> {
 }
 
 ################################################################################
-# [20/44] FILENAME: dsp.rs | PATH: src-tauri/src/dsp.rs (264 lines, 9140 bytes)
+# [20/45] FILENAME: dsp.rs | PATH: src-tauri/src/dsp.rs (264 lines, 9140 bytes)
 ################################################################################
 
 use crate::config::{AudioEqSettings, EqBandConfig};
@@ -3248,7 +3343,7 @@ mod tests {
 }
 
 ################################################################################
-# [21/44] FILENAME: thumbnails.rs | PATH: src-tauri/src/thumbnails.rs (311 lines, 10219 bytes)
+# [21/45] FILENAME: thumbnails.rs | PATH: src-tauri/src/thumbnails.rs (333 lines, 11301 bytes)
 ################################################################################
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -3256,6 +3351,7 @@ use serde::Serialize;
 use std::collections::{HashMap, VecDeque};
 use std::process::Command;
 use std::sync::{Arc, Condvar, Mutex};
+use tauri::{AppHandle, Emitter};
 
 pub const THUMB_WIDTH: u32 = 280;
 pub const THUMB_HEIGHT: u32 = 158;
@@ -3342,7 +3438,7 @@ pub struct ThumbnailWorker {
 }
 
 impl ThumbnailWorker {
-    pub fn start(max_entries: usize) -> Self {
+    pub fn start(max_entries: usize, app: AppHandle) -> Self {
         let cache = Arc::new(Mutex::new(LruThumbCache::new(max_entries)));
         let pending = Arc::new((Mutex::new(None::<ThumbRequest>), Condvar::new()));
 
@@ -3371,15 +3467,36 @@ impl ThumbnailWorker {
                 let cache_key = LruThumbCache::key(&req.path, req.bucket_sec);
 
                 if let Ok(mut c) = worker_cache.lock() {
-                    if c.get(&cache_key).is_some() {
+                    if let Some(existing) = c.get(&cache_key) {
+                        let _ = app.emit(
+                            "thumbnail:ready",
+                            ThumbnailResult {
+                                path: req.path.clone(),
+                                bucket_sec: req.bucket_sec,
+                                data_url: format!("data:image/bmp;base64,{}", B64.encode(&existing)),
+                                width: THUMB_WIDTH,
+                                height: THUMB_HEIGHT,
+                            },
+                        );
                         continue;
                     }
                 }
 
                 if let Some(bmp_bytes) = decode_keyframe_bmp(&req.path, req.bucket_sec as f64) {
+                    let data_url = format!("data:image/bmp;base64,{}", B64.encode(&bmp_bytes));
                     if let Ok(mut c) = worker_cache.lock() {
                         c.insert(cache_key, bmp_bytes);
                     }
+                    let _ = app.emit(
+                        "thumbnail:ready",
+                        ThumbnailResult {
+                            path: req.path,
+                            bucket_sec: req.bucket_sec,
+                            data_url,
+                            width: THUMB_WIDTH,
+                            height: THUMB_HEIGHT,
+                        },
+                    );
                 }
             })
             .ok();
@@ -3564,7 +3681,7 @@ fn decode_keyframe_bmp(path: &str, timestamp_sec: f64) -> Option<Vec<u8>> {
 }
 
 ################################################################################
-# [22/44] FILENAME: network.rs | PATH: src-tauri/src/network.rs (97 lines, 3772 bytes)
+# [22/45] FILENAME: network.rs | PATH: src-tauri/src/network.rs (97 lines, 3772 bytes)
 ################################################################################
 
 use serde::{Deserialize, Serialize};
@@ -3670,7 +3787,7 @@ pub fn discover_dlna_renderers(timeout_ms: u64) -> Vec<DlnaDevice> {
 ********************************************************************************
 
 ################################################################################
-# [23/44] FILENAME: app.css | PATH: src/app.css (103 lines, 2228 bytes)
+# [23/45] FILENAME: app.css | PATH: src/app.css (103 lines, 2228 bytes)
 ################################################################################
 
 @import "tailwindcss";
@@ -3778,7 +3895,7 @@ input[type="range"].aether-range::-webkit-slider-thumb:hover {
 }
 
 ################################################################################
-# [24/44] FILENAME: main.ts | PATH: src/main.ts (9 lines, 177 bytes)
+# [24/45] FILENAME: main.ts | PATH: src/main.ts (9 lines, 177 bytes)
 ################################################################################
 
 import { mount } from 'svelte';
@@ -3792,7 +3909,7 @@ const app = mount(App, {
 export default app;
 
 ################################################################################
-# [25/44] FILENAME: App.svelte | PATH: src/App.svelte (50 lines, 1369 bytes)
+# [25/45] FILENAME: App.svelte | PATH: src/App.svelte (52 lines, 1463 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -3802,6 +3919,7 @@ export default app;
   import PlayerViewport from '$lib/components/player/PlayerViewport.svelte';
   import SettingsDrawer from '$lib/components/settings/SettingsDrawer.svelte';
   import { playerState } from '$lib/stores/playerState.svelte';
+  import { isTauriRuntime } from '$lib/stores/tauriBridge';
 
   $effect(() => {
     void playerState.init();
@@ -3809,6 +3927,7 @@ export default app;
 
   function handleDrop(e: DragEvent) {
     e.preventDefault();
+    if (isTauriRuntime()) return;
     const file = e.dataTransfer?.files?.[0];
     if (file) {
       void playerState.openLocalFileObject(file);
@@ -3847,7 +3966,7 @@ export default app;
 </div>
 
 ################################################################################
-# [26/44] FILENAME: player.ts | PATH: src/lib/types/player.ts (210 lines, 4532 bytes)
+# [26/45] FILENAME: player.ts | PATH: src/lib/types/player.ts (210 lines, 4532 bytes)
 ################################################################################
 
 export interface EqBandConfig {
@@ -4062,7 +4181,7 @@ export type SettingsTabId =
   | 'network';
 
 ################################################################################
-# [27/44] FILENAME: tauriBridge.ts | PATH: src/lib/stores/tauriBridge.ts (552 lines, 15738 bytes)
+# [27/45] FILENAME: tauriBridge.ts | PATH: src/lib/stores/tauriBridge.ts (556 lines, 15832 bytes)
 ################################################################################
 
 import type {
@@ -4078,6 +4197,10 @@ import type {
 
 export const isTauriRuntime = (): boolean =>
   typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+
+export function cloneConfig<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
 
 export const DEFAULT_CONFIG: AppConfig = {
   playback: {
@@ -4215,7 +4338,7 @@ export const bridge = {
     } catch {
       // Fallback to default config if storage is unavailable
     }
-    return structuredClone(DEFAULT_CONFIG);
+    return cloneConfig(DEFAULT_CONFIG);
   },
 
   async updateConfig(next: AppConfig): Promise<AppConfig> {
@@ -4619,10 +4742,10 @@ export const bridge = {
 };
 
 ################################################################################
-# [28/44] FILENAME: playerState.svelte.ts | PATH: src/lib/stores/playerState.svelte.ts (718 lines, 22574 bytes)
+# [28/45] FILENAME: playerState.svelte.ts | PATH: src/lib/stores/playerState.svelte.ts (788 lines, 25314 bytes)
 ################################################################################
 
-import { bridge, DEFAULT_CONFIG, EQ_PRESETS, isTauriRuntime } from '$lib/stores/tauriBridge';
+import { bridge, cloneConfig, DEFAULT_CONFIG, EQ_PRESETS, isTauriRuntime } from '$lib/stores/tauriBridge';
 import type {
   AmbientCornerColors,
   AppConfig,
@@ -4649,7 +4772,7 @@ export function formatRemaining(positionSec: number, durationSec: number): strin
 }
 
 class AetherPlayerStore {
-  config = $state<AppConfig>(structuredClone(DEFAULT_CONFIG));
+  config = $state<AppConfig>(cloneConfig(DEFAULT_CONFIG));
   snapshot = $state<PlaybackSnapshot>({
     activePath: null,
     title: '',
@@ -4715,6 +4838,11 @@ class AetherPlayerStore {
   nextEpisodePath = $state<string | null>(null);
   sleepRemainingSec = $state<number>(0);
 
+  isScrubbing = $state(false);
+  isAdjustingVolume = $state(false);
+  isRecordingShortcut = $state(false);
+  private spaceDownOwned = false;
+
   // Space-hold 2x boost tracking
   private spaceHeldTimer: number | null = null;
   private spaceBoostActive = $state(false);
@@ -4763,7 +4891,12 @@ class AetherPlayerStore {
       if (snap) this.snapshot = snap;
 
       await listen<PlaybackSnapshot>('playback:snapshot', (ev) => {
-        this.snapshot = ev.payload;
+        const incoming = ev.payload;
+        this.snapshot = {
+          ...incoming,
+          positionSec: this.isScrubbing ? this.snapshot.positionSec : incoming.positionSec,
+          volumePct: this.isAdjustingVolume ? this.snapshot.volumePct : incoming.volumePct
+        };
         if (this.loopA !== null && this.loopB !== null && this.snapshot.positionSec >= this.loopB) {
           void bridge.seekAbsolute(this.loopA);
         }
@@ -4844,7 +4977,9 @@ class AetherPlayerStore {
   applyThemeVars(): void {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
-    root.style.setProperty('--accent', this.config.appearance.accentColor || '#6366F1');
+    const hex = this.config.appearance.accentColor || '#6366F1';
+    root.style.setProperty('--accent', hex);
+    root.style.setProperty('--accent-glow', `${hex}61`);
   }
 
   async saveConfig(next: AppConfig): Promise<void> {
@@ -4984,20 +5119,46 @@ class AetherPlayerStore {
   }
 
   async togglePause(): Promise<void> {
+    const nextPaused = !this.snapshot.paused;
+    this.snapshot.paused = nextPaused;
     this.wakeOsd();
     if (isTauriRuntime()) {
-      await bridge.togglePause();
+      await bridge.setPaused(nextPaused);
     } else if (this.htmlVideoEl) {
-      if (this.htmlVideoEl.paused) {
+      if (!nextPaused) {
         await this.audioCtx?.resume().catch(() => {});
         await this.htmlVideoEl.play().catch(() => {});
-        this.snapshot.paused = false;
       } else {
         this.htmlVideoEl.pause();
-        this.snapshot.paused = true;
       }
     }
-    this.showToast(this.snapshot.paused ? 'Paused' : 'Playing');
+    this.showToast(nextPaused ? 'Paused' : 'Playing');
+  }
+
+  async toggleSubtitles(): Promise<void> {
+    const subs = this.snapshot.tracks.filter((t) => t.trackType === 'sub');
+    const active = subs.some((t) => t.selected);
+    if (active) {
+      await bridge.setTrack('sub', 0);
+      this.showToast('Subtitles Off');
+    } else if (subs.length > 0) {
+      await bridge.setTrack('sub', subs[0].id);
+      this.showToast(`Subtitles: ${subs[0].title || 'Track 1'}`);
+    } else {
+      this.showToast('No subtitle tracks detected');
+    }
+  }
+
+  async cycleAudioTrack(): Promise<void> {
+    const audios = this.snapshot.tracks.filter((t) => t.trackType === 'audio');
+    if (audios.length === 0) {
+      this.showToast('No audio tracks detected');
+      return;
+    }
+    const idx = audios.findIndex((t) => t.selected);
+    const next = audios[(idx + 1) % audios.length];
+    await bridge.setTrack('audio', next.id);
+    this.showToast(`Audio: ${next.title || next.lang || `Track #${next.id}`}`);
   }
 
   async seekTo(sec: number): Promise<void> {
@@ -5105,7 +5266,7 @@ class AetherPlayerStore {
   async applyEqPreset(presetName: string): Promise<void> {
     const gains = EQ_PRESETS[presetName];
     if (!gains) return;
-    const next = structuredClone(this.config);
+    const next = cloneConfig(this.config);
     next.audioEq.eqEnabled = presetName !== 'Flat';
     next.audioEq.eqPreset = presetName;
     next.audioEq.eqBands.forEach((b, i) => {
@@ -5181,18 +5342,44 @@ class AetherPlayerStore {
     }, 500); // 2 Hz GPU ambient glow budget
   }
 
+  private formatEventCombo(e: KeyboardEvent): string {
+    const parts: string[] = [];
+    if (e.ctrlKey || e.metaKey) parts.push('Ctrl');
+    if (e.shiftKey && e.key.length > 1) parts.push('Shift');
+    if (e.altKey) parts.push('Alt');
+    const k = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    parts.push(k);
+    return parts.join('+');
+  }
+
+  private findBoundAction(e: KeyboardEvent): string | null {
+    const combo = this.formatEventCombo(e).toLowerCase();
+    const rawKey = (e.key === ' ' ? 'Space' : e.key).toLowerCase();
+    for (const [action, binding] of Object.entries(this.config.shortcuts.bindings)) {
+      const b = binding.toLowerCase();
+      if (b === combo || (!e.ctrlKey && !e.metaKey && !e.altKey && b === rawKey)) {
+        return action;
+      }
+    }
+    return null;
+  }
+
   handleKeyDown(e: KeyboardEvent): void {
+    if (this.isRecordingShortcut) return;
+
     const target = e.target as HTMLElement | null;
     const isInput =
       target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable;
 
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    const action = this.findBoundAction(e);
+
+    if (action === 'commandPalette') {
       e.preventDefault();
       this.commandPaletteOpen = !this.commandPaletteOpen;
       this.settingsOpen = false;
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && e.key === ',') {
+    if (action === 'openSettings') {
       e.preventDefault();
       this.settingsOpen = !this.settingsOpen;
       this.commandPaletteOpen = false;
@@ -5231,12 +5418,12 @@ class AetherPlayerStore {
       }
     }
 
-    if (this.viewMode !== 'player' || this.screenLocked) return;
+    if (this.viewMode !== 'player' || this.screenLocked || !action) return;
 
-    const key = e.key;
-    if (key === ' ') {
+    if (action === 'playPause') {
       e.preventDefault();
       if (!e.repeat && this.spaceHeldTimer === null) {
+        this.spaceDownOwned = true;
         this.speedBeforeBoost = this.snapshot.speed;
         this.spaceHeldTimer = window.setTimeout(() => {
           this.spaceBoostActive = true;
@@ -5247,84 +5434,90 @@ class AetherPlayerStore {
       return;
     }
 
-    switch (key) {
-      case 'ArrowLeft':
+    switch (action) {
+      case 'seekBack':
         e.preventDefault();
         void this.seekBy(-this.config.playback.defaultSeekStepSec);
         break;
-      case 'ArrowRight':
+      case 'seekForward':
         e.preventDefault();
         void this.seekBy(this.config.playback.defaultSeekStepSec);
         break;
-      case 'ArrowUp':
+      case 'volumeUp':
         e.preventDefault();
         void this.setVolume(this.snapshot.volumePct + 5);
         break;
-      case 'ArrowDown':
+      case 'volumeDown':
         e.preventDefault();
         void this.setVolume(this.snapshot.volumePct - 5);
         break;
-      case 'm':
-      case 'M':
+      case 'mute':
         void this.toggleMute();
         break;
-      case 'f':
-      case 'F':
+      case 'fullscreen':
         void this.toggleFullscreen();
         break;
-      case '.':
+      case 'frameStepForward':
         void bridge.frameStep(1);
         this.showToast('Frame +1');
         break;
-      case ',':
+      case 'frameStepBackward':
         void bridge.frameStep(-1);
         this.showToast('Frame -1');
         break;
-      case '[':
+      case 'speedDecrease':
         void this.setSpeed(this.snapshot.speed - 0.1);
         break;
-      case ']':
+      case 'speedIncrease':
         void this.setSpeed(this.snapshot.speed + 0.1);
         break;
-      case 'Backspace':
+      case 'speedReset':
         void this.setSpeed(1.0);
         break;
-      case 'a':
-      case 'A': {
+      case 'cycleAspect': {
         const modes: AppConfig['videoGpu']['aspectRatio'][] = ['fit', 'fill', '16:9', '21:9', '4:3'];
         const idx = modes.indexOf(this.config.videoGpu.aspectRatio);
         const nextAspect = modes[(idx + 1) % modes.length];
-        const nextCfg = structuredClone(this.config);
+        const nextCfg = cloneConfig(this.config);
         nextCfg.videoGpu.aspectRatio = nextAspect;
         void this.saveConfig(nextCfg);
         this.showToast(`Aspect: ${nextAspect.toUpperCase()}`);
         break;
       }
-      case 's':
-      case 'S':
+      case 'screenshot':
         void this.takeSnapshot();
         break;
-      case 'Tab':
+      case 'toggleGeekHud':
         e.preventDefault();
         this.geekHudVisible = !this.geekHudVisible;
         break;
-      case 'z':
-      case 'Z':
+      case 'subSyncEarlier':
         void this.setSubDelay(this.snapshot.subDelayMs - 50);
         break;
-      case 'x':
-      case 'X':
+      case 'subSyncLater':
         void this.setSubDelay(this.snapshot.subDelayMs + 50);
         break;
-      case 'l':
-      case 'L':
+      case 'toggleSubtitles':
+        void this.toggleSubtitles();
+        break;
+      case 'cycleAudioTrack':
+        void this.cycleAudioTrack();
+        break;
+      case 'abLoop':
         void this.cycleAbLoop();
+        break;
+      case 'goHome':
+        void this.goHome();
         break;
     }
   }
 
   handleKeyUp(e: KeyboardEvent): void {
-    if (e.key === ' ' && this.viewMode === 'player' && !this.screenLocked) {
+    if (!this.spaceDownOwned) return;
+    const action = this.findBoundAction(e);
+    if (action === 'playPause' || e.key === ' ') {
+      e.preventDefault();
+      this.spaceDownOwned = false;
       if (this.spaceHeldTimer !== null) {
         window.clearTimeout(this.spaceHeldTimer);
         this.spaceHeldTimer = null;
@@ -5332,7 +5525,7 @@ class AetherPlayerStore {
       if (this.spaceBoostActive) {
         this.spaceBoostActive = false;
         void this.setSpeed(this.speedBeforeBoost);
-      } else {
+      } else if (this.viewMode === 'player' && !this.screenLocked) {
         void this.togglePause();
       }
     }
@@ -5342,7 +5535,7 @@ class AetherPlayerStore {
 export const playerState = new AetherPlayerStore();
 
 ################################################################################
-# [29/44] FILENAME: ContextMenu.svelte | PATH: src/lib/components/homescreen/ContextMenu.svelte (92 lines, 2292 bytes)
+# [29/45] FILENAME: ContextMenu.svelte | PATH: src/lib/components/homescreen/ContextMenu.svelte (92 lines, 2292 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -5439,7 +5632,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [30/44] FILENAME: HomescreenHub.svelte | PATH: src/lib/components/homescreen/HomescreenHub.svelte (446 lines, 19597 bytes)
+# [30/45] FILENAME: HomescreenHub.svelte | PATH: src/lib/components/homescreen/HomescreenHub.svelte (447 lines, 19609 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -5869,20 +6062,21 @@ export const playerState = new AetherPlayerStore();
   </main>
 
   {#if menuState}
+    {@const activeItem = menuState.item}
     <ContextMenu
-      item={menuState.item}
+      item={activeItem}
       x={menuState.x}
       y={menuState.y}
       onClose={() => (menuState = null)}
-      onResume={() => playerState.openMedia(menuState!.item.path, true)}
+      onResume={() => playerState.openMedia(activeItem.path, true)}
       onTogglePin={async () => {
-        await bridge.togglePinRecent(menuState!.item.path);
+        await bridge.togglePinRecent(activeItem.path);
         await playerState.refreshLibrary();
       }}
-      onOpenLocation={() => bridge.openFileLocation(menuState!.item.path)}
-      onMediaInfo={() => (playerState.mediaInfoItem = menuState!.item)}
+      onOpenLocation={() => bridge.openFileLocation(activeItem.path)}
+      onMediaInfo={() => (playerState.mediaInfoItem = activeItem)}
       onRemove={async () => {
-        await bridge.removeRecent(menuState!.item.path);
+        await bridge.removeRecent(activeItem.path);
         await playerState.refreshLibrary();
       }}
     />
@@ -5890,7 +6084,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [31/44] FILENAME: CommandPalette.svelte | PATH: src/lib/components/palette/CommandPalette.svelte (196 lines, 7801 bytes)
+# [31/45] FILENAME: CommandPalette.svelte | PATH: src/lib/components/palette/CommandPalette.svelte (196 lines, 7801 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -6091,7 +6285,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [32/44] FILENAME: MediaInfoModal.svelte | PATH: src/lib/components/player/MediaInfoModal.svelte (63 lines, 2273 bytes)
+# [32/45] FILENAME: MediaInfoModal.svelte | PATH: src/lib/components/player/MediaInfoModal.svelte (63 lines, 2273 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -6159,17 +6353,18 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [33/44] FILENAME: PlayerViewport.svelte | PATH: src/lib/components/player/PlayerViewport.svelte (460 lines, 20634 bytes)
+# [33/45] FILENAME: PlayerViewport.svelte | PATH: src/lib/components/player/PlayerViewport.svelte (467 lines, 20921 bytes)
 ################################################################################
 
 <script lang="ts">
   import QuickSettingsPopover from '$lib/components/player/QuickSettingsPopover.svelte';
   import TimelineScrubber from '$lib/components/player/TimelineScrubber.svelte';
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
-  import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import { cloneConfig, isTauriRuntime } from '$lib/stores/tauriBridge';
 
   let videoEl: HTMLVideoElement | undefined = $state();
   let volumeExpanded = $state(false);
+  let clickTimer: number | null = null;
 
   $effect(() => {
     playerState.attachHtmlVideo(videoEl ?? null);
@@ -6189,10 +6384,18 @@ export const playerState = new AetherPlayerStore();
       playerState.castPopoverOpen = false;
       return;
     }
-    void playerState.togglePause();
+    if (clickTimer !== null) window.clearTimeout(clickTimer);
+    clickTimer = window.setTimeout(() => {
+      clickTimer = null;
+      void playerState.togglePause();
+    }, 180);
   }
 
   function handleVideoDblClick() {
+    if (clickTimer !== null) {
+      window.clearTimeout(clickTimer);
+      clickTimer = null;
+    }
     if (playerState.screenLocked) return;
     if (playerState.config.shortcuts.doubleClickAction === 'fullscreen') {
       void playerState.toggleFullscreen();
@@ -6213,21 +6416,13 @@ export const playerState = new AetherPlayerStore();
   }
 
   async function toggleCc() {
-    if (ccActive) {
-      await bridge.setTrack('sub', 0);
-      playerState.showToast('Subtitles Off');
-    } else if (subTracks.length > 0) {
-      await bridge.setTrack('sub', subTracks[0].id);
-      playerState.showToast(`Subtitles: ${subTracks[0].title || 'Track 1'}`);
-    } else {
-      playerState.showToast('No subtitle tracks detected');
-    }
+    await playerState.toggleSubtitles();
   }
 
   function cycleAspect() {
     const order: ('fit' | 'fill' | '16:9' | '21:9' | '4:3')[] = ['fit', 'fill', '16:9', '21:9', '4:3'];
     const idx = order.indexOf(playerState.config.videoGpu.aspectRatio);
-    const next = structuredClone(playerState.config);
+    const next = cloneConfig(playerState.config);
     next.videoGpu.aspectRatio = order[(idx + 1) % order.length];
     playerState.theaterMode = next.videoGpu.aspectRatio === 'fill';
     void playerState.saveConfig(next);
@@ -6455,7 +6650,10 @@ export const playerState = new AetherPlayerStore();
       <div class="flex items-center gap-2">
         <button
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-white aether-transition"
-          onclick={() => playerState.togglePause()}
+          onclick={(e) => {
+            (e.currentTarget as HTMLElement).blur();
+            void playerState.togglePause();
+          }}
           title="Play / Pause (Space)"
         >
           {#if playerState.snapshot.paused}
@@ -6524,6 +6722,9 @@ export const playerState = new AetherPlayerStore();
               max={playerState.config.audioEq.maxVolumeBoostPct}
               step="1"
               value={playerState.snapshot.volumePct}
+              onpointerdown={() => (playerState.isAdjustingVolume = true)}
+              onpointerup={() => (playerState.isAdjustingVolume = false)}
+              onpointercancel={() => (playerState.isAdjustingVolume = false)}
               oninput={(e) => playerState.setVolume(Number((e.currentTarget as HTMLInputElement).value))}
               class="aether-range w-full"
             />
@@ -6624,12 +6825,12 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [34/44] FILENAME: QuickSettingsPopover.svelte | PATH: src/lib/components/player/QuickSettingsPopover.svelte (158 lines, 6157 bytes)
+# [34/45] FILENAME: QuickSettingsPopover.svelte | PATH: src/lib/components/player/QuickSettingsPopover.svelte (158 lines, 6166 bytes)
 ################################################################################
 
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { bridge } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig } from '$lib/stores/tauriBridge';
 
   let {
     onClose,
@@ -6655,7 +6856,7 @@ export const playerState = new AetherPlayerStore();
   ];
 
   async function selectDecoder(id: 'd3d11va' | 'qsv' | 'dxva2' | 'sw') {
-    const next = structuredClone(playerState.config);
+    const next = cloneConfig(playerState.config);
     next.videoGpu.hwDecoder = id;
     await playerState.saveConfig(next);
     playerState.showToast(`Decoder: ${id.toUpperCase()}`);
@@ -6787,22 +6988,40 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [35/44] FILENAME: TimelineScrubber.svelte | PATH: src/lib/components/player/TimelineScrubber.svelte (176 lines, 6433 bytes)
+# [35/45] FILENAME: TimelineScrubber.svelte | PATH: src/lib/components/player/TimelineScrubber.svelte (210 lines, 7482 bytes)
 ################################################################################
 
 <script lang="ts">
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
   import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import type { ThumbnailResult } from '$lib/types/player';
 
   let trackEl: HTMLDivElement | undefined = $state();
   let hoverRatio = $state<number | null>(null);
   let hoverThumbUrl = $state<string | null>(null);
   let dragging = $state(false);
+  let scrubRatio = $state(0);
   let lastThumbDebounce = 0;
+  let lastSeekAt = 0;
+
+  $effect(() => {
+    if (!isTauriRuntime()) return;
+    let unlisten: (() => void) | undefined;
+    void import('@tauri-apps/api/event').then(async ({ listen }) => {
+      unlisten = await listen<ThumbnailResult>('thumbnail:ready', (ev) => {
+        if (ev.payload.path === playerState.snapshot.activePath && ev.payload.dataUrl) {
+          hoverThumbUrl = ev.payload.dataUrl;
+        }
+      });
+    });
+    return () => unlisten?.();
+  });
 
   const duration = $derived(Math.max(0.001, playerState.snapshot.durationSec));
   const progressRatio = $derived(
-    Math.min(1, Math.max(0, playerState.snapshot.positionSec / duration))
+    dragging
+      ? scrubRatio
+      : Math.min(1, Math.max(0, playerState.snapshot.positionSec / duration))
   );
   const bufferedRatio = $derived(
     Math.min(1, Math.max(progressRatio, playerState.snapshot.bufferedEndSec / duration))
@@ -6830,11 +7049,11 @@ export const playerState = new AetherPlayerStore();
     const path = playerState.snapshot.activePath;
     if (!path || !isTauriRuntime()) return;
     const now = performance.now();
-    if (now - lastThumbDebounce < 32) return;
+    if (now - lastThumbDebounce < 40) return;
     lastThumbDebounce = now;
 
     const res = await bridge.requestHoverThumbnail(path, sec, duration);
-    if (res && res.dataUrl) {
+    if (res?.dataUrl) {
       hoverThumbUrl = res.dataUrl;
     }
   }
@@ -6845,23 +7064,38 @@ export const playerState = new AetherPlayerStore();
     const t = r * duration;
     void requestThumbnailForTime(t);
     if (dragging) {
-      void playerState.seekTo(t);
+      scrubRatio = r;
+      playerState.snapshot.positionSec = t;
+      const now = performance.now();
+      if (now - lastSeekAt >= 90) {
+        lastSeekAt = now;
+        void playerState.seekTo(t);
+      }
     }
   }
 
   function handlePointerDown(e: PointerEvent) {
     e.stopPropagation();
     dragging = true;
+    playerState.isScrubbing = true;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const r = ratioFromPointer(e.clientX);
     hoverRatio = r;
+    scrubRatio = r;
+    lastSeekAt = performance.now();
     void playerState.seekTo(r * duration);
   }
 
-  function handlePointerUp(e: PointerEvent) {
+  function finishDrag(e: PointerEvent) {
     if (!dragging) return;
     dragging = false;
-    (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    playerState.isScrubbing = false;
+    try {
+      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture already released
+    }
+    void playerState.seekTo(scrubRatio * duration);
   }
 
   const tooltipLeftPct = $derived(
@@ -6908,7 +7142,8 @@ export const playerState = new AetherPlayerStore();
     class="group relative flex h-5 w-full cursor-pointer items-center"
     onpointermove={handlePointerMove}
     onpointerdown={handlePointerDown}
-    onpointerup={handlePointerUp}
+    onpointerup={finishDrag}
+    onpointercancel={finishDrag}
     onpointerleave={() => {
       if (!dragging) hoverRatio = null;
     }}
@@ -6968,7 +7203,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [36/44] FILENAME: EqCurveEditor.svelte | PATH: src/lib/components/settings/EqCurveEditor.svelte (137 lines, 4497 bytes)
+# [36/45] FILENAME: EqCurveEditor.svelte | PATH: src/lib/components/settings/EqCurveEditor.svelte (137 lines, 4497 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7110,7 +7345,7 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [37/44] FILENAME: SettingsDrawer.svelte | PATH: src/lib/components/settings/SettingsDrawer.svelte (118 lines, 5655 bytes)
+# [37/45] FILENAME: SettingsDrawer.svelte | PATH: src/lib/components/settings/SettingsDrawer.svelte (118 lines, 5655 bytes)
 ################################################################################
 
 <script lang="ts">
@@ -7233,11 +7468,11 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [38/44] FILENAME: TabAppearance.svelte | PATH: src/lib/components/settings/tabs/TabAppearance.svelte (176 lines, 7056 bytes)
+# [38/45] FILENAME: TabAppearance.svelte | PATH: src/lib/components/settings/tabs/TabAppearance.svelte (176 lines, 7065 bytes)
 ################################################################################
 
 <script lang="ts">
-  import { bridge, isTauriRuntime } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig, isTauriRuntime } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -7251,7 +7486,7 @@ export const playerState = new AetherPlayerStore();
   const swatches = ['#6366F1', '#818CF8', '#38BDF8', '#10B981', '#F59E0B', '#F43F5E'];
 
   function update<K extends keyof AppConfig['appearance']>(key: K, val: AppConfig['appearance'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.appearance[key] = val;
     onCommit(next);
   }
@@ -7414,13 +7649,13 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [39/44] FILENAME: TabAudioEq.svelte | PATH: src/lib/components/settings/tabs/TabAudioEq.svelte (173 lines, 6577 bytes)
+# [39/45] FILENAME: TabAudioEq.svelte | PATH: src/lib/components/settings/tabs/TabAudioEq.svelte (173 lines, 6582 bytes)
 ################################################################################
 
 <script lang="ts">
   import EqCurveEditor from '$lib/components/settings/EqCurveEditor.svelte';
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { EQ_PRESETS } from '$lib/stores/tauriBridge';
+  import { cloneConfig, EQ_PRESETS } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -7432,13 +7667,13 @@ export const playerState = new AetherPlayerStore();
   } = $props();
 
   function update<K extends keyof AppConfig['audioEq']>(key: K, val: AppConfig['audioEq'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.audioEq[key] = val;
     onCommit(next);
   }
 
   function handleBandChange(index: number, gainDb: number, q: number) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.audioEq.eqEnabled = true;
     next.audioEq.eqPreset = 'Custom';
     next.audioEq.eqBands[index].gainDb = gainDb;
@@ -7592,12 +7827,12 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [40/44] FILENAME: TabNetworkSystem.svelte | PATH: src/lib/components/settings/tabs/TabNetworkSystem.svelte (162 lines, 5783 bytes)
+# [40/45] FILENAME: TabNetworkSystem.svelte | PATH: src/lib/components/settings/tabs/TabNetworkSystem.svelte (162 lines, 5792 bytes)
 ################################################################################
 
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { bridge } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -7620,7 +7855,7 @@ export const playerState = new AetherPlayerStore();
     key: K,
     val: AppConfig['networkSystem'][K]
   ) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.networkSystem[key] = val;
     onCommit(next);
   }
@@ -7759,11 +7994,12 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [41/44] FILENAME: TabPlayback.svelte | PATH: src/lib/components/settings/tabs/TabPlayback.svelte (165 lines, 6552 bytes)
+# [41/45] FILENAME: TabPlayback.svelte | PATH: src/lib/components/settings/tabs/TabPlayback.svelte (166 lines, 6605 bytes)
 ################################################################################
 
 <script lang="ts">
   import { formatTimecode, playerState } from '$lib/stores/playerState.svelte';
+  import { cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -7775,7 +8011,7 @@ export const playerState = new AetherPlayerStore();
   } = $props();
 
   function update<K extends keyof AppConfig['playback']>(key: K, val: AppConfig['playback'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.playback[key] = val;
     onCommit(next);
   }
@@ -7929,11 +8165,12 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [42/44] FILENAME: TabShortcuts.svelte | PATH: src/lib/components/settings/tabs/TabShortcuts.svelte (156 lines, 6015 bytes)
+# [42/45] FILENAME: TabShortcuts.svelte | PATH: src/lib/components/settings/tabs/TabShortcuts.svelte (164 lines, 6218 bytes)
 ################################################################################
 
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
+  import { cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -7946,6 +8183,13 @@ export const playerState = new AetherPlayerStore();
 
   let filterText = $state('');
   let recordingAction = $state<string | null>(null);
+
+  $effect(() => {
+    playerState.isRecordingShortcut = recordingAction !== null;
+    return () => {
+      playerState.isRecordingShortcut = false;
+    };
+  });
 
   const labels: Record<string, string> = {
     playPause: 'Play / Pause (Hold for 2x Boost)',
@@ -7993,7 +8237,7 @@ export const playerState = new AetherPlayerStore();
     const k = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
     if (!['Control', 'Shift', 'Alt'].includes(e.key)) {
       parts.push(k);
-      const next = structuredClone(draft);
+      const next = cloneConfig(draft);
       next.shortcuts.bindings[recordingAction] = parts.join('+');
       recordingAction = null;
       onCommit(next);
@@ -8015,7 +8259,7 @@ export const playerState = new AetherPlayerStore();
       <select
         value={draft.shortcuts.mouseWheelAction}
         onchange={(e) => {
-          const next = structuredClone(draft);
+          const next = cloneConfig(draft);
           next.shortcuts.mouseWheelAction = (e.currentTarget as HTMLSelectElement).value as 'volume' | 'seek';
           onCommit(next);
         }}
@@ -8031,7 +8275,7 @@ export const playerState = new AetherPlayerStore();
       <select
         value={draft.shortcuts.doubleClickAction}
         onchange={(e) => {
-          const next = structuredClone(draft);
+          const next = cloneConfig(draft);
           next.shortcuts.doubleClickAction = (e.currentTarget as HTMLSelectElement).value as 'fullscreen' | 'play_pause';
           onCommit(next);
         }}
@@ -8054,7 +8298,7 @@ export const playerState = new AetherPlayerStore();
       onchange={(e) => {
         const locked = (e.currentTarget as HTMLInputElement).checked;
         playerState.screenLocked = locked;
-        const next = structuredClone(draft);
+        const next = cloneConfig(draft);
         next.shortcuts.screenLockEnabled = locked;
         onCommit(next);
       }}
@@ -8090,12 +8334,12 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [43/44] FILENAME: TabSubtitles.svelte | PATH: src/lib/components/settings/tabs/TabSubtitles.svelte (265 lines, 9488 bytes)
+# [43/45] FILENAME: TabSubtitles.svelte | PATH: src/lib/components/settings/tabs/TabSubtitles.svelte (265 lines, 9497 bytes)
 ################################################################################
 
 <script lang="ts">
   import { playerState } from '$lib/stores/playerState.svelte';
-  import { bridge } from '$lib/stores/tauriBridge';
+  import { bridge, cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -8109,7 +8353,7 @@ export const playerState = new AetherPlayerStore();
   const subTracks = $derived(playerState.snapshot.tracks.filter((t) => t.trackType === 'sub'));
 
   function update<K extends keyof AppConfig['subtitles']>(key: K, val: AppConfig['subtitles'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.subtitles[key] = val;
     onCommit(next);
   }
@@ -8360,10 +8604,11 @@ export const playerState = new AetherPlayerStore();
 </div>
 
 ################################################################################
-# [44/44] FILENAME: TabVideoGpu.svelte | PATH: src/lib/components/settings/tabs/TabVideoGpu.svelte (222 lines, 8558 bytes)
+# [44/45] FILENAME: TabVideoGpu.svelte | PATH: src/lib/components/settings/tabs/TabVideoGpu.svelte (223 lines, 8607 bytes)
 ################################################################################
 
 <script lang="ts">
+  import { cloneConfig } from '$lib/stores/tauriBridge';
   import type { AppConfig } from '$lib/types/player';
 
   let {
@@ -8375,13 +8620,13 @@ export const playerState = new AetherPlayerStore();
   } = $props();
 
   function update<K extends keyof AppConfig['videoGpu']>(key: K, val: AppConfig['videoGpu'][K]) {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.videoGpu[key] = val;
     onCommit(next);
   }
 
   function resetShaders() {
-    const next = structuredClone(draft);
+    const next = cloneConfig(draft);
     next.videoGpu.brightness = 0;
     next.videoGpu.contrast = 0;
     next.videoGpu.saturation = 0;
