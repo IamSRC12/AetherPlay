@@ -9,6 +9,13 @@ import type {
   SettingsTabId
 } from '$lib/types/player';
 
+const AUDIO_EXT_RE = /\.(mp3|flac|wav|m4a|aac|ogg|opus|wma|alac|aiff|ape|wv|dsf|mka)(\?.*)?$/i;
+
+export function isAudioPath(path: string | null | undefined): boolean {
+  if (!path) return false;
+  return AUDIO_EXT_RE.test(path.trim());
+}
+
 export function formatTimecode(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '00:00';
   const total = Math.floor(sec);
@@ -30,6 +37,12 @@ class AetherPlayerStore {
     activePath: null,
     title: '',
     folder: '',
+    mediaType: 'video',
+    artist: '',
+    album: '',
+    coverDataUrl: '',
+    sampleRateHz: 0,
+    channels: 0,
     paused: true,
     positionSec: 0,
     durationSec: 0,
@@ -88,7 +101,9 @@ class AetherPlayerStore {
   toastMessage = $state<string | null>(null);
   loopA = $state<number | null>(null);
   loopB = $state<number | null>(null);
+  trackLoop = $state(false);
   nextEpisodePath = $state<string | null>(null);
+  prevEpisodePath = $state<string | null>(null);
   sleepRemainingSec = $state<number>(0);
 
   isScrubbing = $state(false);
@@ -129,6 +144,9 @@ class AetherPlayerStore {
   });
 
   heroRecent = $derived(this.recents.length > 0 ? this.recents[0] : null);
+  isAudioMode = $derived(
+    this.snapshot.mediaType === 'audio' || isAudioPath(this.snapshot.activePath)
+  );
 
   async init(): Promise<void> {
     if (this.initialized) return;
@@ -156,6 +174,10 @@ class AetherPlayerStore {
       });
 
       await listen('playback:ended', async () => {
+        if (this.trackLoop && this.snapshot.activePath) {
+          await this.openMedia(this.snapshot.activePath, false);
+          return;
+        }
         if (this.config.playback.autoShutdownAfterPlayback) {
           this.showToast('Playback ended — shutting down in 15s');
           await bridge.triggerSleepShutdown().catch(() => {});
@@ -163,7 +185,7 @@ class AetherPlayerStore {
         }
         if (this.config.playback.autoPlayNextInFolder && this.nextEpisodePath) {
           const next = this.nextEpisodePath;
-          this.showToast('Playing next episode');
+          this.showToast(this.isAudioMode ? 'Playing next track' : 'Playing next episode');
           await this.openMedia(next, false);
         }
       });
@@ -179,6 +201,11 @@ class AetherPlayerStore {
           await this.openMedia(event.payload.paths[0], true);
         }
       });
+
+      const launchFile = await bridge.takeLaunchMediaPath();
+      if (launchFile) {
+        await this.openMedia(launchFile, true);
+      }
     }
 
     this.startAmbientLoop();
@@ -273,16 +300,21 @@ class AetherPlayerStore {
   }
 
   async openMedia(path: string, resume = this.config.playback.autoResume): Promise<void> {
+    const audioGuess = isAudioPath(path);
     this.viewMode = 'player';
     this.loopA = null;
     this.loopB = null;
     this.commandPaletteOpen = false;
+    this.snapshot.mediaType = audioGuess ? 'audio' : 'video';
     this.wakeOsd();
 
     if (isTauriRuntime()) {
       await bridge.openMedia(path, resume);
       this.nextEpisodePath = await bridge.getNextEpisode(path);
-      if (this.config.appearance.alwaysOnTop === 'playing') {
+      this.prevEpisodePath = await bridge.getPrevEpisode(path);
+      if (this.isPip) {
+        await bridge.setMiniPlayer(true, audioGuess ? 'audio' : 'video');
+      } else if (this.config.appearance.alwaysOnTop === 'playing') {
         await bridge.setWindowAlwaysOnTop(true);
       }
     } else {
@@ -292,6 +324,10 @@ class AetherPlayerStore {
         activePath: path,
         title: cleanTitle.replace(/\.[^.]+$/, ''),
         folder: 'Local Preview',
+        mediaType: audioGuess ? 'audio' : 'video',
+        artist: '',
+        album: '',
+        coverDataUrl: '',
         paused: false,
         positionSec: 0
       };
@@ -302,6 +338,7 @@ class AetherPlayerStore {
       }
       if (!this.config.networkSystem.incognitoMode) {
         const existing = this.recents.filter((r) => r.path !== path);
+        const ext = (cleanTitle.split('.').pop() || '').toUpperCase();
         const item: RecentMediaItem = {
           path,
           title: this.snapshot.title,
@@ -309,9 +346,9 @@ class AetherPlayerStore {
           positionSec: 0,
           durationSec: this.snapshot.durationSec || 0,
           lastPlayedTs: Math.floor(Date.now() / 1000),
-          resolutionLabel: '1080p',
-          codecLabel: 'HEVC',
-          hdrLabel: '10-bit',
+          resolutionLabel: audioGuess ? 'Audio' : '1080p',
+          codecLabel: audioGuess ? (ext || 'AUDIO') : 'HEVC',
+          hdrLabel: audioGuess ? 'Studio' : '10-bit',
           thumbnailDataUrl: '',
           pinned: false
         };
@@ -321,16 +358,42 @@ class AetherPlayerStore {
     }
   }
 
+  async playNextTrack(): Promise<void> {
+    if (this.nextEpisodePath) {
+      await this.openMedia(this.nextEpisodePath, false);
+    } else {
+      this.showToast('End of folder queue');
+    }
+  }
+
+  async playPrevTrack(): Promise<void> {
+    if (this.prevEpisodePath) {
+      await this.openMedia(this.prevEpisodePath, false);
+    } else {
+      await this.seekTo(0);
+    }
+  }
+
   async openLocalFileObject(file: File): Promise<void> {
     const url = URL.createObjectURL(file);
+    const audio = file.type.startsWith('audio/') || isAudioPath(file.name);
     await this.openMedia(url, false);
     this.snapshot.title = file.name.replace(/\.[^.]+$/, '');
+    this.snapshot.mediaType = audio ? 'audio' : 'video';
   }
 
   async goHome(): Promise<void> {
     this.quickPopoverOpen = false;
     this.castPopoverOpen = false;
     this.screenLocked = false;
+    if (this.isPip) {
+      this.isPip = false;
+      await bridge.setMiniPlayer(false, this.isAudioMode ? 'audio' : 'video');
+    }
+    if (this.isFullscreen) {
+      this.isFullscreen = false;
+      await bridge.setWindowFullscreen(false);
+    }
     this.viewMode = 'home';
     await bridge.stopPlayback();
     if (this.htmlVideoEl) {
@@ -490,13 +553,17 @@ class AetherPlayerStore {
   }
 
   async toggleFullscreen(): Promise<void> {
+    if (this.isPip) {
+      this.isPip = false;
+      await bridge.setMiniPlayer(false, this.isAudioMode ? 'audio' : 'video');
+    }
     this.isFullscreen = !this.isFullscreen;
     await bridge.setWindowFullscreen(this.isFullscreen);
     this.wakeOsd();
   }
 
   async togglePip(): Promise<void> {
-    if (!isTauriRuntime() && this.htmlVideoEl && document.pictureInPictureEnabled) {
+    if (!isTauriRuntime() && !this.isAudioMode && this.htmlVideoEl && document.pictureInPictureEnabled) {
       if (document.pictureInPictureElement) {
         await document.exitPictureInPicture().catch(() => {});
         this.isPip = false;
@@ -506,9 +573,14 @@ class AetherPlayerStore {
       }
       return;
     }
-    this.isPip = !this.isPip;
-    await bridge.setWindowAlwaysOnTop(this.isPip);
-    this.showToast(this.isPip ? 'Mini PiP Pinned' : 'PiP Off');
+    const nextPip = !this.isPip;
+    this.isPip = nextPip;
+    if (nextPip && this.isFullscreen) {
+      this.isFullscreen = false;
+    }
+    await bridge.setMiniPlayer(nextPip, this.isAudioMode ? 'audio' : 'video');
+    this.wakeOsd();
+    this.showToast(nextPip ? 'Mini Player Active' : 'Full Window Restored');
   }
 
   async takeSnapshot(): Promise<void> {
@@ -659,6 +731,10 @@ class AetherPlayerStore {
       }
       if (this.mediaInfoItem) {
         this.mediaInfoItem = null;
+        return;
+      }
+      if (this.isPip) {
+        void this.togglePip();
         return;
       }
       if (this.isFullscreen) {

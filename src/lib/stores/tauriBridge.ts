@@ -449,11 +449,31 @@ export const bridge = {
     return [];
   },
 
+  async takeLaunchMediaPath(): Promise<string | null> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<string | null>('take_launch_media_path');
+    }
+    return null;
+  },
+
   async getNextEpisode(currentPath: string): Promise<string | null> {
     if (isTauriRuntime()) {
       return tauriInvoke<string | null>('get_next_episode', { currentPath });
     }
     return null;
+  },
+
+  async getPrevEpisode(currentPath: string): Promise<string | null> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<string | null>('get_prev_episode', { currentPath });
+    }
+    return null;
+  },
+
+  async setMiniPlayer(enabled: boolean, mediaKind: 'video' | 'audio'): Promise<void> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<void>('set_mini_player', { enabled, mediaKind });
+    }
   },
 
   async openFileLocation(path: string): Promise<void> {
@@ -482,8 +502,36 @@ export const bridge = {
         multiple: false,
         filters: [
           {
-            name: 'Media Files',
-            extensions: ['mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv']
+            name: 'All Media (Video & Audio)',
+            extensions: [
+              'mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv', 'mpg', 'mpeg',
+              'mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka'
+            ]
+          },
+          {
+            name: 'Video Files',
+            extensions: ['mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv', 'mpg', 'mpeg']
+          },
+          {
+            name: 'Audio Files',
+            extensions: ['mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka']
+          }
+        ]
+      });
+      return typeof selected === 'string' ? selected : null;
+    }
+    return null;
+  },
+
+  async pickAudioFile(): Promise<string | null> {
+    if (isTauriRuntime()) {
+      const { open } = await import('@tauri-apps/plugin-dialog');
+      const selected = await open({
+        multiple: false,
+        filters: [
+          {
+            name: 'Audio Files',
+            extensions: ['mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka']
           }
         ]
       });

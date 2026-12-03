@@ -141,8 +141,8 @@
           class="w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs text-zinc-200 hover:bg-white/[0.06]"
           onclick={pickLocalFile}
         >
-          <span>Browse Local Video File…</span>
-          <span class="font-mono-tabular text-[11px] text-zinc-500">D3D11VA</span>
+          <span>Browse Local Video or Audio File…</span>
+          <span class="font-mono-tabular text-[11px] text-zinc-500">D3D11VA / Studio</span>
         </button>
         <button
           class="w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs text-zinc-200 hover:bg-white/[0.06]"
