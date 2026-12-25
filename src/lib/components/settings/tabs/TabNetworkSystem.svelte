@@ -12,7 +12,7 @@
   } = $props();
 
   let cacheStats = $state<[number, number]>([0, 0]);
-  let statusNotice = $state<string | null>(null);
+  let statusNotice = $state<{ message: string; isError: boolean } | null>(null);
   let importInputEl: HTMLInputElement | undefined = $state();
 
   $effect(() => {
@@ -37,16 +37,27 @@
     a.download = 'aetherplay-config.json';
     a.click();
     URL.revokeObjectURL(url);
-    statusNotice = 'Exported config.json';
+    statusNotice = { message: 'Exported config.json', isError: false };
   }
 
   async function handleImportFile(e: Event) {
-    const file = (e.currentTarget as HTMLInputElement).files?.[0];
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    const imported = await bridge.importConfigJson(text);
-    onCommit(imported);
-    statusNotice = 'Imported configuration successfully';
+    try {
+      const text = await file.text();
+      const imported = await bridge.importConfigJson(text);
+      playerState.config = imported;
+      playerState.applyThemeVars();
+      statusNotice = { message: 'Imported configuration successfully', isError: false };
+    } catch (err) {
+      statusNotice = {
+        message: `Failed to import config: ${err instanceof Error ? err.message : String(err)}`,
+        isError: true
+      };
+    } finally {
+      input.value = '';
+    }
   }
 </script>
 
@@ -127,7 +138,7 @@
         await bridge.clearRecentsAndCache();
         await playerState.refreshLibrary();
         cacheStats = await bridge.getThumbCacheStats();
-        statusNotice = 'Cleared recents and thumbnail cache';
+        statusNotice = { message: 'Cleared recents and thumbnail cache', isError: false };
       }}
     >
       Clear History & Cache
@@ -157,6 +168,8 @@
   </div>
 
   {#if statusNotice}
-    <div class="text-xs text-emerald-400">{statusNotice}</div>
+    <div class="text-xs {statusNotice.isError ? 'text-rose-400' : 'text-emerald-400'}">
+      {statusNotice.message}
+    </div>
   {/if}
 </div>

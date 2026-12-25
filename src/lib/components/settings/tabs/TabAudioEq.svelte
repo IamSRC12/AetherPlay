@@ -164,8 +164,11 @@
       value={draft.audioEq.audioSyncOffsetMs}
       oninput={(e) => {
         const ms = Number((e.currentTarget as HTMLInputElement).value);
-        update('audioSyncOffsetMs', ms);
         void playerState.setAudioDelay(ms);
+      }}
+      onchange={(e) => {
+        const ms = Number((e.currentTarget as HTMLInputElement).value);
+        update('audioSyncOffsetMs', ms);
       }}
       class="aether-range w-full"
     />

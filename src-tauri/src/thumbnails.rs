@@ -159,7 +159,7 @@ impl ThumbnailWorker {
     /// Coalescing non-blocking request: returns immediately if cached, otherwise overwrites the
     /// single pending slot (dropping stale hover requests) and wakes the worker.
     pub fn request(&self, path: &str, timestamp_sec: f64, duration_sec: f64) -> Option<ThumbnailResult> {
-        if path.starts_with("http://") || path.starts_with("https://") || path.starts_with("rtsp://") {
+        if !is_safe_local_media_path(path) {
             return None;
         }
         let step = if duration_sec > 3600.0 {
@@ -198,6 +198,9 @@ impl ThumbnailWorker {
 
     /// Synchronous bounded lookup/decode used for hero frame capture on Homescreen recents.
     pub fn capture_sync(&self, path: &str, timestamp_sec: f64) -> Option<String> {
+        if !is_safe_local_media_path(path) {
+            return None;
+        }
         let bucket_sec = timestamp_sec.max(0.0) as i64;
         let cache_key = LruThumbCache::key(path, bucket_sec);
         if let Ok(mut c) = self.cache.lock() {
@@ -215,7 +218,7 @@ impl ThumbnailWorker {
 
     /// Extracts embedded album cover art (if present in MP3/FLAC/M4A/OGG) as a square 480x480 JPEG data URL.
     pub fn extract_album_art(&self, path: &str) -> Option<String> {
-        if path.starts_with("http://") || path.starts_with("https://") || path.starts_with("rtsp://") {
+        if !is_safe_local_media_path(path) {
             return None;
         }
         let output = ffmpeg_cmd()
@@ -264,6 +267,9 @@ impl ThumbnailWorker {
 
     /// Samples coarse 2x2 corner colors at the requested timestamp for adaptive cinema edge glow.
     pub fn sample_ambient_corners(&self, path: &str, timestamp_sec: f64) -> Option<AmbientCornerColors> {
+        if !is_safe_local_media_path(path) {
+            return None;
+        }
         let output = ffmpeg_cmd()
             .args([
                 "-hide_banner",
@@ -299,6 +305,26 @@ impl ThumbnailWorker {
             bottom_right: format!("rgba({}, {}, {}, 0.20)", b[9], b[10], b[11]),
         })
     }
+}
+
+/// Only allows existing local regular files and blocks CLI flag injection (`-...`)
+/// plus network/ffmpeg pseudo-protocol schemes (`http:`, `smb:`, `rtp:`, `udp:`, `concat:`, etc.).
+fn is_safe_local_media_path(path: &str) -> bool {
+    let trimmed = path.trim();
+    if trimmed.is_empty() || trimmed.starts_with('-') {
+        return false;
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    const BLOCKED_PREFIXES: &[&str] = &[
+        "http:", "https:", "rtsp:", "rtp:", "udp:", "tcp:", "smb:", "ftp:", "ftps:",
+        "sftp:", "file:", "concat:", "subfile:", "pipe:", "data:", "lavfi:", "fd:",
+        "mmsh:", "mmst:", "rtmp:", "rtmps:", "tls:", "crypto:", "gopher:", "hls:",
+        "icecast:",
+    ];
+    if BLOCKED_PREFIXES.iter().any(|p| lower.starts_with(p)) || lower.contains("://") {
+        return false;
+    }
+    std::path::Path::new(trimmed).is_file()
 }
 
 fn ffmpeg_cmd() -> Command {

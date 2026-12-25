@@ -4,7 +4,7 @@
 #define MyAppExeName "aetherplay.exe"
 
 [Setup]
-AppId={{8E9A7B2C-4F1D-4A9E-9B83-AETHERPLAY100}
+AppId={{8E9A7B2C-4F1D-4A9E-9B83-AE74E801A100}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -25,7 +25,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
-Name: "associatevideo"; Description: "Associate common video & audio formats (.mp4, .mkv, .webm, .mov, .avi, .mp3, .flac, .wav, .m4a)"; GroupDescription: "File Associations"
+Name: "associatevideo"; Description: "Associate common video & audio formats (.mp4, .mkv, .webm, .mov, .avi, .mp3, .flac, .wav, .m4a, .ogg, .opus)"; GroupDescription: "File Associations"
 
 [Files]
 Source: "..\src-tauri\target\release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion

@@ -664,7 +664,7 @@ class AetherPlayerStore {
           .catch(() => null);
         if (res) this.ambientGlow = res;
       }
-    }, 500); // 2 Hz GPU ambient glow budget
+    }, 2000); // 0.5 Hz ambient glow budget to limit ffmpeg subprocess spawns
   }
 
   private formatEventCombo(e: KeyboardEvent): string {

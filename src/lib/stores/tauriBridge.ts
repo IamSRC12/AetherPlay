@@ -148,7 +148,29 @@ export const bridge = {
     }
     try {
       const raw = localStorage.getItem(LOCAL_CFG_KEY);
-      if (raw) return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<AppConfig>;
+        const base = cloneConfig(DEFAULT_CONFIG);
+        return {
+          playback: { ...base.playback, ...(parsed.playback ?? {}) },
+          videoGpu: { ...base.videoGpu, ...(parsed.videoGpu ?? {}) },
+          audioEq: {
+            ...base.audioEq,
+            ...(parsed.audioEq ?? {}),
+            eqBands: Array.isArray(parsed.audioEq?.eqBands)
+              ? parsed.audioEq.eqBands
+              : base.audioEq.eqBands
+          },
+          subtitles: { ...base.subtitles, ...(parsed.subtitles ?? {}) },
+          appearance: { ...base.appearance, ...(parsed.appearance ?? {}) },
+          shortcuts: {
+            ...base.shortcuts,
+            ...(parsed.shortcuts ?? {}),
+            bindings: { ...base.shortcuts.bindings, ...(parsed.shortcuts?.bindings ?? {}) }
+          },
+          networkSystem: { ...base.networkSystem, ...(parsed.networkSystem ?? {}) }
+        };
+      }
     } catch {
       // Fallback to default config if storage is unavailable
     }

@@ -4,13 +4,19 @@ An ultra-lightweight, native Windows 11 desktop video player built with **Tauri 
 
 ## Architecture Highlights (Grounded in [ARCHITECTURE_DOSSIER.md](ARCHITECTURE_DOSSIER.md))
 
-- **Zero-Copy D3D11 Child-HWND Pipeline:** Dynamically binds `libmpv-2.dll` (`--vo=gpu-next`, `--gpu-api=d3d11`, `--d3d11-flip=yes`, `--hwdec=d3d11va` with `qsv`/`dxva2`/`sw` fallback) to a dedicated Win32 child `HWND` (`HWND_BOTTOM`) underneath a transparent WebView2 HUD. CPU staging textures are avoided during playback and used strictly for user-triggered frame snapshots.
-- **Isolated Keyframe Thumbnail Worker:** Separate single-slot coalesced background worker (`-skip_frame nokey` + `-ss` fast backward seek) scaling keyframes to `280×158` into a bounded **64-entry LRU RAM cache** (~11.3 MB max). Rapid hover scrubbing overwrites pending requests so playback never stalls.
+- **Zero-Copy D3D11 `WS_POPUP` Surface Pipeline:** Dynamically binds `libmpv-2.dll` (`--vo=gpu-next,gpu`, `--gpu-api=d3d11`, `--d3d11-flip=yes`, `--hwdec=d3d11va` with `qsv`/`dxva2`/`sw` fallback) to an unowned `WS_POPUP` video surface (`WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE`) synchronized directly underneath Tauri v2's transparent WebView2 HUD so DirectComposition transparency never obscures video output.
+- **Isolated Keyframe Thumbnail Worker:** Separate single-slot coalesced background worker (`-skip_frame nokey` + `-ss` fast backward seek) scaling keyframes to `280×158` into a bounded **64-entry LRU RAM cache** (~11.3 MB max). Rapid hover scrubbing overwrites pending requests so playback never stalls. Ambient edge glow samples corner colors at `0.5 Hz` via FFmpeg when enabled.
 - **Async Lock-Free IPC & 0 Hz Idle Polling:** Non-blocking `tokio::mpsc` command channel (`256` slots) emits coalesced `15 Hz` state snapshots while the OSD is visible and drops periodic UI polling to `0 Hz` when controls auto-hide.
-- **Float32 Audio DSP (200% Boost + 5-Band Parametric EQ):** RBJ biquad filter cascade (`80 Hz` Low Shelf, `250 Hz` / `1 kHz` / `4 kHz` Peaking, `12 kHz` High Shelf), software amplification up to `200%`, Night-Mode dynamic compressor, and soft-knee `tanh` limiter routed to WASAPI Shared/Exclusive output.
-- **Minimalist Homescreen & 7-Tab Inspector (`Ctrl+,`):** Continue Watching hero card, time-grouped Recents with right-click context menu, Smart Local Library with sequential episode detection, `Ctrl+K` Command Palette (LAN/SMB/DLNA/HLS streams), and searchable 7-tab settings.
+- **Float32 Audio DSP (200% Boost + 5-Band Parametric EQ):** RBJ biquad filter cascade (`80 Hz` Low Shelf, `250 Hz` / `1 kHz` / `4 kHz` Peaking, `12 kHz` High Shelf), software amplification up to `200%`, Night-Mode dynamic compressor, and soft-knee `tanh` limiter routed to WASAPI Shared/Exclusive output via `libmpv` `lavfi` filters.
+- **Minimalist Homescreen & 7-Tab Inspector (`Ctrl+,`):** Continue Watching hero card, time-grouped Recents with right-click context menu, Smart Local Library with sequential episode detection, Audio Studio view, Mini Player, `Ctrl+K` Command Palette (LAN/SMB/DLNA/HLS streams), and searchable 7-tab settings.
+
+### Known Limitations
+- **DLNA / Cast:** SSDP device discovery lists active LAN MediaRenderers, but UPnP `AVTransport` remote playback casting is not yet implemented (selecting a device displays a target toast only).
+- **Audio Studio Visualizer:** The 40-bar canvas visualizer uses stylized reactive motion driven by playback state, speed, volume, and EQ settings rather than live FFT audio spectrum analysis.
 
 ## Download & Install (Windows 11 x64)
+
+> **Note:** The current `v1.0.0` release binary (`AetherPlay-Setup-1.0.0.exe`) was built from commit `67be144` and **predates** the bug fixes and `WS_POPUP`/Audio Studio/Mini Player updates on `main` (`f4ad438`, `760df3d`, and later). Rebuild from `main` below until a `v1.0.1` release is published.
 
 Download `AetherPlay-Setup-1.0.0.exe` from the [Releases](https://github.com/IamSRC12/AetherPlay/releases) page (bundles `aetherplay.exe` + `libmpv-2.dll` with Desktop/Start Menu shortcuts and media file associations).
 
@@ -27,4 +33,8 @@ Download `AetherPlay-Setup-1.0.0.exe` from the [Releases](https://github.com/Iam
 npm install
 npm run check
 powershell -ExecutionPolicy Bypass -File .\build_installer.ps1
+# Optional: pin SHA-256 of the downloaded libmpv archive:
+powershell -ExecutionPolicy Bypass -File .\build_installer.ps1 -ExpectedMpvSha256 "<sha256>"
+# Enable WebView2 DevTools explicitly for debugging:
+npx tauri dev -- --features devtools
 ```

@@ -280,9 +280,37 @@ async fn set_secondary_subtitle(state: State<'_, AppState>, id: i64) -> Result<(
 
 #[tauri::command]
 async fn load_external_subtitle(state: State<'_, AppState>, path: String) -> Result<(), String> {
+    let trimmed = path.trim();
+    if trimmed.is_empty() || trimmed.starts_with('-') {
+        return Err("Invalid subtitle file path".into());
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    if lower.contains("://")
+        || [
+            "smb:", "rtp:", "udp:", "http:", "https:", "rtsp:", "file:", "concat:",
+            "subfile:", "pipe:", "data:", "lavfi:",
+        ]
+        .iter()
+        .any(|p| lower.starts_with(p))
+    {
+        return Err("Remote or pseudo-protocol subtitle paths are not allowed".into());
+    }
+    let sub_path = Path::new(trimmed);
+    if !sub_path.is_file() {
+        return Err("Subtitle file does not exist".into());
+    }
+    let ext = sub_path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|e| e.to_ascii_lowercase())
+        .unwrap_or_default();
+    const ALLOWED_SUB_EXTS: &[&str] = &["srt", "ass", "ssa", "vtt", "sub", "idx", "sup", "lrc"];
+    if !ALLOWED_SUB_EXTS.contains(&ext.as_str()) {
+        return Err(format!("Unsupported subtitle extension: .{ext}"));
+    }
     state
         .cmd_tx
-        .send(EngineCommand::AddExternalSub(path))
+        .send(EngineCommand::AddExternalSub(trimmed.to_string()))
         .await
         .map_err(|e| e.to_string())
 }

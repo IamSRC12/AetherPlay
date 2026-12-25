@@ -1,8 +1,12 @@
+param(
+    [string]$ExpectedMpvSha256 = ""
+)
+
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
 Set-Location $Root
 
-Write-Host "[1/5] Checking Rust & MSVC Build Tools..."
+Write-Host "[1/4] Checking Rust & MSVC Build Tools..."
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
     throw "Rust (cargo) is not installed. Run in an elevated PowerShell: winget install Rustlang.Rustup"
 }
@@ -14,13 +18,14 @@ if (-not $hasCl) {
     }
 }
 
-Write-Host "[2/5] Ensuring libmpv-2.dll in src-tauri\resources\..."
+Write-Host "[2/4] Ensuring libmpv-2.dll in src-tauri\resources\..."
 $ResDir = Join-Path $Root "src-tauri\resources"
 $MpvDll = Join-Path $ResDir "libmpv-2.dll"
 New-Item -ItemType Directory -Force -Path $ResDir | Out-Null
 if (-not (Test-Path $MpvDll)) {
-    $7z = "$env:LOCALAPPDATA\Programs\7-Zip\7z.exe"
-    if (-not (Test-Path $7z)) { throw "7z.exe not found at $7z" }
+    $7zCmd = Get-Command 7z.exe -ErrorAction SilentlyContinue
+    $7z = if ($7zCmd) { $7zCmd.Source } else { "$env:LOCALAPPDATA\Programs\7-Zip\7z.exe" }
+    if (-not (Test-Path $7z)) { throw "7z.exe not found on PATH or at $7z" }
     $ApiUrl = "https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/latest"
     $Release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ "User-Agent" = "AetherPlay-Builder" }
     $Asset = $Release.assets | Where-Object { $_.name -match "^mpv-dev-x86_64-\d+.*\.7z$" -and $_.name -notmatch "v3" } | Select-Object -First 1
@@ -28,6 +33,16 @@ if (-not (Test-Path $MpvDll)) {
     $Archive = Join-Path $env:TEMP $Asset.name
     Write-Host "Downloading $($Asset.name)..."
     Invoke-WebRequest -Uri $Asset.browser_download_url -OutFile $Archive
+    $actualHash = (Get-FileHash -Path $Archive -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($ExpectedMpvSha256) {
+        if ($actualHash -ne $ExpectedMpvSha256.Trim().ToLowerInvariant()) {
+            Remove-Item -Force -ErrorAction SilentlyContinue $Archive
+            throw "SHA-256 mismatch for $($Asset.name). Expected $ExpectedMpvSha256, got $actualHash"
+        }
+        Write-Host "Verified SHA-256 for $($Asset.name): $actualHash"
+    } else {
+        Write-Warning "No -ExpectedMpvSha256 supplied; unverified libmpv archive SHA-256: $actualHash"
+    }
     $ExtractDir = Join-Path $env:TEMP "mpv-dev-extract"
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $ExtractDir
     & $7z x $Archive "-o$ExtractDir" -y | Out-Null
@@ -35,17 +50,19 @@ if (-not (Test-Path $MpvDll)) {
     if (-not $FoundDll) { throw "libmpv-2.dll not found inside $($Asset.name)" }
     Copy-Item $FoundDll.FullName $MpvDll -Force
 }
+$dllHash = (Get-FileHash -Path $MpvDll -Algorithm SHA256).Hash.ToLowerInvariant()
+Write-Host "Bundled libmpv-2.dll SHA-256: $dllHash"
 
-Write-Host "[3/5] Building Frontend + Tauri Release Binary..."
+Write-Host "[3/4] Building Frontend + Tauri Release Binary..."
 npm run build
 npx tauri build --no-bundle
 
-Write-Host "[4/5] Compiling Windows Setup Installer via Inno Setup 6..."
-$Iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
-if (-not (Test-Path $Iscc)) { throw "Inno Setup 6 ISCC.exe not found at $Iscc" }
+Write-Host "[4/4] Compiling Windows Setup Installer via Inno Setup 6..."
+$IsccCmd = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+$Iscc = if ($IsccCmd) { $IsccCmd.Source } else { "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" }
+if (-not (Test-Path $Iscc)) { throw "Inno Setup 6 ISCC.exe not found on PATH or at $Iscc" }
 & $Iscc (Join-Path $Root "installer\AetherPlay.iss")
 
 $SetupExe = Join-Path $Root "dist-installer\AetherPlay-Setup-1.0.0.exe"
-Write-Host "[5/5] Installing AetherPlay Desktop App..."
-Start-Process -FilePath $SetupExe -ArgumentList "/SILENT", "/TASKS=desktopicon,associatevideo" -Wait
-Write-Host "Installed! Setup EXE: $SetupExe"
+Write-Host "Build complete! Setup EXE: $SetupExe"
+Write-Host "To install manually, run: Start-Process -FilePath '$SetupExe'"
