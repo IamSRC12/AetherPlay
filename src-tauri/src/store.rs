@@ -43,12 +43,15 @@ pub struct MediaStore {
 }
 
 const VIDEO_EXTENSIONS: &[&str] = &[
-    "mp4", "mkv", "webm", "avi", "mov", "m4v", "ts", "m2ts", "flv", "wmv", "mpg", "mpeg",
+    "3g2", "3gp", "3gpp", "amv", "apng", "asf", "avc", "avi", "bik", "dat", "dif", "divx", "drc", "dv", "dvr-ms", "f4p", "f4v", "flv", "gifv", "h264", "h265", "hevc", "ifo", "ivf", "m1v", "m2p", "m2t", "m2ts", "m2v", "m4p", "m4v", "mj2", "mjpeg", "mjpg", "mk3d", "mkv", "mng", "mod", "mov", "mp2", "mp4", "mpe", "mpeg", "mpg", "mpv", "mts", "mxf", "nsv", "ogg", "ogv", "qt", "rm", "rmvb", "roq", "svi", "swf", "tod", "tp", "trp", "ts", "vc1", "viv", "vob", "webm", "wmv", "wtv", "xvid", "yuv", "yuv10"
 ];
 
 const AUDIO_EXTENSIONS: &[&str] = &[
-    "mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma", "alac", "aiff", "ape", "wv", "dsf",
-    "mka",
+    "aac", "ac3", "aif", "aiff", "alac", "amr", "ape", "au", "awb", "caf", "dss", "dts", "flac", "gsm", "m4a", "m4b", "m4p", "m4r", "mid", "midi", "mka", "mp2", "mp3", "mpa", "mpc", "oga", "ogg", "opus", "ra", "ram", "raw", "rf64", "sln", "tta", "voc", "vox", "wav", "wma", "wv", "dsf"
+];
+
+const IMAGE_EXTENSIONS: &[&str] = &[
+    "ai", "apng", "arw", "avif", "bmp", "cr2", "cr3", "cur", "dds", "dng", "eps", "exr", "gif", "hdr", "heic", "heif", "ico", "jfif", "jp2", "jpe", "jpeg", "jpg", "jxl", "nef", "orf", "pbm", "pcx", "pgm", "png", "ppm", "psd", "raw", "rw2", "svg", "tga", "tif", "tiff", "webp", "xbm", "xcf"
 ];
 
 pub fn is_audio_path(path_or_url: &str) -> bool {
@@ -65,7 +68,9 @@ pub fn is_media_file(path: &Path) -> bool {
         .and_then(|e| e.to_str())
         .map(|ext| {
             let lower = ext.to_ascii_lowercase();
-            VIDEO_EXTENSIONS.contains(&lower.as_str()) || AUDIO_EXTENSIONS.contains(&lower.as_str())
+            VIDEO_EXTENSIONS.contains(&lower.as_str())
+                || AUDIO_EXTENSIONS.contains(&lower.as_str())
+                || IMAGE_EXTENSIONS.contains(&lower.as_str())
         })
         .unwrap_or(false)
 }

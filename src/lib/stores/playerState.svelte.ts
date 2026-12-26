@@ -9,7 +9,7 @@ import type {
   SettingsTabId
 } from '$lib/types/player';
 
-const AUDIO_EXT_RE = /\.(mp3|flac|wav|m4a|aac|ogg|opus|wma|alac|aiff|ape|wv|dsf|mka)(\?.*)?$/i;
+const AUDIO_EXT_RE = /\.(aac|ac3|aif|aiff|alac|amr|ape|au|awb|caf|dss|dts|flac|gsm|m4a|m4b|m4p|m4r|mid|midi|mka|mp2|mp3|mpa|mpc|oga|ogg|opus|ra|ram|raw|rf64|sln|tta|voc|vox|wav|wma|wv|dsf)(\?.*)?$/i;
 
 export function isAudioPath(path: string | null | undefined): boolean {
   if (!path) return false;

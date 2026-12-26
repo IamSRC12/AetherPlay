@@ -526,17 +526,17 @@ export const bridge = {
           {
             name: 'All Media (Video & Audio)',
             extensions: [
-              'mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv', 'mpg', 'mpeg',
-              'mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka'
+              '3g2', '3gp', '3gpp', 'amv', 'apng', 'asf', 'avc', 'avi', 'bik', 'dat', 'dif', 'divx', 'drc', 'dv', 'dvr-ms', 'f4p', 'f4v', 'flv', 'gifv', 'h264', 'h265', 'hevc', 'ifo', 'ivf', 'm1v', 'm2p', 'm2t', 'm2ts', 'm2v', 'm4p', 'm4v', 'mj2', 'mjpeg', 'mjpg', 'mk3d', 'mkv', 'mng', 'mod', 'mov', 'mp2', 'mp4', 'mpe', 'mpeg', 'mpg', 'mpv', 'mts', 'mxf', 'nsv', 'ogg', 'ogv', 'qt', 'rm', 'rmvb', 'roq', 'svi', 'swf', 'tod', 'tp', 'trp', 'ts', 'vc1', 'viv', 'vob', 'webm', 'wmv', 'wtv', 'xvid', 'yuv', 'yuv10',
+              'aac', 'ac3', 'aif', 'aiff', 'alac', 'amr', 'ape', 'au', 'awb', 'caf', 'dss', 'dts', 'flac', 'gsm', 'm4a', 'm4b', 'm4p', 'm4r', 'mid', 'midi', 'mka', 'mp2', 'mp3', 'mpa', 'mpc', 'oga', 'ogg', 'opus', 'ra', 'ram', 'raw', 'rf64', 'sln', 'tta', 'voc', 'vox', 'wav', 'wma', 'wv', 'dsf'
             ]
           },
           {
             name: 'Video Files',
-            extensions: ['mp4', 'mkv', 'webm', 'avi', 'mov', 'm4v', 'ts', 'm2ts', 'flv', 'wmv', 'mpg', 'mpeg']
+            extensions: ['3g2', '3gp', '3gpp', 'amv', 'apng', 'asf', 'avc', 'avi', 'bik', 'dat', 'dif', 'divx', 'drc', 'dv', 'dvr-ms', 'f4p', 'f4v', 'flv', 'gifv', 'h264', 'h265', 'hevc', 'ifo', 'ivf', 'm1v', 'm2p', 'm2t', 'm2ts', 'm2v', 'm4p', 'm4v', 'mj2', 'mjpeg', 'mjpg', 'mk3d', 'mkv', 'mng', 'mod', 'mov', 'mp2', 'mp4', 'mpe', 'mpeg', 'mpg', 'mpv', 'mts', 'mxf', 'nsv', 'ogg', 'ogv', 'qt', 'rm', 'rmvb', 'roq', 'svi', 'swf', 'tod', 'tp', 'trp', 'ts', 'vc1', 'viv', 'vob', 'webm', 'wmv', 'wtv', 'xvid', 'yuv', 'yuv10']
           },
           {
             name: 'Audio Files',
-            extensions: ['mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka']
+            extensions: ['aac', 'ac3', 'aif', 'aiff', 'alac', 'amr', 'ape', 'au', 'awb', 'caf', 'dss', 'dts', 'flac', 'gsm', 'm4a', 'm4b', 'm4p', 'm4r', 'mid', 'midi', 'mka', 'mp2', 'mp3', 'mpa', 'mpc', 'oga', 'ogg', 'opus', 'ra', 'ram', 'raw', 'rf64', 'sln', 'tta', 'voc', 'vox', 'wav', 'wma', 'wv', 'dsf']
           }
         ]
       });
@@ -553,7 +553,7 @@ export const bridge = {
         filters: [
           {
             name: 'Audio Files',
-            extensions: ['mp3', 'flac', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'wma', 'alac', 'aiff', 'ape', 'wv', 'dsf', 'mka']
+            extensions: ['aac', 'ac3', 'aif', 'aiff', 'alac', 'amr', 'ape', 'au', 'awb', 'caf', 'dss', 'dts', 'flac', 'gsm', 'm4a', 'm4b', 'm4p', 'm4r', 'mid', 'midi', 'mka', 'mp2', 'mp3', 'mpa', 'mpc', 'oga', 'ogg', 'opus', 'ra', 'ram', 'raw', 'rf64', 'sln', 'tta', 'voc', 'vox', 'wav', 'wma', 'wv', 'dsf']
           }
         ]
       });

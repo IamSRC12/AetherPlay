@@ -2,6 +2,11 @@
 
 An ultra-lightweight, native Windows 11 desktop video player built with **Tauri v2 (Rust)**, **Svelte 5 (Runes)**, **Tailwind CSS v4**, and **libmpv / FFmpeg D3D11VA**.
 
+
+## Preview
+
+![AetherPlay UI Preview](assets/preview.png)
+
 ## Architecture Highlights (Grounded in [ARCHITECTURE_DOSSIER.md](ARCHITECTURE_DOSSIER.md))
 
 - **Zero-Copy D3D11 `WS_POPUP` Surface Pipeline:** Dynamically binds `libmpv-2.dll` (`--vo=gpu-next,gpu`, `--gpu-api=d3d11`, `--d3d11-flip=yes`, `--hwdec=d3d11va` with `qsv`/`dxva2`/`sw` fallback) to an unowned `WS_POPUP` video surface (`WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE`) synchronized directly underneath Tauri v2's transparent WebView2 HUD so DirectComposition transparency never obscures video output.
