@@ -1,10 +1,15 @@
 param(
-    [string]$ExpectedMpvSha256 = ""
+    [string]$ExpectedMpvSha256 = "",
+    [string]$Version = ""
 )
 
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
 Set-Location $Root
+if (-not $Version) {
+    $pkg = Get-Content (Join-Path $Root "package.json") -Raw | ConvertFrom-Json
+    $Version = if ($pkg.version) { $pkg.version } else { "1.0.0" }
+}
 
 Write-Host "[1/4] Checking Rust & MSVC Build Tools..."
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
@@ -61,8 +66,8 @@ Write-Host "[4/4] Compiling Windows Setup Installer via Inno Setup 6..."
 $IsccCmd = Get-Command ISCC.exe -ErrorAction SilentlyContinue
 $Iscc = if ($IsccCmd) { $IsccCmd.Source } else { "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" }
 if (-not (Test-Path $Iscc)) { throw "Inno Setup 6 ISCC.exe not found on PATH or at $Iscc" }
-& $Iscc (Join-Path $Root "installer\AetherPlay.iss")
+& $Iscc "/DMyAppVersion=$Version" (Join-Path $Root "installer\AetherPlay.iss")
 
-$SetupExe = Join-Path $Root "dist-installer\AetherPlay-Setup-1.0.0.exe"
+$SetupExe = Join-Path $Root "dist-installer\AetherPlay-Setup-$Version.exe"
 Write-Host "Build complete! Setup EXE: $SetupExe"
 Write-Host "To install manually, run: Start-Process -FilePath '$SetupExe'"

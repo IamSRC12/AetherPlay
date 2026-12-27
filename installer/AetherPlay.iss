@@ -1,5 +1,7 @@
 #define MyAppName "AetherPlay"
+#ifndef MyAppVersion
 #define MyAppVersion "1.0.0"
+#endif
 #define MyAppPublisher "AetherPlay"
 #define MyAppExeName "aetherplay.exe"
 

@@ -1,0 +1,97 @@
+name: Release (Windows Installer)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and publish (e.g. v1.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build Windows x64 Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Resolve release version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag || github.ref_name }}"
+          $version = $tag -replace '^v', ''
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Building AetherPlay $tag (version $version)"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck frontend
+        run: npm run check
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: ${{ runner.os }}-cargo-release-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-release-
+
+      - name: Run Rust library tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+
+      - name: Ensure Inno Setup 6 & 7-Zip
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ISCC.exe -ErrorAction SilentlyContinue)) {
+            $pfIscc = "${env:ProgramFiles(x86)}\Inno Setup 6"
+            if (-not (Test-Path (Join-Path $pfIscc "ISCC.exe"))) {
+              choco install innosetup -y --no-progress
+            }
+            if (Test-Path (Join-Path $pfIscc "ISCC.exe")) {
+              $pfIscc >> $env:GITHUB_PATH
+            }
+          }
+          if (-not (Get-Command 7z.exe -ErrorAction SilentlyContinue)) {
+            choco install 7zip -y --no-progress
+            if (Test-Path "C:\Program Files\7-Zip\7z.exe") {
+              "C:\Program Files\7-Zip" >> $env:GITHUB_PATH
+            }
+          }
+
+      - name: Build Tauri app & Inno Setup installer
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\build_installer.ps1 -Version "${{ steps.ver.outputs.version }}"
+          Get-ChildItem dist-installer
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: AetherPlay ${{ steps.ver.outputs.tag }} (Windows 11 x64)
+          generate_release_notes: true
+          files: dist-installer/AetherPlay-Setup-${{ steps.ver.outputs.version }}.exe
