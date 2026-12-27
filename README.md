@@ -5,7 +5,11 @@ An ultra-lightweight, native Windows 11 desktop video player built with **Tauri 
 
 ## Screenshots
 
-![AetherPlay UI Preview](assets/preview.png)
+![AetherPlay Homescreen](assets/preview.png)
+
+| Command Palette (`Ctrl+K`) | 7-Tab Settings Inspector (`Ctrl+,`) |
+| :---: | :---: |
+| ![AetherPlay Command Palette](assets/preview-command-palette.png) | ![AetherPlay Settings Drawer](assets/preview-settings.png) |
 
 ## Architecture & Feature Overview
 
