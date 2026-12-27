@@ -60,6 +60,10 @@
     if (!recordingAction) return;
     e.preventDefault();
     e.stopPropagation();
+    if (e.key === 'Escape') {
+      recordingAction = null;
+      return;
+    }
     const parts: string[] = [];
     if (e.ctrlKey) parts.push('Ctrl');
     if (e.shiftKey) parts.push('Shift');

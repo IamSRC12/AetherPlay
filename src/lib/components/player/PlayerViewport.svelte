@@ -87,7 +87,17 @@
       class="{playerState.isAudioMode ? 'hidden' : 'h-full w-full'} {playerState.config.videoGpu.aspectRatio === 'fill' ? 'object-cover' : 'object-contain'}"
       style="filter: brightness({1 + playerState.config.videoGpu.brightness / 100}) contrast({1 + playerState.config.videoGpu.contrast / 100}) saturate({1 + playerState.config.videoGpu.saturation / 100}) hue-rotate({playerState.config.videoGpu.hue * 1.8}deg);"
       ontimeupdate={() => {
-        if (videoEl) playerState.snapshot.positionSec = videoEl.currentTime;
+        if (!videoEl) return;
+        playerState.snapshot.positionSec = videoEl.currentTime;
+        if (
+          !playerState.isScrubbing &&
+          playerState.loopA !== null &&
+          playerState.loopB !== null &&
+          videoEl.currentTime >= playerState.loopB
+        ) {
+          videoEl.currentTime = playerState.loopA;
+          playerState.snapshot.positionSec = playerState.loopA;
+        }
       }}
       ondurationchange={() => {
         if (videoEl && Number.isFinite(videoEl.duration)) {

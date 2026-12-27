@@ -651,6 +651,8 @@ fn spawn_engine_actor(
                                 engine.set_prop_flag("pause", false);
                             }
                             EngineCommand::StopMedia => {
+                                let final_pos = engine.get_prop_f64("time-pos");
+                                let final_dur = engine.get_prop_f64("duration");
                                 engine.command(&["stop"]);
                                 video_active.store(false, Ordering::Relaxed);
                                 let theme_mode = config
@@ -663,7 +665,20 @@ fn spawn_engine_actor(
                                     false,
                                     &theme_mode,
                                 );
+                                let is_incognito = config
+                                    .lock()
+                                    .map(|c| c.network_system.incognito_mode)
+                                    .unwrap_or(false);
                                 if let Ok(mut s) = snapshot.lock() {
+                                    if !is_incognito {
+                                        if let Some(ref active) = s.active_path {
+                                            let pos = final_pos.unwrap_or(s.position_sec);
+                                            let dur = final_dur.unwrap_or(s.duration_sec);
+                                            if pos > 1.0 {
+                                                let _ = store.update_position(active, pos, dur);
+                                            }
+                                        }
+                                    }
                                     s.active_path = None;
                                     s.media_type = "video".into();
                                     s.artist.clear();

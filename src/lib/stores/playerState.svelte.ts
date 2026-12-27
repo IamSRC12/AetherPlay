@@ -168,7 +168,13 @@ class AetherPlayerStore {
           positionSec: this.isScrubbing ? this.snapshot.positionSec : incoming.positionSec,
           volumePct: this.isAdjustingVolume ? this.snapshot.volumePct : incoming.volumePct
         };
-        if (this.loopA !== null && this.loopB !== null && this.snapshot.positionSec >= this.loopB) {
+        if (
+          !this.isScrubbing &&
+          !this.snapshot.mpvAvailable &&
+          this.loopA !== null &&
+          this.loopB !== null &&
+          this.snapshot.positionSec >= this.loopB
+        ) {
           void bridge.seekAbsolute(this.loopA);
         }
       });
@@ -301,9 +307,13 @@ class AetherPlayerStore {
 
   async openMedia(path: string, resume = this.config.playback.autoResume): Promise<void> {
     const audioGuess = isAudioPath(path);
+    const hadLoop = this.loopA !== null || this.loopB !== null;
     this.viewMode = 'player';
     this.loopA = null;
     this.loopB = null;
+    if (hadLoop) {
+      void bridge.setAbLoop(null, null);
+    }
     this.commandPaletteOpen = false;
     this.snapshot.mediaType = audioGuess ? 'audio' : 'video';
     this.wakeOsd();
@@ -386,6 +396,12 @@ class AetherPlayerStore {
     this.quickPopoverOpen = false;
     this.castPopoverOpen = false;
     this.screenLocked = false;
+    this.handleWindowBlur();
+    if (this.loopA !== null || this.loopB !== null) {
+      this.loopA = null;
+      this.loopB = null;
+      void bridge.setAbLoop(null, null);
+    }
     if (this.isPip) {
       this.isPip = false;
       await bridge.setMiniPlayer(false, this.isAudioMode ? 'audio' : 'video');
@@ -604,6 +620,8 @@ class AetherPlayerStore {
   async cycleAbLoop(): Promise<void> {
     if (this.loopA === null) {
       this.loopA = this.snapshot.positionSec;
+      this.loopB = null;
+      await bridge.setAbLoop(this.loopA, null);
       this.showToast(`Loop A set at ${formatTimecode(this.loopA)}`);
     } else if (this.loopB === null) {
       this.loopB = Math.max(this.loopA + 0.5, this.snapshot.positionSec);
@@ -857,6 +875,18 @@ class AetherPlayerStore {
       } else if (this.viewMode === 'player' && !this.screenLocked) {
         void this.togglePause();
       }
+    }
+  }
+
+  handleWindowBlur(): void {
+    if (this.spaceHeldTimer !== null) {
+      window.clearTimeout(this.spaceHeldTimer);
+      this.spaceHeldTimer = null;
+    }
+    this.spaceDownOwned = false;
+    if (this.spaceBoostActive) {
+      this.spaceBoostActive = false;
+      void this.setSpeed(this.speedBeforeBoost);
     }
   }
 }

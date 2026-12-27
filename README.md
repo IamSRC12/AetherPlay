@@ -3,9 +3,21 @@
 An ultra-lightweight, native Windows 11 desktop video player built with **Tauri v2 (Rust)**, **Svelte 5 (Runes)**, **Tailwind CSS v4**, and **libmpv / FFmpeg D3D11VA**.
 
 
-## Preview
+## Screenshots
 
 ![AetherPlay UI Preview](assets/preview.png)
+
+## Architecture & Feature Overview
+
+| Layer / Feature | Implementation | Notes |
+| --- | --- | --- |
+| **Desktop Shell** | Tauri v2 (Rust) + Svelte 5 (Runes) + Tailwind CSS v4 | Frameless Windows 11 window, Mini Player & drag-and-drop |
+| **Video Pipeline** | `libmpv-2.dll` (`gpu-next`/`gpu`, `d3d11va` with `qsv`/`dxva2`/`sw` fallback) | Unowned `WS_POPUP` D3D11 surface below WebView2 HUD |
+| **Audio DSP** | 5-Band Parametric RBJ Biquad EQ + 200% boost + soft-knee limiter | Night-Mode compressor, WASAPI Shared/Exclusive, audio delay sync |
+| **Playback Parity** | Keyboard shortcuts (rebindable), Space-hold 2x boost, A-B loop, frame step | Audio/subtitle track switching, external `.srt`/`.ass`/`.vtt` subtitles |
+| **Persistence** | SQLite (`WAL`) via `rusqlite` + JSON config | Saves recents, pins, resume positions, pinned folders & auto-next queue |
+| **Thumbnails & Glow** | Single-slot FFmpeg worker + 64-entry LRU RAM cache (~11.3 MB) | Non-blocking hover scrub previews & 0.5 Hz ambient edge sampling |
+| **IPC & Efficiency** | `tokio::mpsc` (256 slots) with 15 Hz OSD emission | Drops periodic polling to 0 Hz when controls auto-hide |
 
 ## Architecture Highlights (Grounded in [ARCHITECTURE_DOSSIER.md](ARCHITECTURE_DOSSIER.md))
 

@@ -23,7 +23,6 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-dialog",
  "tokio",
- "walkdir",
  "windows 0.58.0",
 ]
 

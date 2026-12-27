@@ -2,6 +2,8 @@
 node_modules/
 dist/
 dist-installer/
+release/
+target/
 src-tauri/target/
 src-tauri/resources/
 src-tauri/gen/

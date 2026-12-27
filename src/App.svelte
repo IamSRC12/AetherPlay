@@ -24,6 +24,7 @@
 <svelte:window
   onkeydown={(e) => playerState.handleKeyDown(e)}
   onkeyup={(e) => playerState.handleKeyUp(e)}
+  onblur={() => playerState.handleWindowBlur()}
   ondragover={(e) => e.preventDefault()}
   ondrop={handleDrop}
 />

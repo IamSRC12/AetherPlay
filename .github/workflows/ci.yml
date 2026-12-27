@@ -46,5 +46,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
+      - name: Check Rust crate (lib + bin)
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+
       - name: Run Rust library tests
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib

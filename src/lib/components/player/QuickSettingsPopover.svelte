@@ -95,7 +95,10 @@
               class="w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] hairline-border {tr.selected
                 ? 'bg-indigo-500/20 text-indigo-200 border-indigo-500/40'
                 : 'bg-white/[0.03] text-zinc-300 hover:bg-white/[0.07]'}"
-              onclick={() => bridge.setTrack('audio', tr.id)}
+              onclick={() => {
+                void bridge.setTrack('audio', tr.id);
+                playerState.showToast(`Audio: ${tr.title || tr.lang || `Track #${tr.id}`}`);
+              }}
             >
               <span class="truncate">{tr.title || `Audio #${tr.id}`}</span>
               <span class="font-mono-tabular text-[10px] text-zinc-400 uppercase">{tr.lang || tr.codec}</span>
@@ -124,7 +127,10 @@
           class="w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] hairline-border {!subTracks.some((t) => t.selected)
             ? 'bg-indigo-500/20 text-indigo-200 border-indigo-500/40'
             : 'bg-white/[0.03] text-zinc-300 hover:bg-white/[0.07]'}"
-          onclick={() => bridge.setTrack('sub', 0)}
+          onclick={() => {
+            void bridge.setTrack('sub', 0);
+            playerState.showToast('Subtitles Off');
+          }}
         >
           <span>Off</span>
         </button>
@@ -133,7 +139,10 @@
             class="w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] hairline-border {sub.selected
               ? 'bg-indigo-500/20 text-indigo-200 border-indigo-500/40'
               : 'bg-white/[0.03] text-zinc-300 hover:bg-white/[0.07]'}"
-            onclick={() => bridge.setTrack('sub', sub.id)}
+            onclick={() => {
+              void bridge.setTrack('sub', sub.id);
+              playerState.showToast(`Subtitles: ${sub.title || sub.lang || `Track #${sub.id}`}`);
+            }}
           >
             <span class="truncate">{sub.title || `Subtitle #${sub.id}`}</span>
             <span class="font-mono-tabular text-[10px] text-zinc-400 uppercase">{sub.lang || sub.codec}</span>
