@@ -17,3 +17,8 @@ src-tauri/gen/
 Thumbs.db
 .unlazy/
 code.txt
+
+# Local secrets & env
+.env
+.env.*
+!.env.example
