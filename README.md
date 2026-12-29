@@ -2,6 +2,8 @@
 
 An ultra-lightweight, native Windows 11 desktop video player built with **Tauri v2 (Rust)**, **Svelte 5 (Runes)**, **Tailwind CSS v4**, and **libmpv / FFmpeg D3D11VA**.
 
+- **[Download Latest Release (`v1.1.0`)](https://github.com/IamSRC12/AetherPlay/releases/latest)** · [Architecture Dossier](ARCHITECTURE_DOSSIER.md) · [MIT License](LICENSE)
+
 
 ## Screenshots
 
@@ -37,9 +39,7 @@ An ultra-lightweight, native Windows 11 desktop video player built with **Tauri 
 
 ## Download & Install (Windows 11 x64)
 
-> **Note:** The current `v1.0.0` release binary (`AetherPlay-Setup-1.0.0.exe`) was built from commit `67be144` and **predates** the bug fixes and `WS_POPUP`/Audio Studio/Mini Player updates on `main` (`f4ad438`, `760df3d`, and later). Rebuild from `main` below until a `v1.0.1` release is published.
-
-Download `AetherPlay-Setup-1.0.0.exe` from the [Releases](https://github.com/IamSRC12/AetherPlay/releases) page (bundles `aetherplay.exe` + `libmpv-2.dll` with Desktop/Start Menu shortcuts and media file associations).
+Download `AetherPlay-Setup-1.1.0.exe` from the [Latest Release (`v1.1.0`)](https://github.com/IamSRC12/AetherPlay/releases/latest) page (bundles `aetherplay.exe` + `libmpv-2.dll` with Desktop/Start Menu shortcuts and media file associations).
 
 ## Build From Source (Windows 11)
 
@@ -47,7 +47,7 @@ Download `AetherPlay-Setup-1.0.0.exe` from the [Releases](https://github.com/Iam
 - **Node.js** `>= 22`
 - **Rust** (`stable-x86_64-pc-windows-msvc`) + **Visual Studio 2022 Build Tools** (`Desktop development with C++`)
 - **FFmpeg** on `PATH` (for offline hover keyframe thumbnail generation)
-- **Inno Setup 6** (optional, for building `AetherPlay-Setup-1.0.0.exe`)
+- **Inno Setup 6** (optional, for building `AetherPlay-Setup-*.exe`)
 
 ### Commands
 ```powershell
