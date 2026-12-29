@@ -331,3 +331,69 @@ impl AppConfig {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static CFG_TEST_SEQ: AtomicU64 = AtomicU64::new(0);
+
+    fn temp_config_path(tag: &str) -> PathBuf {
+        let seq = CFG_TEST_SEQ.fetch_add(1, Ordering::Relaxed);
+        std::env::temp_dir()
+            .join(format!("aetherplay_cfg_test_{tag}_{}_{seq}", std::process::id()))
+            .join("config.json")
+    }
+
+    #[test]
+    fn sanitize_clamps_out_of_range_values() {
+        let mut cfg = AppConfig::default();
+        cfg.playback.playback_speed = 9.0;
+        cfg.playback.hold_space_boost_speed = 0.5;
+        cfg.playback.default_seek_step_sec = 7;
+        cfg.video_gpu.zoom_percent = 999;
+        cfg.video_gpu.brightness = -250;
+        cfg.audio_eq.max_volume_boost_pct = 500;
+        cfg.audio_eq.audio_sync_offset_ms = 9999;
+        cfg.audio_eq.eq_bands[0].gain_db = 42.0;
+        cfg.audio_eq.eq_bands[0].q = 0.01;
+        cfg.appearance.osd_timeout_sec = 20;
+        cfg.network_system.lan_buffer_mb = 1;
+        cfg.network_system.max_thumb_cache_entries = 200;
+
+        cfg.sanitize();
+
+        assert_eq!(cfg.playback.playback_speed, 4.0);
+        assert_eq!(cfg.playback.hold_space_boost_speed, 1.25);
+        assert_eq!(cfg.playback.default_seek_step_sec, 10);
+        assert_eq!(cfg.video_gpu.zoom_percent, 300);
+        assert_eq!(cfg.video_gpu.brightness, -100);
+        assert_eq!(cfg.audio_eq.max_volume_boost_pct, 200);
+        assert_eq!(cfg.audio_eq.audio_sync_offset_ms, 5000);
+        assert_eq!(cfg.audio_eq.eq_bands[0].gain_db, 12.0);
+        assert_eq!(cfg.audio_eq.eq_bands[0].q, 0.2);
+        assert_eq!(cfg.appearance.osd_timeout_sec, 5);
+        assert_eq!(cfg.network_system.lan_buffer_mb, 8);
+        assert_eq!(cfg.network_system.max_thumb_cache_entries, 64);
+    }
+
+    #[test]
+    fn save_and_load_roundtrip_and_fallback_on_corrupt_json() {
+        let path = temp_config_path("roundtrip");
+        let mut cfg = AppConfig::default();
+        cfg.playback.default_seek_step_sec = 30;
+        cfg.appearance.theme = "oled".into();
+        cfg.save_to(&path).expect("save config");
+
+        let loaded = AppConfig::load_or_create(&path);
+        assert_eq!(loaded.playback.default_seek_step_sec, 30);
+        assert_eq!(loaded.appearance.theme, "oled");
+
+        fs::write(&path, "{not-valid-json").expect("write corrupt");
+        let recovered = AppConfig::load_or_create(&path);
+        assert_eq!(recovered.playback.default_seek_step_sec, 10);
+
+        let _ = fs::remove_dir_all(path.parent().unwrap());
+    }
+}

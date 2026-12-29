@@ -95,3 +95,26 @@ pub fn discover_dlna_renderers(timeout_ms: u64) -> Vec<DlnaDevice> {
     }
     devices
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn validate_stream_url_accepts_supported_schemes_and_rejects_invalid() {
+        assert_eq!(
+            validate_stream_url("  https://example.com/live.m3u8  ").unwrap(),
+            "https://example.com/live.m3u8"
+        );
+        assert!(validate_stream_url("http://192.168.1.5:8096/stream").is_ok());
+        assert!(validate_stream_url("smb://nas/videos/demo.mkv").is_ok());
+        assert!(validate_stream_url("rtsp://cam.local/live").is_ok());
+        assert!(validate_stream_url("rtp://239.0.0.1:5004").is_ok());
+        assert!(validate_stream_url("udp://@:1234").is_ok());
+        assert!(validate_stream_url(r"\\server\share\movie.mp4").is_ok());
+
+        assert!(validate_stream_url("   ").is_err());
+        assert!(validate_stream_url("javascript:alert(1)").is_err());
+        assert!(validate_stream_url("ftp://example.com/file.mp4").is_err());
+    }
+}

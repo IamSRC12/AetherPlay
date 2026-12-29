@@ -406,3 +406,121 @@ pub fn chrono_unix_ts() -> i64 {
         .map(|d| d.as_secs() as i64)
         .unwrap_or(0)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static STORE_TEST_SEQ: AtomicU64 = AtomicU64::new(0);
+
+    fn temp_dir(tag: &str) -> PathBuf {
+        let seq = STORE_TEST_SEQ.fetch_add(1, Ordering::Relaxed);
+        let dir = std::env::temp_dir().join(format!(
+            "aetherplay_store_test_{tag}_{}_{seq}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create temp dir");
+        dir
+    }
+
+    fn recent(path: &str, pos: f64, dur: f64, ts: i64) -> RecentMediaItem {
+        RecentMediaItem {
+            path: path.into(),
+            title: "Sample".into(),
+            folder: "Videos".into(),
+            position_sec: pos,
+            duration_sec: dur,
+            last_played_ts: ts,
+            resolution_label: "1080p".into(),
+            codec_label: "H264".into(),
+            hdr_label: "".into(),
+            thumbnail_data_url: "".into(),
+            pinned: false,
+        }
+    }
+
+    #[test]
+    fn media_and_audio_path_detection() {
+        assert!(is_audio_path(r"C:\Music\track.FLAC"));
+        assert!(is_audio_path("https://example.com/song.mp3?token=123"));
+        assert!(!is_audio_path(r"C:\Videos\movie.mkv"));
+
+        assert!(is_media_file(Path::new("clip.mkv")));
+        assert!(is_media_file(Path::new("photo.webp")));
+        assert!(!is_media_file(Path::new("notes.txt")));
+        assert!(!is_media_file(Path::new("noext")));
+    }
+
+    #[test]
+    fn resume_position_persists_and_ignores_start_and_end_margins() {
+        let dir = temp_dir("resume");
+        let db = dir.join("media.db");
+        let store = MediaStore::open(&db).expect("open store");
+
+        store.upsert_recent(&recent("a.mkv", 120.0, 600.0, 10)).unwrap();
+        assert_eq!(store.get_resume_position("a.mkv"), Some(120.0));
+
+        // Near start (<= 3s) or near end (>= dur - 5s) resets resume.
+        store.update_position("a.mkv", 2.0, 600.0).unwrap();
+        assert_eq!(store.get_resume_position("a.mkv"), None);
+
+        store.update_position("a.mkv", 596.0, 600.0).unwrap();
+        assert_eq!(store.get_resume_position("a.mkv"), None);
+
+        // Short clips (<= 10s) never resume.
+        store.upsert_recent(&recent("short.mp4", 4.0, 8.0, 20)).unwrap();
+        assert_eq!(store.get_resume_position("short.mp4"), None);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn recents_pin_ordering_and_remove_persist_across_reopen() {
+        let dir = temp_dir("recents");
+        let db = dir.join("media.db");
+        {
+            let store = MediaStore::open(&db).expect("open");
+            store.upsert_recent(&recent("old.mkv", 10.0, 100.0, 1)).unwrap();
+            store.upsert_recent(&recent("new.mkv", 10.0, 100.0, 50)).unwrap();
+            assert!(store.toggle_pin_recent("old.mkv").unwrap());
+        }
+
+        let reopened = MediaStore::open(&db).expect("reopen");
+        let list = reopened.list_recents().unwrap();
+        assert_eq!(list.len(), 2);
+        assert_eq!(list[0].path, "old.mkv");
+        assert!(list[0].pinned);
+
+        reopened.remove_recent("new.mkv").unwrap();
+        assert_eq!(reopened.list_recents().unwrap().len(), 1);
+        reopened.clear_recents().unwrap();
+        assert!(reopened.list_recents().unwrap().is_empty());
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn natural_episode_detection_orders_ep2_before_ep10() {
+        let dir = temp_dir("episodes");
+        for name in ["Ep 1.mkv", "Ep 2.mkv", "Ep 10.mkv", "notes.txt"] {
+            std::fs::write(dir.join(name), b"x").unwrap();
+        }
+        let entries = scan_folder_media(&dir.to_string_lossy());
+        let titles: Vec<&str> = entries.iter().map(|e| e.title.as_str()).collect();
+        assert_eq!(titles, vec!["Ep 1", "Ep 2", "Ep 10"]);
+
+        let ep2 = dir.join("Ep 2.mkv").to_string_lossy().to_string();
+        assert_eq!(
+            detect_next_episode(&ep2).as_deref(),
+            Some(dir.join("Ep 10.mkv").to_string_lossy().as_ref())
+        );
+        assert_eq!(
+            detect_prev_episode(&ep2).as_deref(),
+            Some(dir.join("Ep 1.mkv").to_string_lossy().as_ref())
+        );
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
