@@ -17,6 +17,8 @@ src-tauri/gen/
 Thumbs.db
 .unlazy/
 code.txt
+CODE.TXT
+AGENT.md
 
 # Local secrets & env
 .env
