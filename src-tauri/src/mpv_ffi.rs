@@ -123,7 +123,8 @@ pub struct PlaybackSnapshot {
 type FnMpvCreate = unsafe extern "C" fn() -> *mut MpvHandle;
 type FnMpvInitialize = unsafe extern "C" fn(*mut MpvHandle) -> c_int;
 type FnMpvTerminateDestroy = unsafe extern "C" fn(*mut MpvHandle);
-type FnMpvSetOption = unsafe extern "C" fn(*mut MpvHandle, *const c_char, c_int, *mut c_void) -> c_int;
+type FnMpvSetOption =
+    unsafe extern "C" fn(*mut MpvHandle, *const c_char, c_int, *mut c_void) -> c_int;
 type FnMpvSetOptionString =
     unsafe extern "C" fn(*mut MpvHandle, *const c_char, *const c_char) -> c_int;
 type FnMpvSetProperty =
@@ -441,7 +442,9 @@ impl MpvEngine {
         let count = self.get_prop_i64("track-list/count").unwrap_or(0).max(0) as usize;
         let mut tracks = Vec::with_capacity(count);
         for i in 0..count {
-            let id = self.get_prop_i64(&format!("track-list/{i}/id")).unwrap_or(0);
+            let id = self
+                .get_prop_i64(&format!("track-list/{i}/id"))
+                .unwrap_or(0);
             let track_type = self
                 .get_prop_str(&format!("track-list/{i}/type"))
                 .unwrap_or_default();
@@ -486,12 +489,8 @@ impl MpvEngine {
         let album = self
             .get_prop_str("metadata/by-key/album")
             .unwrap_or_default();
-        let sample_rate = self
-            .get_prop_i64("audio-params/samplerate")
-            .unwrap_or(0);
-        let channels = self
-            .get_prop_i64("audio-params/channel-count")
-            .unwrap_or(0);
+        let sample_rate = self.get_prop_i64("audio-params/samplerate").unwrap_or(0);
+        let channels = self.get_prop_i64("audio-params/channel-count").unwrap_or(0);
         (title, artist, album, sample_rate, channels)
     }
 
@@ -499,7 +498,9 @@ impl MpvEngine {
         GeekTelemetry {
             video_codec: self.get_prop_str("video-codec").unwrap_or_default(),
             audio_codec: self.get_prop_str("audio-codec").unwrap_or_default(),
-            hwdec_current: self.get_prop_str("hwdec-current").unwrap_or_else(|| "none".into()),
+            hwdec_current: self
+                .get_prop_str("hwdec-current")
+                .unwrap_or_else(|| "none".into()),
             width: self.get_prop_i64("video-params/w").unwrap_or(0),
             height: self.get_prop_i64("video-params/h").unwrap_or(0),
             fps: self.get_prop_f64("container-fps").unwrap_or(0.0),
@@ -507,7 +508,9 @@ impl MpvEngine {
             dropped_frames: self.get_prop_i64("frame-drop-count").unwrap_or(0),
             video_bitrate_kbps: self.get_prop_f64("video-bitrate").unwrap_or(0.0) / 1000.0,
             audio_bitrate_kbps: self.get_prop_f64("audio-bitrate").unwrap_or(0.0) / 1000.0,
-            pixel_format: self.get_prop_str("video-params/hw-pixelformat").unwrap_or_default(),
+            pixel_format: self
+                .get_prop_str("video-params/hw-pixelformat")
+                .unwrap_or_default(),
         }
     }
 
@@ -591,7 +594,10 @@ impl MpvEngine {
         self.set_prop_f64("sub-shadow-offset", cfg.subtitles.shadow_depth as f64);
         self.set_prop_str(
             "sub-back-color",
-            &format!("0.0/0.0/0.0/{:.2}", cfg.subtitles.box_opacity.clamp(0.0, 1.0)),
+            &format!(
+                "0.0/0.0/0.0/{:.2}",
+                cfg.subtitles.box_opacity.clamp(0.0, 1.0)
+            ),
         );
         self.set_prop_i64("sub-margin-y", cfg.subtitles.vertical_margin_px as i64);
         self.set_prop_f64("sub-delay", (cfg.subtitles.sync_offset_ms as f64) / 1000.0);

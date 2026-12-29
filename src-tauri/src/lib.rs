@@ -23,15 +23,19 @@ use store::{
     PinnedFolder, RecentMediaItem,
 };
 use tauri::{
-    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, Position, Size, State,
-    WindowEvent,
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, Position, Size,
+    State, WindowEvent,
 };
 use thumbnails::{AmbientCornerColors, ThumbnailResult, ThumbnailWorker};
 use tokio::sync::mpsc;
 
 #[derive(Debug)]
+#[allow(clippy::large_enum_variant)]
 pub enum EngineCommand {
-    LoadMedia { path: String, start_pos: Option<f64> },
+    LoadMedia {
+        path: String,
+        start_pos: Option<f64>,
+    },
     StopMedia,
     SetPaused(bool),
     TogglePause,
@@ -41,7 +45,10 @@ pub enum EngineCommand {
     SetVolume(f64),
     ToggleMute,
     SetSpeed(f64),
-    SetTrack { track_type: String, id: i64 },
+    SetTrack {
+        track_type: String,
+        id: i64,
+    },
     SetSecondarySub(i64),
     AddExternalSub(String),
     SetSubDelayMs(i32),
@@ -85,7 +92,10 @@ async fn get_config(state: State<'_, AppState>) -> Result<AppConfig, String> {
 }
 
 #[tauri::command]
-async fn update_config(state: State<'_, AppState>, mut next: AppConfig) -> Result<AppConfig, String> {
+async fn update_config(
+    state: State<'_, AppState>,
+    mut next: AppConfig,
+) -> Result<AppConfig, String> {
     next.sanitize();
     next.save_to(&state.config_path)?;
     if let Ok(mut guard) = state.config.lock() {
@@ -96,7 +106,10 @@ async fn update_config(state: State<'_, AppState>, mut next: AppConfig) -> Resul
             win32_host::platform::apply_win11_backdrop(*hwnd, &next.appearance.theme);
         }
     }
-    let _ = state.cmd_tx.send(EngineCommand::ApplyConfig(next.clone())).await;
+    let _ = state
+        .cmd_tx
+        .send(EngineCommand::ApplyConfig(next.clone()))
+        .await;
     Ok(next)
 }
 
@@ -115,7 +128,10 @@ async fn import_config_json(state: State<'_, AppState>, json: String) -> Result<
     if let Ok(mut guard) = state.config.lock() {
         *guard = parsed.clone();
     }
-    let _ = state.cmd_tx.send(EngineCommand::ApplyConfig(parsed.clone())).await;
+    let _ = state
+        .cmd_tx
+        .send(EngineCommand::ApplyConfig(parsed.clone()))
+        .await;
     Ok(parsed)
 }
 
@@ -131,7 +147,11 @@ async fn open_media(
     resume_from_history: Option<bool>,
 ) -> Result<(), String> {
     let validated = validate_stream_url(&path)?;
-    let cfg = state.config.lock().map(|c| c.clone()).map_err(|e| e.to_string())?;
+    let cfg = state
+        .config
+        .lock()
+        .map(|c| c.clone())
+        .map_err(|e| e.to_string())?;
 
     let start_pos = if resume_from_history.unwrap_or(cfg.playback.auto_resume) {
         state.store.get_resume_position(&validated)
@@ -287,8 +307,8 @@ async fn load_external_subtitle(state: State<'_, AppState>, path: String) -> Res
     let lower = trimmed.to_ascii_lowercase();
     if lower.contains("://")
         || [
-            "smb:", "rtp:", "udp:", "http:", "https:", "rtsp:", "file:", "concat:",
-            "subfile:", "pipe:", "data:", "lavfi:",
+            "smb:", "rtp:", "udp:", "http:", "https:", "rtsp:", "file:", "concat:", "subfile:",
+            "pipe:", "data:", "lavfi:",
         ]
         .iter()
         .any(|p| lower.starts_with(p))
@@ -387,7 +407,9 @@ fn request_hover_thumbnail(
     timestamp_sec: f64,
     duration_sec: f64,
 ) -> Option<ThumbnailResult> {
-    state.thumb_worker.request(&path, timestamp_sec, duration_sec)
+    state
+        .thumb_worker
+        .request(&path, timestamp_sec, duration_sec)
 }
 
 #[tauri::command]
@@ -480,7 +502,9 @@ fn set_mini_player(
         let was_maximized = win.is_maximized().unwrap_or(false);
         if let Ok(mut guard) = state.saved_bounds.lock() {
             if guard.is_none() {
-                let pos = win.outer_position().unwrap_or(PhysicalPosition::new(100, 100));
+                let pos = win
+                    .outer_position()
+                    .unwrap_or(PhysicalPosition::new(100, 100));
                 let size = win.outer_size().unwrap_or(PhysicalSize::new(1280, 760));
                 *guard = Some(SavedWindowBounds {
                     x: pos.x,
@@ -565,6 +589,7 @@ fn trigger_sleep_shutdown() -> Result<(), String> {
     win32_host::trigger_windows_shutdown()
 }
 
+#[allow(clippy::too_many_arguments)]
 fn spawn_engine_actor(
     app: AppHandle,
     parent_hwnd: isize,
@@ -632,7 +657,8 @@ fn spawn_engine_actor(
                                         .parent()
                                         .map(|x| x.to_string_lossy().to_string())
                                         .unwrap_or_default();
-                                    s.media_type = if audio_only { "audio" } else { "video" }.into();
+                                    s.media_type =
+                                        if audio_only { "audio" } else { "video" }.into();
                                     s.artist.clear();
                                     s.album.clear();
                                     s.cover_data_url.clear();
@@ -843,7 +869,13 @@ fn spawn_engine_actor(
                                 s.telemetry = telemetry.clone();
                                 s.duration_sec = dur;
                                 s.active_path.clone().map(|p| {
-                                    (p, s.title.clone(), s.folder.clone(), s.position_sec, audio_only)
+                                    (
+                                        p,
+                                        s.title.clone(),
+                                        s.folder.clone(),
+                                        s.position_sec,
+                                        audio_only,
+                                    )
                                 })
                             } else {
                                 None
@@ -868,7 +900,8 @@ fn spawn_engine_actor(
                                         if let Ok(mut s) = snap_arc.lock() {
                                             if s.active_path.as_deref() == Some(&path) {
                                                 s.cover_data_url = thumb.clone();
-                                                let _ = app_handle.emit("playback:snapshot", s.clone());
+                                                let _ =
+                                                    app_handle.emit("playback:snapshot", s.clone());
                                             }
                                         }
                                     }
@@ -898,7 +931,10 @@ fn spawn_engine_actor(
                                             },
                                             hdr_label: if audio_only {
                                                 if sample_rate_hz > 0 {
-                                                    format!("{:.1} kHz", sample_rate_hz as f64 / 1000.0)
+                                                    format!(
+                                                        "{:.1} kHz",
+                                                        sample_rate_hz as f64 / 1000.0
+                                                    )
                                                 } else {
                                                     "Studio".into()
                                                 }
@@ -913,11 +949,11 @@ fn spawn_engine_actor(
                                     }
                                 });
                             }
-                        } else if ev == MPV_EVENT_END_FILE {
-                            if end_reason == Some(MPV_END_FILE_REASON_EOF) {
-                                discrete_event = true;
-                                let _ = app.emit("playback:ended", ());
-                            }
+                        } else if ev == MPV_EVENT_END_FILE
+                            && end_reason == Some(MPV_END_FILE_REASON_EOF)
+                        {
+                            discrete_event = true;
+                            let _ = app.emit("playback:ended", ());
                         }
                     }
 
@@ -1077,27 +1113,25 @@ pub fn run() {
 
             Ok(())
         })
-        .on_window_event(|window, event| {
-            match event {
-                WindowEvent::Moved(_)
-                | WindowEvent::Resized(_)
-                | WindowEvent::ScaleFactorChanged { .. }
-                | WindowEvent::Focused(true) => {
-                    if let Some(state) = window.try_state::<AppState>() {
-                        let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
-                        let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
-                        let active = state.video_active.load(Ordering::Relaxed);
-                        win32_host::platform::resize_video_child_hwnd(p, c, active);
-                    }
+        .on_window_event(|window, event| match event {
+            WindowEvent::Moved(_)
+            | WindowEvent::Resized(_)
+            | WindowEvent::ScaleFactorChanged { .. }
+            | WindowEvent::Focused(true) => {
+                if let Some(state) = window.try_state::<AppState>() {
+                    let p = state.parent_hwnd.lock().map(|g| *g).unwrap_or(0);
+                    let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+                    let active = state.video_active.load(Ordering::Relaxed);
+                    win32_host::platform::resize_video_child_hwnd(p, c, active);
                 }
-                WindowEvent::Destroyed => {
-                    if let Some(state) = window.try_state::<AppState>() {
-                        let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
-                        win32_host::platform::destroy_video_child_hwnd(c);
-                    }
-                }
-                _ => {}
             }
+            WindowEvent::Destroyed => {
+                if let Some(state) = window.try_state::<AppState>() {
+                    let c = state.child_hwnd.lock().map(|g| *g).unwrap_or(0);
+                    win32_host::platform::destroy_video_child_hwnd(c);
+                }
+            }
+            _ => {}
         })
         .invoke_handler(tauri::generate_handler![
             get_config,

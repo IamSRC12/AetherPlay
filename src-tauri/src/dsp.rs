@@ -128,7 +128,12 @@ pub struct Float32DspChain {
 
 impl Float32DspChain {
     #[allow(dead_code)]
-    pub fn new(settings: &AudioEqSettings, volume_pct: f32, channels: usize, sample_rate: f64) -> Self {
+    pub fn new(
+        settings: &AudioEqSettings,
+        volume_pct: f32,
+        channels: usize,
+        sample_rate: f64,
+    ) -> Self {
         let coeffs = if settings.eq_enabled {
             settings
                 .eq_bands
@@ -193,7 +198,10 @@ pub fn compute_eq_curve(bands: &[EqBandConfig], points: usize) -> Vec<(f64, f64)
         .map(|i| {
             let t = i as f64 / (count - 1) as f64;
             let freq = (min_log + t * (max_log - min_log)).exp();
-            let db: f64 = coeffs.iter().map(|c| c.magnitude_db(freq, sample_rate)).sum();
+            let db: f64 = coeffs
+                .iter()
+                .map(|c| c.magnitude_db(freq, sample_rate))
+                .sum();
             (freq, db.clamp(-18.0, 18.0))
         })
         .collect()
@@ -232,7 +240,8 @@ pub fn build_mpv_audio_filter(settings: &AudioEqSettings) -> String {
     }
 
     if settings.soft_limiter {
-        filters.push("lavfi=[alimiter=level_in=1:level_out=1:limit=0.95:attack=5:release=50]".into());
+        filters
+            .push("lavfi=[alimiter=level_in=1:level_out=1:limit=0.95:attack=5:release=50]".into());
     }
 
     filters.join(",")

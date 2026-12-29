@@ -22,28 +22,28 @@ pub struct PlaybackSettings {
     pub default_seek_step_sec: u32, // 5 | 10 | 30
     pub playback_speed: f64,        // 0.25 .. 4.0 (0.05 increments)
     pub hold_space_boost_speed: f64,
-    pub sleep_timer_minutes: u32,   // 0 = disabled
+    pub sleep_timer_minutes: u32, // 0 = disabled
     pub auto_shutdown_after_playback: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct VideoGpuSettings {
-    pub hw_decoder: String,        // "d3d11va" | "qsv" | "dxva2" | "sw"
-    pub scaler: String,            // "bilinear" | "bicubic" | "lanczos" | "spline36"
-    pub hdr_tonemap: String,       // "hable" | "bt.2390" | "reinhard"
+    pub hw_decoder: String,  // "d3d11va" | "qsv" | "dxva2" | "sw"
+    pub scaler: String,      // "bilinear" | "bicubic" | "lanczos" | "spline36"
+    pub hdr_tonemap: String, // "hable" | "bt.2390" | "reinhard"
     pub deinterlace: bool,
-    pub aspect_ratio: String,      // "fit" | "fill" | "16:9" | "21:9" | "4:3"
-    pub rotation_deg: i32,         // 0 | 90 | 180 | 270
+    pub aspect_ratio: String, // "fit" | "fill" | "16:9" | "21:9" | "4:3"
+    pub rotation_deg: i32,    // 0 | 90 | 180 | 270
     pub mirror_horizontal: bool,
-    pub zoom_percent: i32,         // 50 .. 300
-    pub pan_x: f32,                // -1.0 .. 1.0
-    pub pan_y: f32,                // -1.0 .. 1.0
-    pub brightness: i32,           // -100 .. 100
-    pub contrast: i32,             // -100 .. 100
-    pub saturation: i32,           // -100 .. 100
-    pub gamma: i32,                // -100 .. 100
-    pub hue: i32,                  // -100 .. 100
+    pub zoom_percent: i32, // 50 .. 300
+    pub pan_x: f32,        // -1.0 .. 1.0
+    pub pan_y: f32,        // -1.0 .. 1.0
+    pub brightness: i32,   // -100 .. 100
+    pub contrast: i32,     // -100 .. 100
+    pub saturation: i32,   // -100 .. 100
+    pub gamma: i32,        // -100 .. 100
+    pub hue: i32,          // -100 .. 100
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -74,7 +74,7 @@ pub struct SubtitleSettings {
     pub text_color: String,
     pub outline_thickness: f32,
     pub shadow_depth: f32,
-    pub box_opacity: f32,          // 0.0 .. 1.0
+    pub box_opacity: f32, // 0.0 .. 1.0
     pub vertical_margin_px: i32,
     pub sync_offset_ms: i32,
 }
@@ -82,11 +82,11 @@ pub struct SubtitleSettings {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppearanceSettings {
-    pub theme: String,             // "obsidian" | "oled" | "mica"
-    pub accent_color: String,      // default "#6366F1"
+    pub theme: String,        // "obsidian" | "oled" | "mica"
+    pub accent_color: String, // default "#6366F1"
     pub ambient_glow: bool,
-    pub osd_timeout_sec: u32,      // 1 .. 5
-    pub always_on_top: String,     // "never" | "always" | "playing"
+    pub osd_timeout_sec: u32,  // 1 .. 5
+    pub always_on_top: String, // "never" | "always" | "playing"
     pub borderless_snapping: bool,
     pub screenshot_format: String, // "png" | "webp"
     pub screenshot_dir: String,
@@ -96,7 +96,7 @@ pub struct AppearanceSettings {
 #[serde(rename_all = "camelCase")]
 pub struct ShortcutSettings {
     pub bindings: BTreeMap<String, String>,
-    pub mouse_wheel_action: String, // "volume" | "seek"
+    pub mouse_wheel_action: String,  // "volume" | "seek"
     pub double_click_action: String, // "fullscreen" | "play_pause"
     pub screen_lock_enabled: bool,
 }
@@ -288,7 +288,8 @@ impl Default for AppConfig {
 impl AppConfig {
     pub fn sanitize(&mut self) {
         self.playback.playback_speed = self.playback.playback_speed.clamp(0.25, 4.0);
-        self.playback.hold_space_boost_speed = self.playback.hold_space_boost_speed.clamp(1.25, 4.0);
+        self.playback.hold_space_boost_speed =
+            self.playback.hold_space_boost_speed.clamp(1.25, 4.0);
         if ![5, 10, 30].contains(&self.playback.default_seek_step_sec) {
             self.playback.default_seek_step_sec = 10;
         }
@@ -326,7 +327,8 @@ impl AppConfig {
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent).map_err(|e| format!("create config dir: {e}"))?;
         }
-        let json = serde_json::to_string_pretty(self).map_err(|e| format!("serialize config: {e}"))?;
+        let json =
+            serde_json::to_string_pretty(self).map_err(|e| format!("serialize config: {e}"))?;
         fs::write(path, json).map_err(|e| format!("write config: {e}"))?;
         Ok(())
     }
@@ -342,7 +344,10 @@ mod tests {
     fn temp_config_path(tag: &str) -> PathBuf {
         let seq = CFG_TEST_SEQ.fetch_add(1, Ordering::Relaxed);
         std::env::temp_dir()
-            .join(format!("aetherplay_cfg_test_{tag}_{}_{seq}", std::process::id()))
+            .join(format!(
+                "aetherplay_cfg_test_{tag}_{}_{seq}",
+                std::process::id()
+            ))
             .join("config.json")
     }
 

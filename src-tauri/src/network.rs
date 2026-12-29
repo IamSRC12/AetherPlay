@@ -79,11 +79,18 @@ pub fn discover_dlna_renderers(timeout_ms: u64) -> Vec<DlnaDevice> {
                 if !location.is_empty() && seen.insert(location.clone()) {
                     let host_label = addr.ip().to_string();
                     devices.push(DlnaDevice {
-                        id: if usn.is_empty() { location.clone() } else { usn },
+                        id: if usn.is_empty() {
+                            location.clone()
+                        } else {
+                            usn
+                        },
                         friendly_name: if server.is_empty() {
                             format!("DLNA Renderer ({host_label})")
                         } else {
-                            format!("{} ({host_label})", server.split('/').next().unwrap_or("Renderer"))
+                            format!(
+                                "{} ({host_label})",
+                                server.split('/').next().unwrap_or("Renderer")
+                            )
                         },
                         location,
                         server,

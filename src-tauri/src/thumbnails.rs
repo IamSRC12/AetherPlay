@@ -125,7 +125,10 @@ impl ThumbnailWorker {
                             ThumbnailResult {
                                 path: req.path.clone(),
                                 bucket_sec: req.bucket_sec,
-                                data_url: format!("data:image/bmp;base64,{}", B64.encode(&existing)),
+                                data_url: format!(
+                                    "data:image/bmp;base64,{}",
+                                    B64.encode(&existing)
+                                ),
                                 width: THUMB_WIDTH,
                                 height: THUMB_HEIGHT,
                             },
@@ -158,7 +161,12 @@ impl ThumbnailWorker {
 
     /// Coalescing non-blocking request: returns immediately if cached, otherwise overwrites the
     /// single pending slot (dropping stale hover requests) and wakes the worker.
-    pub fn request(&self, path: &str, timestamp_sec: f64, duration_sec: f64) -> Option<ThumbnailResult> {
+    pub fn request(
+        &self,
+        path: &str,
+        timestamp_sec: f64,
+        duration_sec: f64,
+    ) -> Option<ThumbnailResult> {
         if !is_safe_local_media_path(path) {
             return None;
         }
@@ -248,7 +256,10 @@ impl ThumbnailWorker {
         if !output.status.success() || output.stdout.is_empty() {
             return None;
         }
-        Some(format!("data:image/jpeg;base64,{}", B64.encode(&output.stdout)))
+        Some(format!(
+            "data:image/jpeg;base64,{}",
+            B64.encode(&output.stdout)
+        ))
     }
 
     pub fn clear(&self) {
@@ -266,7 +277,11 @@ impl ThumbnailWorker {
     }
 
     /// Samples coarse 2x2 corner colors at the requested timestamp for adaptive cinema edge glow.
-    pub fn sample_ambient_corners(&self, path: &str, timestamp_sec: f64) -> Option<AmbientCornerColors> {
+    pub fn sample_ambient_corners(
+        &self,
+        path: &str,
+        timestamp_sec: f64,
+    ) -> Option<AmbientCornerColors> {
         if !is_safe_local_media_path(path) {
             return None;
         }
@@ -316,10 +331,9 @@ fn is_safe_local_media_path(path: &str) -> bool {
     }
     let lower = trimmed.to_ascii_lowercase();
     const BLOCKED_PREFIXES: &[&str] = &[
-        "http:", "https:", "rtsp:", "rtp:", "udp:", "tcp:", "smb:", "ftp:", "ftps:",
-        "sftp:", "file:", "concat:", "subfile:", "pipe:", "data:", "lavfi:", "fd:",
-        "mmsh:", "mmst:", "rtmp:", "rtmps:", "tls:", "crypto:", "gopher:", "hls:",
-        "icecast:",
+        "http:", "https:", "rtsp:", "rtp:", "udp:", "tcp:", "smb:", "ftp:", "ftps:", "sftp:",
+        "file:", "concat:", "subfile:", "pipe:", "data:", "lavfi:", "fd:", "mmsh:", "mmst:",
+        "rtmp:", "rtmps:", "tls:", "crypto:", "gopher:", "hls:", "icecast:",
     ];
     if BLOCKED_PREFIXES.iter().any(|p| lower.starts_with(p)) || lower.contains("://") {
         return false;

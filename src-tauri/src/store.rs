@@ -43,15 +43,26 @@ pub struct MediaStore {
 }
 
 const VIDEO_EXTENSIONS: &[&str] = &[
-    "3g2", "3gp", "3gpp", "amv", "apng", "asf", "avc", "avi", "bik", "dat", "dif", "divx", "drc", "dv", "dvr-ms", "f4p", "f4v", "flv", "gifv", "h264", "h265", "hevc", "ifo", "ivf", "m1v", "m2p", "m2t", "m2ts", "m2v", "m4p", "m4v", "mj2", "mjpeg", "mjpg", "mk3d", "mkv", "mng", "mod", "mov", "mp2", "mp4", "mpe", "mpeg", "mpg", "mpv", "mts", "mxf", "nsv", "ogg", "ogv", "qt", "rm", "rmvb", "roq", "svi", "swf", "tod", "tp", "trp", "ts", "vc1", "viv", "vob", "webm", "wmv", "wtv", "xvid", "yuv", "yuv10"
+    "3g2", "3gp", "3gpp", "amv", "apng", "asf", "avc", "avi", "bik", "dat", "dif", "divx", "drc",
+    "dv", "dvr-ms", "f4p", "f4v", "flv", "gifv", "h264", "h265", "hevc", "ifo", "ivf", "m1v",
+    "m2p", "m2t", "m2ts", "m2v", "m4p", "m4v", "mj2", "mjpeg", "mjpg", "mk3d", "mkv", "mng", "mod",
+    "mov", "mp2", "mp4", "mpe", "mpeg", "mpg", "mpv", "mts", "mxf", "nsv", "ogg", "ogv", "qt",
+    "rm", "rmvb", "roq", "svi", "swf", "tod", "tp", "trp", "ts", "vc1", "viv", "vob", "webm",
+    "wmv", "wtv", "xvid", "yuv", "yuv10",
 ];
 
 const AUDIO_EXTENSIONS: &[&str] = &[
-    "aac", "ac3", "aif", "aiff", "alac", "amr", "ape", "au", "awb", "caf", "dss", "dts", "flac", "gsm", "m4a", "m4b", "m4p", "m4r", "mid", "midi", "mka", "mp2", "mp3", "mpa", "mpc", "oga", "ogg", "opus", "ra", "ram", "raw", "rf64", "sln", "tta", "voc", "vox", "wav", "wma", "wv", "dsf"
+    "aac", "ac3", "aif", "aiff", "alac", "amr", "ape", "au", "awb", "caf", "dss", "dts", "flac",
+    "gsm", "m4a", "m4b", "m4p", "m4r", "mid", "midi", "mka", "mp2", "mp3", "mpa", "mpc", "oga",
+    "ogg", "opus", "ra", "ram", "raw", "rf64", "sln", "tta", "voc", "vox", "wav", "wma", "wv",
+    "dsf",
 ];
 
 const IMAGE_EXTENSIONS: &[&str] = &[
-    "ai", "apng", "arw", "avif", "bmp", "cr2", "cr3", "cur", "dds", "dng", "eps", "exr", "gif", "hdr", "heic", "heif", "ico", "jfif", "jp2", "jpe", "jpeg", "jpg", "jxl", "nef", "orf", "pbm", "pcx", "pgm", "png", "ppm", "psd", "raw", "rw2", "svg", "tga", "tif", "tiff", "webp", "xbm", "xcf"
+    "ai", "apng", "arw", "avif", "bmp", "cr2", "cr3", "cur", "dds", "dng", "eps", "exr", "gif",
+    "hdr", "heic", "heif", "ico", "jfif", "jp2", "jpe", "jpeg", "jpg", "jxl", "nef", "orf", "pbm",
+    "pcx", "pgm", "png", "ppm", "psd", "raw", "rw2", "svg", "tga", "tif", "tiff", "webp", "xbm",
+    "xcf",
 ];
 
 pub fn is_audio_path(path_or_url: &str) -> bool {
@@ -147,7 +158,12 @@ impl MediaStore {
         Ok(())
     }
 
-    pub fn update_position(&self, path: &str, position_sec: f64, duration_sec: f64) -> Result<(), String> {
+    pub fn update_position(
+        &self,
+        path: &str,
+        position_sec: f64,
+        duration_sec: f64,
+    ) -> Result<(), String> {
         let conn = self.conn.lock().map_err(|e| e.to_string())?;
         let now = chrono_unix_ts();
         conn.execute(
@@ -205,10 +221,8 @@ impl MediaStore {
             })
             .map_err(|e| format!("query recents: {e}"))?;
         let mut items = Vec::new();
-        for r in rows {
-            if let Ok(item) = r {
-                items.push(item);
-            }
+        for item in rows.flatten() {
+            items.push(item);
         }
         Ok(items)
     }
@@ -216,7 +230,11 @@ impl MediaStore {
     pub fn toggle_pin_recent(&self, path: &str) -> Result<bool, String> {
         let conn = self.conn.lock().map_err(|e| e.to_string())?;
         let current: i64 = conn
-            .query_row("SELECT pinned FROM recents WHERE path = ?1", params![path], |r| r.get(0))
+            .query_row(
+                "SELECT pinned FROM recents WHERE path = ?1",
+                params![path],
+                |r| r.get(0),
+            )
             .unwrap_or(0);
         let next = if current == 0 { 1 } else { 0 };
         conn.execute(
@@ -459,7 +477,9 @@ mod tests {
         let db = dir.join("media.db");
         let store = MediaStore::open(&db).expect("open store");
 
-        store.upsert_recent(&recent("a.mkv", 120.0, 600.0, 10)).unwrap();
+        store
+            .upsert_recent(&recent("a.mkv", 120.0, 600.0, 10))
+            .unwrap();
         assert_eq!(store.get_resume_position("a.mkv"), Some(120.0));
 
         // Near start (<= 3s) or near end (>= dur - 5s) resets resume.
@@ -470,7 +490,9 @@ mod tests {
         assert_eq!(store.get_resume_position("a.mkv"), None);
 
         // Short clips (<= 10s) never resume.
-        store.upsert_recent(&recent("short.mp4", 4.0, 8.0, 20)).unwrap();
+        store
+            .upsert_recent(&recent("short.mp4", 4.0, 8.0, 20))
+            .unwrap();
         assert_eq!(store.get_resume_position("short.mp4"), None);
 
         let _ = std::fs::remove_dir_all(&dir);
@@ -482,8 +504,12 @@ mod tests {
         let db = dir.join("media.db");
         {
             let store = MediaStore::open(&db).expect("open");
-            store.upsert_recent(&recent("old.mkv", 10.0, 100.0, 1)).unwrap();
-            store.upsert_recent(&recent("new.mkv", 10.0, 100.0, 50)).unwrap();
+            store
+                .upsert_recent(&recent("old.mkv", 10.0, 100.0, 1))
+                .unwrap();
+            store
+                .upsert_recent(&recent("new.mkv", 10.0, 100.0, 50))
+                .unwrap();
             assert!(store.toggle_pin_recent("old.mkv").unwrap());
         }
 

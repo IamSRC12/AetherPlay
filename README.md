@@ -1,8 +1,12 @@
 # AetherPlay
 
+[![CI](https://github.com/IamSRC12/AetherPlay/actions/workflows/ci.yml/badge.svg)](https://github.com/IamSRC12/AetherPlay/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/IamSRC12/AetherPlay?style=flat-square)](https://github.com/IamSRC12/AetherPlay/releases/latest)
+[![License](https://img.shields.io/github/license/IamSRC12/AetherPlay?style=flat-square)](LICENSE)
+
 An ultra-lightweight, native Windows 11 desktop video player built with **Tauri v2 (Rust)**, **Svelte 5 (Runes)**, **Tailwind CSS v4**, and **libmpv / FFmpeg D3D11VA**.
 
-- **[Download Latest Release (`v1.1.0`)](https://github.com/IamSRC12/AetherPlay/releases/latest)** · [Architecture Dossier](ARCHITECTURE_DOSSIER.md) · [MIT License](LICENSE)
+- **[Download Latest Release (`v1.1.0`)](https://github.com/IamSRC12/AetherPlay/releases/latest)** · [Architecture Dossier](ARCHITECTURE_DOSSIER.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 
 ## Screenshots
@@ -14,6 +18,13 @@ An ultra-lightweight, native Windows 11 desktop video player built with **Tauri 
 | ![AetherPlay Command Palette](assets/preview-command-palette.png) | ![AetherPlay Settings Drawer](assets/preview-settings.png) |
 
 ## Architecture & Feature Overview
+
+```mermaid
+flowchart LR
+  UI["Svelte 5 (Runes) HUD\nTransparent WebView2"] <-->|"tokio::mpsc (256)\n15 Hz OSD / 0 Hz idle"| CORE["Rust / Tauri v2 Core\nstore (SQLite WAL) · config · dsp"]
+  CORE --> MPV["libmpv-2.dll\nD3D11VA / WS_POPUP Surface"]
+  CORE --> THUMB["FFmpeg Thumbnail Worker\n64-entry LRU Cache"]
+```
 
 | Layer / Feature | Implementation | Notes |
 | --- | --- | --- |
